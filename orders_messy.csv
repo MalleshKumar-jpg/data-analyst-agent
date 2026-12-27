@@ -1,0 +1,2031 @@
+Order ID, Order Date,City,Product,Qty,Unit Price,Status
+10001,2026-01-13,Delhi,Headphones,4,1500,Delivered
+10002,2026-12-13,Kolkata,Headphones,2,1500,Delivered
+10003,2026-01-16,Chennai,Headphones,4,1500,Delivered
+10004,2026-01-14,KOLKATA,Webcam,4,1250,Delivered
+10005,2026-08-03,Mumbai,Webcam,8,1250,Delivered
+10006,23/03/2026,Pune,Headphones,6,1500,Delivered
+10007,2026-06-22,Chennai,Keyboard,2,2000,Delivered
+10008,2026-06-26,Kolkata,Mouse,5,700,Returned
+10009,2026-10-02,Chennai,Monitor,7,12500,Delivered
+10010,2026-11-18,Kolkata,Mouse,6,700,Delivered
+10011,2026-01-24,Mumbai,Headphones,5,1500,Cancelled
+10012,2026-02-21, Pune,Keyboard,5,2000,Delivered
+10013,2026-03-25,DELHI,Mouse,6,700,Delivered
+10014,26/12/2026,CHENNAI,Mouse,3,700,Delivered
+10015,25/03/2026,Pune,Keyboard,7,2000,Delivered
+10016,2026-04-23,Delhi,Webcam,1,"₹1,250.00",Delivered
+10017,2026-06-11,Pune  ,Headphones,5,1500,Delivered
+10018,2026-06-11,Mumbai,Webcam,8,1250,Delivered
+10019,2026-03-15,Delhi,Monitor,3,12500,Delivered
+10020,2026-10-03,Delhi,Webcam,7,1250,Returned
+10021,2026-07-05,Mumbai,Monitor,3,12500,Delivered
+10022,2026-01-25,Chennai,Headphones,3,1500,Delivered
+10023,2026-11-02,Chennai,Monitor,7,12500,Delivered
+10024,2026-09-28,Delhi,Monitor,9,12500,Returned
+10025,2026-12-15,Chennai,Headphones,9,1500,Delivered
+10026,27/02/2026,Delhi,Mouse,7,700,Delivered
+10027,2026-05-15,Kolkata,Headphones,3,1500,Delivered
+10028,2026-11-17,Delhi,Headphones,9,"₹1,500.00",Delivered
+10029,2026-07-11,Mumbai,Keyboard,9,2000,Cancelled
+10030,01/01/2026,Kolkata,Webcam,6,1250,Delivered
+10031,2026-07-05,Delhi,Headphones,4,1500,Delivered
+10032,2026-02-10,Chennai,Webcam,8,1250,Returned
+10033,2026-03-06,Mumbai  ,Webcam,8,1250,Cancelled
+10034,2026-05-16,KOLKATA,Keyboard,7,2000,Cancelled
+10035,2026-12-20,Mumbai,Webcam,5,1250,Delivered
+10036,13/08/2026, Kolkata,Mouse,8,700,Delivered
+10037,02/02/2026,delhi,Keyboard,1,2000,Delivered
+10038,2026-10-29, Mumbai,Keyboard,1,2000,Delivered
+10039,2026-04-28,Chennai,Headphones,1,1500,Returned
+10040,2026-09-21,Mumbai,Headphones,5,1500,Delivered
+10041,04/10/2026,Mumbai,Keyboard,8,2000,Delivered
+10042,2026-07-28,Mumbai,Monitor,2,12500,Delivered
+10043,2026-07-01,pune,Monitor,7,12500,Delivered
+10044,2026-12-11,Chennai,Headphones,1,"₹1,500.00",Delivered
+10045,2026-02-25,Mumbai,Mouse,4,₹700.00,Delivered
+10046,2026-03-13,Pune,Monitor,3,12500,Delivered
+10047,08/02/2026,Pune,Keyboard,9,2000,Delivered
+10048,2026-01-08,Chennai,Webcam,4,"₹1,250.00",Delivered
+10049,2026-09-04,Mumbai,Monitor,7,12500,Returned
+10050,2026-07-14,CHENNAI,Keyboard,7,2000,Delivered
+10051,2026-05-27,Pune,Monitor,9,"₹12,500.00",Delivered
+10052,21/03/2026, Mumbai,Monitor,5,12500,Delivered
+10053,2026-10-24,Kolkata  ,Headphones,1,1500,Delivered
+10054,2026-01-26,Kolkata,Headphones,8,1500,Delivered
+10055,2026-03-22,Chennai,Webcam,9,1250,Delivered
+10056,2026-02-05,Kolkata,Keyboard,2,2000,Delivered
+10057,2026-07-26,Chennai,Keyboard,4,2000,Delivered
+10806,15/11/2026,Kolkata,Mouse,3,700,Delivered
+10058,2026-11-14,Chennai,Headphones,7,1500,Delivered
+10059,2026-09-25,delhi,Webcam,5,1250,Delivered
+10060,2026-05-03,delhi,Mouse,7,₹700.00,Delivered
+10061,2026-08-23,Delhi,Mouse,2,700,Delivered
+10062,16/10/2026,Chennai,Webcam,2,"₹1,250.00",Delivered
+10063,2026-05-16,Mumbai,Webcam,6,1250,Returned
+10064,2026-07-09,Delhi,Keyboard,3,2000,Delivered
+10065,2026-12-27,Delhi,Webcam,9,1250,Delivered
+10066,2026-06-03,Chennai,Webcam,3,1250,Delivered
+10067,2026-10-11,MUMBAI,Headphones,5,"₹1,500.00",Delivered
+10068,2026-06-25,Mumbai,Keyboard,5,2000,Delivered
+10069,2026-01-27,Chennai,Mouse,7,700,Returned
+10070,2026-01-02,Delhi,Headphones,3,1500,Delivered
+10071,24/03/2026,Pune,Mouse,9,700,Delivered
+10072,2026-01-05,Chennai,Webcam,2,"₹1,250.00",Cancelled
+10073,2026-10-07,Chennai,Keyboard,6,2000,Delivered
+10074,2026-08-09,Mumbai,Keyboard,1,2000,Delivered
+10075,2026-07-03,MUMBAI,Headphones,4,"₹1,500.00",Delivered
+10076,14/10/2026,Pune,Mouse,3,700,Cancelled
+10981,2026-05-09,Pune,Webcam,7,1250,Delivered
+10077,2026-03-25,Mumbai,Keyboard,7,2000,Delivered
+10078,30/07/2026,Mumbai,Mouse,5,700,Delivered
+10079,2026-07-15,Chennai,Headphones,8,1500,Delivered
+10080,2026-06-29,Delhi  ,Monitor,4,12500,Delivered
+10081,2026-07-24,Delhi,Keyboard,5,2000,Returned
+10082,2026-06-29,Kolkata,Mouse,7,700,Delivered
+10083,2026-06-19,Chennai,Webcam,2,1250,Returned
+10084,2026-04-02,Kolkata,Mouse,5,₹700.00,Delivered
+10085,2026-08-11, Delhi,Webcam,6,1250,Delivered
+10086,2026-03-01,PUNE,Webcam,4,"₹1,250.00",Delivered
+10087,2026-01-01,Kolkata,Monitor,9,12500,Delivered
+10088,2026-07-06,Pune,Keyboard,2,2000,Cancelled
+10089,2026-11-16,Delhi,Mouse,2,700,Delivered
+10090,2026-09-17,Delhi,Mouse,7,700,Delivered
+10091,2026-10-11,mumbai,Mouse,4,700,Delivered
+10092,2026-12-13,Mumbai,Monitor,5,"₹12,500.00",Delivered
+10093,2026-06-05,Delhi,Headphones,4,1500,Delivered
+10094,2026-11-07,Delhi,Webcam,8,1250,Delivered
+10095,2026-09-19,Pune,Keyboard,3,"₹2,000.00",Delivered
+10096,2026-09-21,Kolkata,Mouse,6,700,Delivered
+10097,2026-12-11,DELHI,Keyboard,4,2000,Returned
+10098,2026-01-13,Chennai,Keyboard,4,2000,Cancelled
+10099,2026-02-07,Pune,Webcam,7,"₹1,250.00",Returned
+10100,2026-04-10, Pune,Webcam,8,1250,Delivered
+10101,2026-12-02,Chennai,Keyboard,2,2000,Delivered
+10102,2026-04-01, Kolkata,Keyboard,,2000,Delivered
+10103,2026-03-04,PUNE,Keyboard,3,2000,Returned
+10104,2026-10-14,Kolkata,Webcam,6,1250,Cancelled
+10105,2026-11-10,Kolkata,Monitor,7,"₹12,500.00",Returned
+10106,2026-08-17,Mumbai,Webcam,8,1250,Delivered
+10107,2026-11-23,Delhi,Keyboard,9,2000,Delivered
+10108,2026-05-21,Pune,Keyboard,2,2000,Delivered
+10109,2026-05-20,delhi,Keyboard,6,2000,Returned
+10110,2026-03-12,Mumbai  ,Headphones,4,1500,Delivered
+10111,28/12/2026,mumbai,Keyboard,2,2000,Delivered
+10112,2026-10-05,Pune,Mouse,7,700,Delivered
+10113,2026-07-19,kolkata,Monitor,1,"₹12,500.00",Returned
+10114,2026-07-14,pune,Webcam,1,1250,Cancelled
+10115,19/07/2026,Pune,Mouse,9,700,Delivered
+10116,2026-11-05,Mumbai,Webcam,8,"₹1,250.00",Delivered
+10117,2026-09-06,Chennai,Monitor,7,12500,Delivered
+10118,2026-03-26,Pune,Monitor,3,"₹12,500.00",Cancelled
+10119,2026-01-14,pune,Webcam,1,1250,Delivered
+10120,2026-03-11,Pune,Monitor,3,12500,Delivered
+10121,2026-06-17,MUMBAI,Monitor,8,12500,Delivered
+10122,2026-05-23,Pune,Monitor,5,12500,Returned
+10123,10/01/2026,Kolkata,Monitor,1,"₹12,500.00",Cancelled
+10124,2026-04-25,Chennai,Mouse,1,700,Delivered
+10125,2026-04-13,Chennai,Keyboard,3,2000,Delivered
+10126,2026-12-09,CHENNAI,Monitor,4,12500,Delivered
+10127,08/07/2026,Mumbai,Mouse,2,700,Delivered
+10128,2026-06-09,Chennai,Keyboard,1,"₹2,000.00",Cancelled
+10129,13/12/2026, Pune,Webcam,7,1250,Cancelled
+10130,2026-02-08,Kolkata,Keyboard,4,2000,Delivered
+10131,2026-12-17,kolkata,Mouse,2,700,Delivered
+10132,2026-01-22,Delhi,Webcam,9,1250,Delivered
+10133,2026-02-05,Kolkata,Mouse,6,₹700.00,Delivered
+10134,2026-09-08,CHENNAI,Monitor,7,12500,Cancelled
+10135,2026-12-29,Mumbai,Monitor,7,12500,Delivered
+10136,2026-11-30, Delhi,Webcam,9,1250,Delivered
+10137,2026-08-12,Kolkata,Monitor,5,12500,Delivered
+10138,2026-02-14,Delhi,Keyboard,8,2000,Delivered
+10139,2026-10-19,Kolkata,Monitor,7,12500,Delivered
+10140,2026-06-16,Mumbai,Monitor,8,12500,Delivered
+10141,2026-06-24,Delhi  ,Mouse,5,₹700.00,Delivered
+10142,2026-04-08,Chennai,Webcam,4,1250,Delivered
+10143,12/10/2026,Mumbai,Monitor,8,12500,Delivered
+10144,2026-08-18,Chennai,Monitor,2,"₹12,500.00",Delivered
+10145,2026-12-21,Mumbai,Monitor,5,12500,Delivered
+10146,2026-08-31,Kolkata,Mouse,9,700,Delivered
+10147,2026-06-19,Delhi,Webcam,8,1250,Delivered
+10148,2026-04-29,Chennai,Mouse,4,700,Delivered
+10149,2026-12-20,Mumbai,Webcam,4,1250,Delivered
+10150,2026-05-22,Kolkata,Monitor,9,12500,Delivered
+10151,2026-04-10,Delhi,Headphones,4,1500,Delivered
+10152,2026-01-08,Kolkata,Mouse,3,700,Delivered
+11313,2026-06-20,Delhi,Mouse,7,700,Delivered
+10153,11/10/2026,Delhi  ,Headphones,3,1500,Delivered
+10154,2026-02-22, Chennai,Monitor,5,12500,Delivered
+10155,2026-06-24,Mumbai,Monitor,1,12500,Delivered
+10156,28/02/2026,Chennai,Monitor,7,12500,Delivered
+10157,2026-11-19,Chennai,Webcam,3,1250,Delivered
+10158,2026-06-05,Chennai,Webcam,4,1250,Delivered
+10466,2026-11-25,Pune,Keyboard,6,2000,Cancelled
+10159,07/11/2026,KOLKATA,Monitor,4,12500,Delivered
+10160,2026-08-19,PUNE,Monitor,5,12500,Returned
+10161,2026-06-06,Kolkata,Monitor,1,"₹12,500.00",Delivered
+10162,2026-04-17,Mumbai,Headphones,5,"₹1,500.00",Delivered
+10163,03/05/2026,Mumbai,Keyboard,9,"₹2,000.00",Delivered
+10164,2026-07-29,pune,Headphones,8,"₹1,500.00",Delivered
+10165,2026-05-28,Delhi,Keyboard,8,2000,Delivered
+10166,2026-05-16,Kolkata,Keyboard,4,2000,Delivered
+10167,2026-04-26,MUMBAI,Webcam,5,1250,Returned
+10168,2026-01-31,Mumbai  ,Headphones,5,1500,Delivered
+10169,2026-05-28,Pune,Webcam,2,1250,Delivered
+10170,2026-12-25,Pune,Mouse,5,700,Delivered
+10171,2026-08-13,Chennai,Monitor,1,12500,Returned
+10172,2026-11-06,Delhi,Mouse,1,700,Delivered
+10173,2026-10-28,Chennai,Webcam,5,"₹1,250.00",Delivered
+10174,2026-08-29,KOLKATA,Keyboard,8,2000,Returned
+10175,2026-10-27,Pune,Keyboard,8,2000,Cancelled
+10176,2026-06-28, Pune,Monitor,6,12500,Delivered
+10177,2026-03-24,DELHI,Headphones,7,1500,Delivered
+10178,2026-12-06,Pune,Mouse,9,700,Delivered
+10179,2026-06-11,delhi,Headphones,6,1500,Delivered
+10180,2026-09-21,Chennai,Monitor,9,12500,Delivered
+10181,2026-04-07, Kolkata,Headphones,6,1500,Delivered
+10182,17/11/2026,Pune  ,Monitor,1,12500,Delivered
+10183,09/03/2026,Delhi,Webcam,8,1250,Returned
+10184,04/03/2026,Chennai,Monitor,4,12500,Delivered
+10185,2026-10-10,Chennai,Mouse,9,700,Delivered
+10186,2026-02-28,Pune,Keyboard,2,2000,Delivered
+10187,13/09/2026,Delhi,Keyboard,9,2000,Delivered
+10188,05/09/2026,Pune  ,Monitor,4,12500,Delivered
+10477,2026-04-30,Kolkata,Mouse,6,700,Delivered
+10189,2026-07-16,mumbai,Keyboard,9,2000,Delivered
+10190,2026-02-05,Delhi,Keyboard,7,2000,Delivered
+10191,17/05/2026,Chennai,Webcam,5,1250,Delivered
+10192,2026-10-24,Pune,Webcam,3,1250,Delivered
+10193,2026-06-26,Delhi,Monitor,9,12500,Delivered
+10194,2026-08-22,Delhi,Monitor,4,12500,Cancelled
+10195,2026-10-20,Pune,Keyboard,4,2000,Returned
+10196,2026-01-23,Delhi,Monitor,8,12500,Delivered
+10197,2026-07-17,Mumbai,Monitor,8,12500,Cancelled
+10198,2026-09-15,kolkata,Keyboard,6,2000,Returned
+10199,2026-02-21,KOLKATA,Monitor,8,12500,Delivered
+10200,29/07/2026,Mumbai,Keyboard,2,2000,Delivered
+10201,2026-06-23,KOLKATA,Mouse,7,700,Delivered
+10202,2026-12-12,Kolkata,Mouse,7,700,Cancelled
+10203,05/10/2026,Chennai,Monitor,2,12500,Delivered
+10204,27/04/2026,Chennai,Mouse,7,700,Cancelled
+10205,2026-08-16,Mumbai,Headphones,5,1500,Returned
+10206,2026-06-16,Chennai  ,Headphones,,"₹1,500.00",Delivered
+10207,16/03/2026,Mumbai,Monitor,9,12500,Delivered
+10208,2026-03-29, Mumbai,Keyboard,2,2000,Delivered
+10209,2026-11-14,Mumbai,Monitor,8,12500,Returned
+10210,29/04/2026,Pune,Keyboard,5,2000,Delivered
+10211,2026-08-27,DELHI,Headphones,9,1500,Delivered
+10212,2026-06-26,Kolkata,Monitor,5,12500,Delivered
+10213,20/12/2026,Delhi,Monitor,8,12500,Returned
+10214,2026-07-16,Pune  ,Keyboard,2,2000,Delivered
+10215,2026-07-03,Kolkata,Webcam,5,1250,Cancelled
+10216,2026-01-12,Pune,Mouse,5,700,Delivered
+10217,07/11/2026,Pune  ,Headphones,5,1500,Delivered
+10218,2026-11-07,Delhi,Keyboard,4,2000,Delivered
+10219,2026-05-09,Mumbai,Webcam,2,1250,Returned
+10220,2026-06-08,Pune,Headphones,1,1500,Delivered
+10221,16/02/2026,Delhi,Keyboard,6,2000,Delivered
+10222,2026-04-13,Mumbai  ,Keyboard,9,2000,Returned
+10223,29/09/2026,Kolkata,Mouse,5,700,Returned
+10224,2026-09-04,Delhi,Mouse,6,700,Returned
+10225,08/02/2026,Mumbai,Monitor,4,12500,Returned
+10226,2026-10-13, Delhi,Monitor,2,12500,Delivered
+10227,2026-05-16,Kolkata,Headphones,2,1500,Delivered
+10228,2026-10-27,Pune,Mouse,6,700,Delivered
+10229,2026-08-30,Chennai  ,Keyboard,9,2000,Delivered
+10230,2026-04-24, Chennai,Webcam,8,1250,Returned
+10231,2026-11-29,Pune,Mouse,2,700,Delivered
+10232,2026-06-05,Pune,Headphones,2,1500,Delivered
+10233,2026-03-11,Pune,Webcam,8,1250,Delivered
+10234,2026-08-03,kolkata,Webcam,3,1250,Returned
+10235,2026-09-08,Kolkata,Headphones,7,1500,Cancelled
+10236,2026-01-17,Delhi,Mouse,4,700,Delivered
+10237,2026-07-05, Chennai,Keyboard,6,2000,Delivered
+10238,01/02/2026,Pune,Mouse,5,700,Delivered
+10239,2026-08-21,Chennai,Headphones,4,"₹1,500.00",Delivered
+10240,2026-01-11,Chennai,Webcam,6,"₹1,250.00",Delivered
+10241,2026-10-17,Mumbai,Keyboard,2,"₹2,000.00",Returned
+10242,2026-04-17,Kolkata,Webcam,4,1250,Returned
+10243,2026-06-18,Mumbai,Keyboard,1,2000,Delivered
+10244,2026-03-08,Kolkata,Keyboard,5,2000,Delivered
+10245,05/12/2026, Chennai,Headphones,3,1500,Delivered
+10246,2026-10-29,Delhi,Keyboard,1,2000,Delivered
+10247,2026-03-06,Pune,Headphones,9,1500,Delivered
+10248,2026-09-01,Pune,Headphones,6,1500,Delivered
+10249,2026-08-20,Kolkata  ,Headphones,4,"₹1,500.00",Cancelled
+10250,2026-12-04,Kolkata  ,Headphones,5,1500,Delivered
+10251,2026-02-01,Pune,Headphones,7,1500,Delivered
+10252,2026-09-09,Pune,Headphones,2,1500,Returned
+10253,2026-11-08,Mumbai,Mouse,2,700,Delivered
+10254,2026-11-21,Kolkata,Webcam,9,"₹1,250.00",Delivered
+10255,2026-11-02,Kolkata,Monitor,5,12500,Delivered
+10256,2026-08-09,Chennai  ,Webcam,2,1250,Returned
+10257,2026-04-21,Pune,Webcam,8,1250,Returned
+10258,2026-06-23,Pune,Monitor,7,12500,Delivered
+10259,2026-06-10,Pune,Headphones,6,"₹1,500.00",Delivered
+10260,2026-03-20,Pune,Mouse,2,700,Delivered
+10261,2026-02-17,Pune,Headphones,2,1500,Delivered
+10262,2026-03-08,Kolkata,Mouse,1,700,Delivered
+10263,2026-10-15,Delhi,Webcam,2,1250,Delivered
+10264,2026-01-27,Delhi,Monitor,5,12500,Delivered
+10265,2026-09-17,Mumbai  ,Webcam,3,1250,Delivered
+10266,25/02/2026,Delhi,Keyboard,9,"₹2,000.00",Delivered
+10267,2026-10-21,Mumbai,Mouse,7,700,Returned
+10268,2026-11-11,Kolkata,Webcam,1,1250,Delivered
+10269,2026-01-15,Mumbai,Mouse,5,700,Delivered
+10270,2026-06-23,Delhi  ,Mouse,1,700,Delivered
+10271,17/10/2026,Pune,Keyboard,2,2000,Delivered
+10272,2026-02-16,Kolkata,Headphones,4,1500,Delivered
+10273,2026-06-24,Mumbai,Monitor,6,"₹12,500.00",Delivered
+10274,2026-10-18,Kolkata,Mouse,2,700,Returned
+10275,2026-03-22,Kolkata,Keyboard,1,2000,Delivered
+10276,2026-08-15,Pune,Mouse,8,700,Delivered
+10277,20/05/2026,Mumbai,Monitor,9,12500,Delivered
+10278,2026-02-26,Delhi,Monitor,8,"₹12,500.00",Delivered
+10279,2026-01-24,Mumbai,Mouse,7,₹700.00,Cancelled
+10280,2026-01-04,Mumbai,Headphones,5,"₹1,500.00",Cancelled
+10281,2026-05-11,Delhi,Keyboard,6,2000,Delivered
+10282,2026-08-09,Mumbai,Monitor,3,12500,Delivered
+10283,2026-09-14,Kolkata,Keyboard,6,2000,Delivered
+10284,2026-08-12,Chennai,Headphones,8,1500,Cancelled
+10285,2026-10-22,Pune,Mouse,7,700,Delivered
+10286,2026-05-29,Chennai,Monitor,7,"₹12,500.00",Delivered
+10287,2026-03-29,Kolkata,Mouse,8,₹700.00,Returned
+11252,2026-07-26,Mumbai,Webcam,5,1250,Delivered
+10288,2026-02-15,Pune,Mouse,2,₹700.00,Delivered
+10289,2026-07-25,Kolkata,Webcam,2,1250,Delivered
+10290,2026-06-23,MUMBAI,Mouse,6,₹700.00,Delivered
+10291,2026-09-19,Chennai,Headphones,9,1500,Delivered
+10292,2026-06-29, Mumbai,Mouse,4,700,Delivered
+10293,12/04/2026,Mumbai,Mouse,3,700,Delivered
+10294,2026-04-01,Pune,Headphones,8,"₹1,500.00",Delivered
+10295,2026-08-18,Kolkata,Webcam,6,1250,Returned
+10296,2026-03-19,Pune,Mouse,2,700,Delivered
+10297,2026-05-21,KOLKATA,Mouse,1,700,Delivered
+10298,2026-06-08,Pune,Headphones,8,1500,Delivered
+10299,2026-05-27,chennai,Mouse,2,700,Delivered
+10300,2026-07-16,Pune,Webcam,9,1250,Cancelled
+10301,2026-08-19,Kolkata,Headphones,4,1500,Delivered
+10302,2026-09-14,Mumbai,Monitor,1,12500,Delivered
+10303,2026-02-13,Kolkata,Mouse,3,700,Delivered
+11081,2026-01-07,Mumbai,Headphones,8,1500,Cancelled
+10304,2026-08-13, Kolkata,Monitor,9,12500,Delivered
+10305,2026-07-10,Delhi,Mouse,7,₹700.00,Delivered
+10306,2026-12-14,Kolkata,Mouse,1,700,Delivered
+10307,2026-02-03,Delhi,Mouse,2,700,Delivered
+10308,2026-05-26,Delhi,Monitor,3,12500,Delivered
+10309,06/12/2026, Mumbai,Webcam,6,1250,Delivered
+10310,2026-03-08,kolkata,Monitor,2,12500,Delivered
+10311,2026-11-26,Delhi,Monitor,3,12500,Delivered
+10312,2026-02-17,Pune,Webcam,9,1250,Delivered
+10313,2026-06-08,Mumbai,Mouse,4,700,Delivered
+10314,09/04/2026,Mumbai,Monitor,3,12500,Delivered
+10315,2026-02-21,Kolkata,Mouse,9,700,Returned
+10316,2026-01-20,Delhi,Webcam,3,"₹1,250.00",Delivered
+10317,25/03/2026,Mumbai,Keyboard,3,2000,Delivered
+10318,2026-07-30,Delhi,Headphones,4,1500,Cancelled
+10319,2026-05-26,Pune,Webcam,4,"₹1,250.00",Delivered
+10320,2026-08-29,Mumbai,Mouse,6,700,Delivered
+10321,2026-08-14,Pune,Webcam,5,1250,Delivered
+10322,2026-09-28,Pune,Webcam,3,1250,Returned
+10323,2026-03-12,Delhi,Webcam,1,1250,Delivered
+10641,2026-09-26,Chennai,Mouse,5,700,Delivered
+10324,2026-10-11,Chennai,Mouse,9,₹700.00,Returned
+10325,12/02/2026,Mumbai  ,Mouse,5,700,Delivered
+10326,2026-03-17,Pune,Webcam,2,1250,Cancelled
+10327,2026-08-19,Delhi,Keyboard,1,2000,Delivered
+10328,2026-09-15,Delhi,Monitor,4,12500,Delivered
+10329,2026-07-11,Mumbai,Headphones,1,1500,Delivered
+10330,2026-11-29,DELHI,Headphones,3,1500,Delivered
+10331,30/08/2026,Mumbai,Mouse,8,₹700.00,Delivered
+10332,2026-02-10,Chennai,Headphones,5,1500,Delivered
+10333,2026-10-08,Kolkata,Keyboard,9,2000,Delivered
+10334,2026-05-02,Delhi,Mouse,2,700,Delivered
+10335,2026-11-24,Kolkata,Monitor,8,12500,Delivered
+10336,02/11/2026,Kolkata,Monitor,1,12500,Delivered
+10337,04/05/2026,MUMBAI,Webcam,5,"₹1,250.00",Delivered
+10338,2026-06-30,Mumbai,Webcam,7,1250,Delivered
+10339,2026-09-26,Delhi,Headphones,2,"₹1,500.00",Cancelled
+10340,2026-09-17,Kolkata,Webcam,9,1250,Delivered
+10341,23/01/2026,PUNE,Monitor,6,12500,Delivered
+10342,02/07/2026, Chennai,Headphones,6,1500,Delivered
+10343,2026-10-25,Delhi,Headphones,3,1500,Delivered
+10344,2026-06-23,Mumbai,Webcam,8,1250,Cancelled
+10345,20/11/2026,Mumbai  ,Monitor,3,12500,Delivered
+10346,2026-01-19,Delhi,Monitor,4,12500,Delivered
+10347,2026-01-22,Delhi,Keyboard,5,2000,Delivered
+10348,2026-08-31,Delhi,Webcam,1,1250,Delivered
+10349,27/05/2026,Delhi,Keyboard,1,2000,Returned
+10350,2026-05-20,Chennai,Mouse,6,700,Delivered
+11818,2026-02-25,Delhi,Monitor,8,12500,Delivered
+10351,2026-08-14,Pune,Monitor,6,12500,Cancelled
+10352,21/12/2026,Pune,Monitor,6,12500,Cancelled
+10353,2026-05-17,Chennai,Webcam,N/A,1250,Delivered
+10354,2026-04-03,Kolkata,Webcam,5,1250,Delivered
+10355,2026-06-17,Delhi,Headphones,5,1500,Delivered
+10356,2026-03-27,Pune,Monitor,6,12500,Delivered
+10357,11/11/2026,Pune,Mouse,5,₹700.00,Delivered
+10358,2026-02-08,Pune,Headphones,6,1500,Delivered
+10359,2026-01-16,Mumbai  ,Keyboard,8,2000,Delivered
+10360,2026-05-01,Delhi,Headphones,6,1500,Delivered
+10361,2026-01-17,Kolkata,Webcam,3,"₹1,250.00",Delivered
+10362,2026-07-10,Pune,Mouse,2,700,Delivered
+10363,2026-07-07,Pune,Webcam,6,"₹1,250.00",Delivered
+10364,2026-02-28,Chennai,Keyboard,3,2000,Delivered
+10365,15/10/2026,Chennai  ,Monitor,5,12500,Delivered
+10366,2026-04-20,Kolkata,Monitor,5,"₹12,500.00",Delivered
+10367,13/04/2026,Chennai,Monitor,3,12500,Returned
+10368,2026-03-30,Pune,Monitor,2,12500,Returned
+10369,2026-12-08,Delhi,Mouse,2,700,Delivered
+10370,2026-06-03,Mumbai,Mouse,3,700,Delivered
+10371,2026-04-25,CHENNAI,Webcam,4,1250,Delivered
+10372,2026-09-10,Chennai,Keyboard,6,2000,Delivered
+10373,2026-08-28,Kolkata,Mouse,3,700,Delivered
+10374,2026-02-03,Delhi,Headphones,,"₹1,500.00",Cancelled
+10375,2026-09-27,Pune,Monitor,7,12500,Returned
+10376,2026-03-06,Delhi,Headphones,2,1500,Delivered
+10377,2026-06-26,Mumbai  ,Webcam,9,1250,Delivered
+10378,2026-03-08,Pune,Keyboard,9,2000,Returned
+10379,2026-03-05, Kolkata,Headphones,3,1500,Delivered
+10380,2026-06-15,Mumbai  ,Keyboard,6,"₹2,000.00",Cancelled
+10381,2026-05-26,Chennai,Webcam,5,"₹1,250.00",Delivered
+10382,2026-05-21,Mumbai,Webcam,5,1250,Delivered
+10383,15/09/2026,Mumbai,Headphones,3,1500,Delivered
+10384,06/11/2026,Delhi,Webcam,1,1250,Returned
+10385,11/02/2026,Chennai,Headphones,5,"₹1,500.00",Delivered
+10386,2026-08-02,Kolkata,Webcam,1,1250,Delivered
+10387,2026-05-29, Delhi,Webcam,8,1250,Delivered
+10388,2026-06-02,Pune,Monitor,2,12500,Delivered
+10389,2026-08-14,Pune,Keyboard,8,2000,Delivered
+10390,07/11/2026,Mumbai,Mouse,6,700,Returned
+10391,2026-06-26,Pune,Mouse,3,700,Delivered
+10392,2026-10-15,CHENNAI,Webcam,6,1250,Delivered
+10393,17/05/2026,Pune,Headphones,4,1500,Delivered
+10394,2026-05-29,Pune  ,Headphones,7,1500,Delivered
+10395,2026-06-17,Kolkata  ,Keyboard,6,2000,Delivered
+10396,2026-09-13,Kolkata,Keyboard,8,2000,Delivered
+10397,2026-09-12,Chennai,Mouse,2,700,Cancelled
+10398,2026-08-23,Mumbai,Webcam,4,1250,Delivered
+10399,2026-01-26,Delhi,Headphones,8,1500,Delivered
+10278,2026-02-26,Delhi,Monitor,8,"₹12,500.00",Delivered
+10400,2026-05-27,Kolkata,Monitor,1,12500,Returned
+10401,10/03/2026,Delhi,Monitor,6,12500,Delivered
+10402,2026-01-24,Pune,Mouse,1,700,Delivered
+10403,2026-07-05,Kolkata,Keyboard,5,2000,Delivered
+10404,2026-08-19,Kolkata,Webcam,5,1250,Returned
+10405,2026-12-15,Kolkata,Webcam,2,1250,Delivered
+10406,2026-07-21,Delhi,Headphones,6,1500,Delivered
+10407,2026-03-15,MUMBAI,Mouse,9,700,Delivered
+10408,2026-01-24,Chennai  ,Headphones,3,1500,Delivered
+10409,2026-09-23,Pune,Monitor,3,12500,Delivered
+10410,13/03/2026,Delhi,Webcam,6,1250,Delivered
+10411,2026-06-03,Kolkata,Webcam,6,1250,Delivered
+10412,2026-09-30, Pune,Webcam,5,1250,Delivered
+10413,08/07/2026,Delhi,Headphones,2,1500,Cancelled
+10414,2026-06-07, Chennai,Webcam,8,1250,Delivered
+10415,2026-10-23,Mumbai,Webcam,1,1250,Delivered
+10416,2026-09-26,Kolkata,Keyboard,7,2000,Delivered
+10417,2026-01-17,Kolkata  ,Keyboard,2,2000,Delivered
+10418,2026-06-10,Pune,Monitor,3,12500,Delivered
+10419,2026-07-30,kolkata,Keyboard,8,2000,Returned
+10420,2026-12-28,Mumbai,Headphones,9,"₹1,500.00",Delivered
+10421,2026-12-06,Pune,Mouse,9,700,Delivered
+10422,2026-08-24,Kolkata  ,Keyboard,6,2000,Delivered
+10423,2026-11-09,Pune,Mouse,4,700,Cancelled
+10424,2026-10-13,Delhi,Mouse,4,700,Cancelled
+10425,2026-05-28,Mumbai,Mouse,8,700,Delivered
+10426,14/10/2026,delhi,Mouse,5,700,Delivered
+10427,2026-07-14,Pune,Webcam,6,1250,Cancelled
+10428,2026-05-29,Chennai,Keyboard,5,"₹2,000.00",Cancelled
+10429,2026-06-27,Pune,Headphones,5,1500,Delivered
+10430,2026-04-14,Kolkata  ,Keyboard,5,2000,Cancelled
+10431,2026-03-12,Chennai,Mouse,4,₹700.00,Delivered
+10432,2026-04-26,Mumbai,Webcam,1,"₹1,250.00",Delivered
+10433,2026-08-30,Chennai,Mouse,3,700,Delivered
+10434,2026-03-22,Pune,Webcam,8,"₹1,250.00",Delivered
+10435,2026-05-28,Delhi,Keyboard,5,2000,Delivered
+10436,2026-11-30,Kolkata,Headphones,4,1500,Delivered
+10437,31/03/2026,Pune,Headphones,3,1500,Cancelled
+10438,2026-07-23,Pune,Headphones,3,1500,Cancelled
+10439,2026-01-20,Chennai,Mouse,5,700,Delivered
+10149,2026-12-20,Mumbai,Webcam,4,1250,Delivered
+10440,2026-06-21,DELHI,Headphones,8,"₹1,500.00",Cancelled
+10441,2026-09-26,PUNE,Webcam,3,1250,Returned
+10442,2026-05-20,MUMBAI,Monitor,2,12500,Delivered
+10443,2026-11-28,delhi,Monitor,3,12500,Delivered
+10444,2026-06-01,Kolkata,Mouse,4,700,Delivered
+10445,2026-08-07,Kolkata,Monitor,6,12500,Delivered
+10446,2026-04-05,mumbai,Headphones,8,1500,Delivered
+10447,2026-01-04,Delhi,Keyboard,7,2000,Delivered
+10448,2026-06-18,Delhi,Mouse,1,700,Delivered
+10449,2026-12-21,Mumbai,Mouse,1,700,Delivered
+10450,2026-06-07,Mumbai  ,Monitor,7,12500,Delivered
+10451,2026-12-20,Chennai,Mouse,5,₹700.00,Delivered
+10452,23/04/2026,Mumbai,Keyboard,8,2000,Delivered
+10453,11/07/2026,Pune,Webcam,9,1250,Returned
+10454,2026-12-07,Mumbai,Webcam,4,1250,Delivered
+10455,11/02/2026,Kolkata,Webcam,8,1250,Delivered
+10456,09/02/2026,Kolkata,Mouse,2,700,Delivered
+10457,2026-09-16,Mumbai,Webcam,9,1250,Delivered
+10458,2026-09-24,pune,Mouse,2,700,Delivered
+10459,2026-09-08,Chennai,Webcam,9,1250,Delivered
+10460,2026-08-21,Mumbai,Headphones,9,1500,Delivered
+10461,2026-01-30,Kolkata,Webcam,8,1250,Delivered
+10462,2026-01-12,Pune,Mouse,5,700,Returned
+10463,2026-10-24,Chennai,Keyboard,1,2000,Delivered
+10464,2026-10-05,Chennai,Headphones,2,1500,Cancelled
+10465,17/01/2026,Delhi,Monitor,7,12500,Delivered
+10466,2026-11-25,Pune,Keyboard,6,2000,Cancelled
+10467,18/08/2026,PUNE,Monitor,7,12500,Delivered
+10468,2026-03-10,Delhi,Webcam,2,1250,Delivered
+10469,2026-07-21,Kolkata,Webcam,3,1250,Delivered
+10470,2026-01-02,chennai,Keyboard,5,2000,Delivered
+10471,2026-08-06,Kolkata,Webcam,7,1250,Returned
+10472,2026-08-24,Delhi,Keyboard,3,"₹2,000.00",Delivered
+10473,17/01/2026,Pune,Headphones,1,1500,Delivered
+10474,2026-02-21,kolkata,Headphones,1,1500,Delivered
+10475,2026-05-06,Chennai,Headphones,7,1500,Delivered
+10476,2026-04-22, Chennai,Webcam,3,1250,Delivered
+10477,2026-04-30,Kolkata,Mouse,6,700,Delivered
+10478,2026-05-02,Delhi,Mouse,3,700,Cancelled
+10479,2026-04-24,PUNE,Webcam,5,"₹1,250.00",Delivered
+10480,2026-10-30,Mumbai,Webcam,7,1250,Delivered
+10481,2026-06-26,Pune,Headphones,9,1500,Delivered
+10482,29/07/2026,Mumbai,Monitor,5,12500,Delivered
+10483,2026-08-31,Mumbai,Webcam,4,1250,Delivered
+10484,2026-08-26,Chennai,Keyboard,9,2000,Delivered
+10485,2026-10-13,Kolkata,Monitor,3,12500,Delivered
+10486,15/04/2026,Delhi,Mouse,2,₹700.00,Cancelled
+11584,2026-03-08,Mumbai,Webcam,1,1250,Returned
+10487,2026-02-17, Kolkata,Mouse,4,₹700.00,Delivered
+10488,11/12/2026, Kolkata,Monitor,1,12500,Returned
+10489,28/10/2026,Kolkata,Keyboard,4,2000,Delivered
+10490,2026-06-05,Chennai,Mouse,4,700,Cancelled
+10491,2026-09-03,Mumbai,Headphones,4,1500,Delivered
+10492,2026-10-10,Delhi,Keyboard,5,2000,Delivered
+10493,2026-11-29,Delhi,Webcam,5,1250,Delivered
+10494,2026-09-12,Pune,Webcam,2,1250,Returned
+10495,2026-06-13,Mumbai,Monitor,6,12500,Delivered
+10496,16/10/2026,Mumbai,Headphones,3,1500,Delivered
+10497,2026-10-27,Kolkata,Webcam,7,"₹1,250.00",Delivered
+10498,2026-06-18,Mumbai,Keyboard,7,2000,Delivered
+10499,2026-09-13,Kolkata,Keyboard,6,"₹2,000.00",Delivered
+10500,2026-11-25,Pune,Monitor,8,12500,Delivered
+10501,2026-03-28,Mumbai,Mouse,9,700,Delivered
+10502,25/11/2026,Chennai,Webcam,9,1250,Delivered
+10503,2026-12-09,Chennai,Headphones,1,1500,Delivered
+10504,04/02/2026,Mumbai  ,Keyboard,1,2000,Delivered
+10505,2026-07-11,Chennai,Monitor,8,12500,Delivered
+10506,2026-01-04,Kolkata,Headphones,9,1500,Delivered
+10507,29/09/2026,Delhi,Headphones,9,"₹1,500.00",Cancelled
+10508,2026-09-15,Pune,Headphones,3,1500,Delivered
+10509,2026-09-26,Mumbai,Headphones,4,1500,Delivered
+10510,10/05/2026,Delhi,Webcam,5,1250,Delivered
+10511,2026-07-11,Pune  ,Headphones,8,1500,Delivered
+10512,03/06/2026,Chennai,Keyboard,1,2000,Delivered
+10513,2026-07-13,Kolkata,Monitor,8,12500,Delivered
+10514,2026-12-26,Mumbai  ,Headphones,2,"₹1,500.00",Delivered
+10817,2026-01-05,Mumbai,Headphones,3,1500,Delivered
+10515,2026-11-27,Delhi,Monitor,2,12500,Returned
+10516,2026-04-28,mumbai,Headphones,8,1500,Delivered
+10517,2026-12-17,delhi,Headphones,9,"₹1,500.00",Delivered
+10518,2026-04-02,Delhi,Headphones,1,1500,Cancelled
+10519,2026-03-15,Pune  ,Webcam,2,1250,Delivered
+10520,2026-05-04, Kolkata,Webcam,7,"₹1,250.00",Delivered
+10521,2026-06-19,Pune,Webcam,3,1250,Delivered
+10522,2026-09-14,Delhi,Headphones,1,1500,Delivered
+10523,2026-02-08,Delhi,Keyboard,7,2000,Cancelled
+10524,2026-01-16,Delhi,Mouse,8,700,Delivered
+10525,2026-10-11,Pune,Mouse,7,700,Delivered
+10526,05/12/2026,Pune,Webcam,2,1250,Delivered
+10527,2026-05-07,chennai,Mouse,2,700,Delivered
+10528,2026-12-31,Mumbai,Monitor,7,12500,Delivered
+10529,2026-02-16,Chennai,Headphones,5,"₹1,500.00",Delivered
+10530,2026-02-22,Mumbai,Mouse,2,₹700.00,Delivered
+10531,2026-10-13,Kolkata,Monitor,9,12500,Delivered
+10532,15/02/2026,Delhi,Headphones,9,1500,Delivered
+10533,2026-06-16,Pune,Webcam,1,1250,Delivered
+10534,13/02/2026,Kolkata,Monitor,4,12500,Delivered
+10535,17/12/2026,Pune,Keyboard,3,2000,Delivered
+10536,2026-05-18,Pune,Mouse,3,700,Delivered
+10537,2026-05-22, Pune,Monitor,5,12500,Delivered
+10538,2026-07-04,Delhi,Headphones,4,1500,Delivered
+10539,2026-11-01,Kolkata,Monitor,4,12500,Delivered
+10540,2026-06-05,Chennai  ,Keyboard,7,2000,Delivered
+10541,2026-07-14,Delhi,Webcam,8,1250,Delivered
+10542,2026-03-11,Delhi,Webcam,6,1250,Delivered
+10543,2026-09-03,Delhi,Keyboard,3,2000,Cancelled
+10544,2026-05-30,Pune,Mouse,4,700,Delivered
+10545,2026-07-21,Delhi,Mouse,2,700,Cancelled
+10546,2026-10-31,Kolkata,Keyboard,3,2000,Delivered
+10547,2026-01-14,Pune,Webcam,4,1250,Delivered
+10548,2026-12-21,Chennai,Mouse,7,700,Delivered
+10549,2026-11-21,Delhi,Keyboard,4,2000,Delivered
+10550,05/08/2026,Pune,Keyboard,2,2000,Delivered
+10551,2026-09-03,Kolkata,Webcam,7,1250,Delivered
+10552,06/10/2026,Chennai,Monitor,6,12500,Delivered
+10553,2026-11-01,Chennai,Webcam,2,1250,Delivered
+10554,27/03/2026, Kolkata,Mouse,1,₹700.00,Delivered
+10555,2026-06-19,Pune,Monitor,2,12500,Delivered
+10556,24/04/2026,Kolkata,Mouse,9,700,Delivered
+10557,2026-04-24,pune,Webcam,6,1250,Delivered
+10591,2026-12-19,Delhi,Webcam,7,"₹1,250.00",Delivered
+10558,2026-12-20,Kolkata,Webcam,3,1250,Delivered
+10559,05/09/2026,CHENNAI,Headphones,,1500,Delivered
+10560,2026-03-01,Mumbai  ,Headphones,6,1500,Delivered
+10561,2026-04-16,Kolkata,Monitor,8,"₹12,500.00",Delivered
+10562,13/08/2026,Pune,Headphones,6,1500,Delivered
+10563,2026-12-30,Chennai,Headphones,1,1500,Returned
+10564,2026-12-13,Mumbai,Headphones,4,1500,Delivered
+10565,2026-03-23,Delhi,Webcam,9,"₹1,250.00",Delivered
+10566,2026-04-29,Pune,Monitor,3,12500,Delivered
+10567,2026-07-22,Chennai,Monitor,4,12500,Delivered
+10568,2026-07-19, Chennai,Monitor,4,12500,Delivered
+10569,2026-10-23,Chennai,Headphones,9,1500,Delivered
+10570,2026-04-11,Pune,Mouse,2,700,Delivered
+10571,2026-09-28,Delhi,Monitor,7,"₹12,500.00",Delivered
+10572,2026-02-28,Delhi,Webcam,6,1250,Returned
+10573,30/03/2026,Delhi,Webcam,2,1250,Delivered
+10574,2026-03-02,Mumbai,Mouse,5,700,Delivered
+10575,2026-12-22,Mumbai,Mouse,9,700,Delivered
+10576,2026-03-12,KOLKATA,Webcam,7,1250,Delivered
+10577,2026-11-22,Kolkata,Monitor,3,12500,Delivered
+10578,2026-05-28,Mumbai,Monitor,3,12500,Delivered
+10579,2026-11-14,CHENNAI,Monitor,6,12500,Cancelled
+10580,2026-03-11,Mumbai,Monitor,7,12500,Cancelled
+10581,2026-12-01,Pune,Webcam,,1250,Delivered
+10582,2026-12-30,Pune,Monitor,8,12500,Delivered
+10583,2026-01-16,Mumbai,Webcam,5,1250,Delivered
+10584,03/10/2026,Delhi,Keyboard,3,2000,Delivered
+10585,2026-09-11,Kolkata,Webcam,9,1250,Delivered
+10586,2026-05-18,Kolkata,Headphones,6,1500,Delivered
+10587,2026-08-14,Kolkata,Headphones,4,1500,Cancelled
+10588,2026-12-01,mumbai,Headphones,5,1500,Returned
+10589,2026-08-19,Delhi,Headphones,6,1500,Returned
+10590,13/08/2026,Chennai,Headphones,4,1500,Delivered
+10591,2026-12-19,Delhi,Webcam,7,"₹1,250.00",Delivered
+10592,2026-04-16,Mumbai,Keyboard,1,2000,Delivered
+10593,2026-05-24,Kolkata,Webcam,9,1250,Delivered
+10594,29/05/2026,Kolkata,Mouse,5,₹700.00,Cancelled
+10595,2026-12-14,Chennai,Webcam,3,1250,Cancelled
+10596,31/01/2026,Delhi,Monitor,3,"₹12,500.00",Delivered
+10597,2026-05-08,Mumbai  ,Keyboard,6,2000,Returned
+10598,2026-09-08,Mumbai,Monitor,5,12500,Delivered
+10599,2026-08-20, Chennai,Monitor,2,12500,Delivered
+10600,2026-12-22,Delhi,Mouse,8,700,Cancelled
+10601,25/10/2026,Chennai,Mouse,2,700,Delivered
+10602,2026-11-22,Delhi,Monitor,2,12500,Delivered
+10603,2026-04-22,Pune,Monitor,4,12500,Delivered
+10604,26/05/2026,Delhi,Mouse,9,700,Delivered
+10605,2026-09-06,DELHI,Webcam,1,1250,Delivered
+10606,2026-01-09,Chennai,Monitor,3,12500,Delivered
+10607,2026-08-08,Mumbai,Headphones,3,1500,Returned
+10608,2026-03-23, Delhi,Mouse,2,700,Delivered
+10609,2026-02-12,Delhi,Mouse,3,₹700.00,Delivered
+10610,2026-12-25,Mumbai,Mouse,7,700,Delivered
+10611,2026-01-01,Mumbai,Headphones,8,1500,Delivered
+10612,2026-04-26,Kolkata,Webcam,8,"₹1,250.00",Delivered
+10613,2026-03-03,Pune,Mouse,3,700,Delivered
+10614,2026-07-16,Chennai,Keyboard,2,2000,Delivered
+10615,2026-06-03,Mumbai,Mouse,7,700,Delivered
+10616,2026-11-25, Mumbai,Keyboard,2,2000,Delivered
+10617,2026-11-09,Mumbai,Headphones,8,1500,Delivered
+10618,2026-11-18,Mumbai,Keyboard,7,"₹2,000.00",Delivered
+10619,2026-04-22,CHENNAI,Monitor,2,12500,Delivered
+10620,2026-10-29,Pune,Headphones,6,1500,Cancelled
+10621,13/03/2026,mumbai,Mouse,5,700,Delivered
+10622,2026-10-11,Kolkata,Keyboard,5,2000,Delivered
+10623,2026-12-04,Delhi,Headphones,4,"₹1,500.00",Delivered
+10624,2026-04-07,Pune,Webcam,5,1250,Delivered
+10625,11/09/2026,Pune,Keyboard,2,2000,Delivered
+10626,06/02/2026,Kolkata,Webcam,1,"₹1,250.00",Cancelled
+10627,2026-03-09,Pune,Mouse,7,700,Delivered
+10628,2026-08-30,chennai,Keyboard,1,2000,Delivered
+10629,2026-05-15,Mumbai,Headphones,1,1500,Cancelled
+10630,2026-09-17,Delhi,Monitor,9,12500,Delivered
+10631,2026-12-26,Pune,Monitor,2,12500,Delivered
+10632,2026-11-12,Mumbai,Webcam,5,1250,Delivered
+10633,2026-09-19,Mumbai,Headphones,3,1500,Delivered
+10634,28/10/2026,chennai,Monitor,5,12500,Delivered
+10635,2026-01-30,Mumbai,Keyboard,2,2000,Cancelled
+10636,2026-08-21,Kolkata,Headphones,1,1500,Delivered
+10637,2026-03-03,CHENNAI,Keyboard,3,2000,Delivered
+10638,2026-09-12,Delhi,Keyboard,9,2000,Delivered
+10639,27/03/2026,Delhi,Mouse,3,₹700.00,Delivered
+10640,2026-03-02,Chennai,Mouse,6,700,Returned
+10641,2026-09-26,Chennai,Mouse,5,700,Delivered
+10642,2026-11-18,Chennai,Webcam,8,1250,Delivered
+10643,2026-01-29,Pune,Mouse,3,700,Delivered
+10644,2026-02-22,Kolkata,Mouse,2,700,Delivered
+10645,2026-01-02,Chennai,Webcam,1,1250,Delivered
+10646,06/07/2026,Pune,Monitor,3,"₹12,500.00",Delivered
+10647,2026-10-11,Pune,Headphones,4,1500,Delivered
+10648,2026-06-13,Delhi  ,Monitor,2,12500,Delivered
+10649,2026-09-15,Chennai,Headphones,3,1500,Delivered
+10650,2026-01-24,Pune,Webcam,2,"₹1,250.00",Returned
+10651,2026-06-09,Delhi,Mouse,2,700,Delivered
+10652,2026-07-08,Mumbai,Headphones,5,"₹1,500.00",Delivered
+10653,2026-11-15,Mumbai,Mouse,8,700,Delivered
+10654,2026-04-11,Kolkata,Monitor,4,12500,Delivered
+10655,2026-01-13,Mumbai,Monitor,,12500,Delivered
+10656,2026-06-21,Chennai,Headphones,7,1500,Returned
+10657,2026-02-23,Mumbai,Mouse,9,700,Cancelled
+10658,2026-09-09,chennai,Monitor,3,12500,Delivered
+10659,2026-01-23,Mumbai,Headphones,9,"₹1,500.00",Delivered
+10660,2026-08-23,Chennai,Mouse,2,₹700.00,Delivered
+10661,2026-02-08,Kolkata,Monitor,1,"₹12,500.00",Delivered
+10662,2026-05-02,Delhi,Keyboard,5,2000,Returned
+10663,2026-12-25,delhi,Monitor,6,"₹12,500.00",Delivered
+10664,2026-02-08,Mumbai  ,Keyboard,3,2000,Delivered
+10665,2026-02-25,Mumbai,Webcam,2,1250,Delivered
+10666,2026-06-10,Pune,Monitor,2,12500,Delivered
+10667,2026-08-20,DELHI,Keyboard,8,2000,Delivered
+10668,2026-02-16,Mumbai,Headphones,5,1500,Returned
+10669,2026-01-21,Mumbai,Webcam,6,"₹1,250.00",Delivered
+10670,02/07/2026,Pune,Keyboard,9,2000,Delivered
+10671,14/05/2026,Mumbai,Mouse,1,700,Cancelled
+10672,2026-10-12,Kolkata,Monitor,4,12500,Delivered
+10673,2026-03-13,Chennai  ,Headphones,1,1500,Delivered
+10674,08/03/2026,Mumbai,Keyboard,7,2000,Delivered
+10675,2026-10-26,Kolkata,Headphones,5,"₹1,500.00",Returned
+10676,2026-01-12,Chennai,Headphones,4,1500,Returned
+10677,2026-03-07,Chennai,Monitor,6,12500,Delivered
+10678,2026-01-26,Mumbai  ,Monitor,7,12500,Returned
+10679,2026-09-12,Chennai,Monitor,7,12500,Delivered
+10226,2026-10-13, Delhi,Monitor,2,12500,Delivered
+10680,2026-07-01,Mumbai,Keyboard,3,2000,Delivered
+10681,2026-03-18,Chennai,Monitor,4,12500,Delivered
+10682,2026-07-30,Kolkata,Monitor,8,12500,Delivered
+10683,2026-07-16,Mumbai,Mouse,7,700,Delivered
+11108,2026-03-20,Chennai,Keyboard,7,2000,Cancelled
+10684,2026-05-08,Kolkata,Webcam,1,"₹1,250.00",Cancelled
+10685,2026-09-03, Kolkata,Mouse,8,700,Delivered
+10686,2026-09-15,Delhi,Webcam,7,1250,Delivered
+10687,13/06/2026,Kolkata,Headphones,4,1500,Delivered
+10688,2026-01-30,Pune  ,Mouse,9,700,Delivered
+10689,2026-04-30,Mumbai,Webcam,2,1250,Delivered
+10690,17/05/2026,Kolkata,Keyboard,1,2000,Delivered
+10691,2026-10-22,Pune  ,Keyboard,6,2000,Cancelled
+10692,2026-04-01,Mumbai,Keyboard,6,2000,Returned
+10693,2026-10-30,Chennai,Mouse,6,700,Cancelled
+10694,2026-03-14,Kolkata,Webcam,4,1250,Returned
+10695,2026-10-05,Delhi,Monitor,3,12500,Delivered
+10696,2026-01-29,Mumbai,Headphones,4,1500,Delivered
+10697,01/01/2026,DELHI,Monitor,4,"₹12,500.00",Returned
+10698,2026-04-01,Delhi,Mouse,1,700,Delivered
+10699,27/12/2026,Mumbai  ,Webcam,2,1250,Returned
+10700,07/02/2026,Delhi,Mouse,7,700,Delivered
+10701,04/06/2026,Delhi,Mouse,3,₹700.00,Cancelled
+10702,2026-11-24,Pune,Monitor,6,12500,Delivered
+10703,2026-12-22,Kolkata,Webcam,6,1250,Delivered
+10704,2026-03-31,Pune,Webcam,5,1250,Delivered
+10705,2026-03-07,Mumbai,Mouse,1,700,Cancelled
+10706,2026-07-20,Kolkata,Webcam,1,1250,Delivered
+10707,2026-11-10,Mumbai,Mouse,2,700,Cancelled
+10708,2026-06-19,Chennai,Keyboard,4,2000,Delivered
+10709,2026-03-27,Chennai  ,Mouse,6,700,Delivered
+10710,2026-04-18,Mumbai,Mouse,N/A,₹700.00,Delivered
+10711,2026-01-01,Chennai,Headphones,7,"₹1,500.00",Delivered
+10712,27/03/2026,Pune,Monitor,8,12500,Returned
+10713,07/10/2026,Pune,Mouse,2,700,Returned
+10714,2026-11-30, Mumbai,Webcam,3,"₹1,250.00",Delivered
+10715,2026-05-31,Chennai,Headphones,6,1500,Delivered
+10716,2026-02-07,Delhi,Headphones,3,1500,Returned
+10717,2026-02-08,Kolkata,Keyboard,2,2000,Delivered
+10718,05/09/2026,Chennai,Webcam,7,1250,Cancelled
+10719,2026-11-07,Pune  ,Keyboard,3,2000,Delivered
+10720,2026-04-16,Mumbai,Mouse,7,700,Delivered
+10721,2026-05-16,Delhi,Webcam,5,1250,Delivered
+10722,2026-07-21,kolkata,Headphones,9,1500,Returned
+10723,2026-01-28,Delhi,Keyboard,1,"₹2,000.00",Delivered
+10724,05/12/2026,Kolkata,Mouse,8,700,Delivered
+10725,2026-04-16,Mumbai  ,Headphones,5,1500,Cancelled
+10726,2026-03-01,Delhi,Monitor,7,12500,Delivered
+10727,2026-02-16,Kolkata,Mouse,7,700,Delivered
+10728,2026-07-09,Mumbai,Monitor,8,12500,Delivered
+10729,2026-08-27,delhi,Monitor,4,12500,Returned
+10730,2026-02-01,Mumbai,Webcam,2,1250,Delivered
+10731,2026-10-05,Pune,Mouse,4,700,Delivered
+10732,2026-09-25,Pune,Monitor,9,12500,Delivered
+10733,2026-10-21,Mumbai,Monitor,8,12500,Delivered
+10734,18/01/2026,Kolkata,Monitor,9,12500,Returned
+10735,2026-03-17,Chennai,Webcam,8,1250,Delivered
+10736,2026-04-19,Mumbai,Keyboard,3,2000,Delivered
+10737,2026-12-16,Pune,Headphones,4,1500,Cancelled
+10738,01/11/2026,Delhi,Keyboard,6,2000,Returned
+10739,14/02/2026, Pune,Headphones,9,1500,Delivered
+10740,2026-05-22, Kolkata,Mouse,8,700,Returned
+10741,25/12/2026,Kolkata,Headphones,9,1500,Delivered
+10742,01/08/2026,Mumbai,Headphones,3,1500,Delivered
+10743,2026-02-21,Chennai,Webcam,2,1250,Delivered
+10744,2026-06-26,Pune,Webcam,5,1250,Delivered
+10745,2026-10-20,Kolkata,Monitor,8,12500,Delivered
+10746,2026-07-26,Mumbai,Mouse,7,700,Delivered
+10747,20/12/2026,Mumbai,Mouse,1,₹700.00,Delivered
+10748,2026-07-10,Chennai,Mouse,6,700,Returned
+10749,09/06/2026,Delhi,Mouse,8,700,Returned
+10750,27/04/2026,MUMBAI,Headphones,5,1500,Cancelled
+10751,2026-06-14,Delhi,Monitor,7,12500,Delivered
+10752,2026-04-07,Pune,Headphones,4,1500,Returned
+10753,2026-09-06,Kolkata,Monitor,6,12500,Returned
+10754,2026-03-23,Chennai,Webcam,5,1250,Delivered
+10755,2026-03-11,Kolkata,Monitor,1,"₹12,500.00",Delivered
+10756,2026-01-30,mumbai,Keyboard,1,2000,Delivered
+10757,2026-12-27,Mumbai,Mouse,5,700,Delivered
+10758,16/09/2026,Pune,Monitor,2,12500,Delivered
+10759,2026-07-10,PUNE,Keyboard,8,2000,Delivered
+10760,2026-10-28,Kolkata  ,Monitor,6,12500,Delivered
+10761,2026-12-19,Chennai,Mouse,5,700,Delivered
+10762,2026-03-25,KOLKATA,Headphones,4,"₹1,500.00",Returned
+10763,2026-12-13,Mumbai,Keyboard,5,2000,Delivered
+10764,2026-01-11,Chennai,Webcam,8,1250,Returned
+10765,2026-11-04,Chennai,Keyboard,4,"₹2,000.00",Delivered
+10766,2026-12-31,Delhi,Mouse,7,700,Returned
+10767,2026-08-24,Delhi,Mouse,4,700,Delivered
+10768,16/11/2026,Pune,Webcam,2,"₹1,250.00",Delivered
+10769,2026-10-15,Kolkata,Mouse,5,₹700.00,Delivered
+10770,2026-09-04,Chennai,Headphones,6,1500,Cancelled
+10771,2026-05-22,Delhi,Mouse,5,700,Delivered
+10772,2026-05-04,Chennai,Webcam,7,1250,Delivered
+10773,2026-01-14,Pune,Keyboard,5,2000,Delivered
+10774,2026-07-27,Pune  ,Monitor,1,12500,Delivered
+10775,2026-04-08,Delhi,Webcam,4,1250,Delivered
+10776,2026-12-10,Delhi,Monitor,9,12500,Delivered
+10777,2026-12-03,Kolkata,Keyboard,3,2000,Delivered
+10778,2026-03-07,Delhi,Monitor,9,12500,Delivered
+10779,2026-12-15,Delhi,Keyboard,2,2000,Delivered
+10780,2026-06-07,Pune,Keyboard,6,2000,Delivered
+10781,2026-05-31,Pune,Webcam,2,1250,Delivered
+10782,2026-10-25,Kolkata,Webcam,2,1250,Delivered
+10783,2026-09-14, Chennai,Keyboard,7,2000,Delivered
+10784,2026-01-28,Mumbai,Monitor,3,"₹12,500.00",Cancelled
+10785,2026-07-29, Kolkata,Mouse,8,700,Delivered
+10786,2026-02-11,PUNE,Keyboard,6,2000,Delivered
+10787,2026-06-10,Chennai,Keyboard,1,2000,Delivered
+10788,2026-03-28,Kolkata,Keyboard,3,2000,Delivered
+10789,2026-03-08,Kolkata,Headphones,7,1500,Delivered
+10790,2026-08-08,pune,Monitor,7,12500,Delivered
+10791,2026-04-13,Delhi,Webcam,1,1250,Returned
+10792,2026-04-08,Chennai,Webcam,1,1250,Delivered
+10793,2026-04-26,Delhi,Keyboard,5,"₹2,000.00",Delivered
+10794,2026-09-15,Kolkata,Monitor,5,12500,Delivered
+10795,2026-06-02,Delhi,Headphones,8,1500,Delivered
+10796,2026-09-26,Delhi,Webcam,7,"₹1,250.00",Returned
+10797,2026-06-25,Pune,Keyboard,6,2000,Delivered
+10798,2026-07-26,Chennai,Keyboard,4,2000,Delivered
+10799,2026-04-19,chennai,Keyboard,9,"₹2,000.00",Delivered
+10800,2026-12-31,Chennai,Mouse,7,₹700.00,Returned
+10801,2026-10-01, Kolkata,Mouse,N/A,700,Delivered
+10802,05/12/2026,Chennai  ,Headphones,1,1500,Delivered
+10803,2026-08-02,Pune,Headphones,7,1500,Delivered
+10804,2026-08-31,Mumbai,Mouse,4,700,Delivered
+10805,04/06/2026,Pune,Headphones,2,"₹1,500.00",Delivered
+10806,15/11/2026,Kolkata,Mouse,3,700,Delivered
+10807,2026-09-19,Kolkata,Headphones,2,1500,Delivered
+10808,2026-09-12,Mumbai,Headphones,4,"₹1,500.00",Delivered
+10809,2026-04-14,Delhi,Webcam,7,1250,Delivered
+10810,2026-10-08,Pune,Headphones,4,1500,Delivered
+10811,2026-06-19,Mumbai,Monitor,1,12500,Delivered
+10812,2026-02-26,Kolkata,Headphones,8,1500,Delivered
+10813,19/09/2026,Chennai,Headphones,2,1500,Returned
+10814,2026-08-22,Delhi,Keyboard,5,2000,Delivered
+10815,2026-03-31,Chennai,Headphones,5,1500,Delivered
+10816,2026-08-07,Chennai,Mouse,2,₹700.00,Returned
+10817,2026-01-05,Mumbai,Headphones,3,1500,Delivered
+10818,2026-11-15,DELHI,Monitor,2,12500,Delivered
+10819,2026-04-04,Chennai,Mouse,7,700,Delivered
+10820,2026-05-20,Pune,Monitor,8,"₹12,500.00",Delivered
+10821,2026-02-27,Mumbai,Keyboard,1,"₹2,000.00",Cancelled
+10822,2026-02-23,Pune  ,Keyboard,8,2000,Returned
+10823,2026-04-03,Kolkata,Monitor,7,12500,Delivered
+10824,2026-01-15,Mumbai,Webcam,8,1250,Cancelled
+10825,2026-07-30,Pune,Headphones,1,1500,Delivered
+10826,2026-01-07,Kolkata,Mouse,4,700,Cancelled
+10827,2026-09-23,Kolkata,Mouse,2,700,Delivered
+10828,2026-09-04,Delhi,Keyboard,7,2000,Delivered
+10829,2026-11-10,Chennai,Webcam,1,1250,Delivered
+10830,2026-09-16, Pune,Keyboard,8,2000,Returned
+10831,09/09/2026,Delhi,Headphones,4,1500,Delivered
+10832,26/01/2026,Kolkata,Mouse,4,700,Delivered
+10833,2026-07-26,Mumbai,Monitor,2,12500,Delivered
+10834,18/08/2026,Chennai,Webcam,8,1250,Delivered
+10835,2026-09-12,Chennai,Headphones,2,1500,Delivered
+10712,27/03/2026,Pune,Monitor,8,12500,Returned
+10836,13/10/2026,Kolkata,Headphones,1,"₹1,500.00",Returned
+10837,2026-11-13,DELHI,Webcam,9,1250,Delivered
+10838,24/06/2026,Delhi,Monitor,1,"₹12,500.00",Returned
+10839,2026-06-19,Kolkata,Monitor,8,12500,Delivered
+10840,2026-08-20,Chennai,Mouse,2,700,Delivered
+10841,2026-01-02,Delhi,Keyboard,6,2000,Returned
+10842,08/10/2026,KOLKATA,Mouse,6,700,Delivered
+10843,2026-03-26, Pune,Headphones,3,1500,Returned
+10844,2026-02-24,Delhi,Monitor,4,"₹12,500.00",Delivered
+10845,2026-04-21,Pune,Monitor,4,12500,Delivered
+10846,2026-08-01,chennai,Headphones,2,1500,Delivered
+10602,2026-11-22,Delhi,Monitor,2,12500,Delivered
+10847,2026-08-23,Kolkata,Monitor,9,12500,Delivered
+10848,2026-01-03,Kolkata,Monitor,1,12500,Delivered
+10849,27/10/2026,Pune,Monitor,9,12500,Delivered
+10850,2026-12-21,Kolkata,Keyboard,3,2000,Delivered
+10851,2026-02-23,Pune  ,Keyboard,6,2000,Delivered
+10852,2026-08-03,Kolkata,Monitor,4,12500,Delivered
+10853,2026-05-31,Pune,Mouse,3,₹700.00,Delivered
+10854,25/12/2026,Kolkata,Webcam,5,1250,Returned
+10855,2026-06-10,Kolkata,Webcam,4,1250,Delivered
+10856,29/05/2026, Delhi,Webcam,3,1250,Cancelled
+10857,2026-09-15,Kolkata,Keyboard,6,2000,Delivered
+10858,2026-10-15,Pune,Mouse,7,700,Delivered
+10859,2026-05-27,Pune,Webcam,1,1250,Delivered
+10860,2026-07-15,Mumbai  ,Headphones,1,1500,Delivered
+10861,2026-05-17,Mumbai,Keyboard,5,2000,Delivered
+10862,2026-02-01,Delhi,Keyboard,4,"₹2,000.00",Delivered
+10863,2026-07-03,Pune,Headphones,2,1500,Delivered
+10864,2026-04-25,Kolkata,Webcam,7,1250,Delivered
+10865,2026-12-21,Chennai,Mouse,7,700,Delivered
+10866,2026-10-10,Chennai,Mouse,1,₹700.00,Delivered
+10867,2026-11-14,Pune,Keyboard,4,2000,Returned
+10868,2026-10-29,Kolkata,Mouse,4,₹700.00,Delivered
+10869,2026-05-31,Pune,Keyboard,3,2000,Cancelled
+10870,2026-04-06,Mumbai,Headphones,9,"₹1,500.00",Delivered
+10871,2026-08-08,Delhi,Headphones,9,"₹1,500.00",Delivered
+10872,2026-10-27,delhi,Keyboard,1,2000,Delivered
+10873,2026-01-21,Mumbai,Keyboard,6,2000,Delivered
+10874,2026-12-05,Delhi,Webcam,8,1250,Delivered
+10875,2026-07-03,Chennai,Webcam,6,1250,Delivered
+10876,2026-09-24,Chennai,Keyboard,9,2000,Delivered
+10877,2026-10-02,Pune,Webcam,2,1250,Delivered
+10878,2026-12-06,Delhi,Keyboard,6,2000,Delivered
+10879,2026-11-13,Kolkata,Keyboard,8,2000,Cancelled
+10880,2026-02-28,Delhi,Headphones,8,1500,Delivered
+10881,15/11/2026,Mumbai,Webcam,1,1250,Delivered
+10882,2026-07-15,Chennai  ,Mouse,7,700,Delivered
+10883,2026-01-13,Kolkata,Mouse,6,700,Delivered
+10884,2026-08-17,Pune,Webcam,1,"₹1,250.00",Delivered
+10885,2026-06-14,Kolkata,Keyboard,2,2000,Cancelled
+10886,2026-10-03,Kolkata,Keyboard,1,2000,Delivered
+10887,2026-12-10, Mumbai,Keyboard,7,2000,Returned
+10888,03/10/2026,Pune,Keyboard,2,2000,Delivered
+10889,2026-01-13,pune,Keyboard,6,2000,Delivered
+10890,2026-01-28,Mumbai,Headphones,5,1500,Delivered
+10891,2026-04-27,delhi,Webcam,7,1250,Delivered
+10892,2026-08-10,Delhi,Monitor,1,12500,Delivered
+10893,2026-10-01,Chennai,Headphones,2,1500,Delivered
+10894,2026-01-24,Chennai,Webcam,6,1250,Cancelled
+10895,2026-05-29,Delhi,Headphones,2,"₹1,500.00",Delivered
+10896,2026-07-15,Pune  ,Monitor,1,12500,Delivered
+10897,2026-04-23,Mumbai,Webcam,7,"₹1,250.00",Delivered
+10898,2026-06-01,Mumbai,Webcam,5,1250,Delivered
+10899,2026-01-06,Kolkata,Mouse,9,700,Delivered
+10900,2026-01-03,Kolkata,Headphones,7,1500,Delivered
+10901,2026-06-06,Mumbai,Headphones,6,1500,Delivered
+10902,2026-03-14,Mumbai,Webcam,3,1250,Delivered
+10903,10/04/2026,Chennai,Mouse,3,700,Delivered
+10904,2026-01-28,Kolkata,Webcam,8,"₹1,250.00",Delivered
+10905,2026-05-29,Chennai,Headphones,5,1500,Delivered
+10906,2026-09-07,Delhi,Webcam,6,"₹1,250.00",Delivered
+10907,2026-02-21,Delhi,Keyboard,2,2000,Returned
+10908,2026-09-06,Pune,Mouse,6,700,Delivered
+10909,22/12/2026,Kolkata,Mouse,3,700,Delivered
+10910,2026-06-11,Pune,Mouse,3,700,Delivered
+10911,2026-04-24,Pune,Keyboard,5,2000,Returned
+10912,2026-12-14,Delhi,Keyboard,8,2000,Delivered
+10913,2026-06-06,Pune,Mouse,9,700,Delivered
+10914,2026-02-11, Delhi,Webcam,3,"₹1,250.00",Returned
+10915,15/05/2026,Chennai,Keyboard,2,2000,Returned
+10916,2026-11-20,Chennai,Webcam,7,1250,Delivered
+10917,2026-01-19,Kolkata,Keyboard,5,2000,Delivered
+11181,2026-01-26,Mumbai,Keyboard,3,2000,Delivered
+10918,2026-08-30,Mumbai,Webcam,6,1250,Delivered
+10919,29/05/2026,Mumbai,Webcam,8,1250,Delivered
+10920,2026-07-23,Delhi,Headphones,9,1500,Delivered
+10921,2026-11-11, Mumbai,Keyboard,9,"₹2,000.00",Delivered
+10922,2026-04-02,Kolkata,Keyboard,3,2000,Delivered
+10923,2026-07-03, Chennai,Monitor,4,12500,Delivered
+10924,2026-02-02,Delhi,Keyboard,6,2000,Delivered
+10925,2026-09-23,Delhi,Keyboard,7,2000,Delivered
+10926,2026-01-24,Chennai,Monitor,6,12500,Delivered
+10927,2026-11-21,Delhi,Webcam,5,1250,Delivered
+10928,31/03/2026,Pune,Webcam,7,1250,Delivered
+10929,2026-09-22,Delhi,Headphones,7,1500,Cancelled
+10930,22/09/2026,Pune,Keyboard,6,2000,Returned
+10931,2026-09-07,pune,Mouse,1,700,Delivered
+10932,2026-08-14,MUMBAI,Keyboard,4,2000,Delivered
+10933,2026-04-19,Mumbai,Mouse,3,700,Delivered
+10934,2026-03-02,Mumbai,Webcam,7,1250,Returned
+10935,04/09/2026,Pune,Headphones,8,1500,Delivered
+10936,2026-11-28,Pune,Keyboard,1,2000,Delivered
+10937,2026-10-21,Kolkata,Keyboard,3,2000,Delivered
+10938,2026-01-21, Kolkata,Webcam,3,1250,Delivered
+10939,2026-04-03,KOLKATA,Mouse,7,₹700.00,Delivered
+10940,2026-11-23,Chennai,Webcam,5,"₹1,250.00",Cancelled
+10941,2026-08-18,Kolkata,Keyboard,8,2000,Returned
+10942,2026-04-23,Pune,Keyboard,3,"₹2,000.00",Delivered
+10943,16/11/2026,Kolkata  ,Keyboard,5,2000,Delivered
+10944,21/08/2026,kolkata,Mouse,2,₹700.00,Delivered
+10945,2026-03-09,Chennai  ,Monitor,1,12500,Delivered
+10946,2026-12-17,Pune,Webcam,3,"₹1,250.00",Delivered
+10947,2026-09-01,Kolkata,Keyboard,1,2000,Returned
+10948,2026-09-15,Chennai  ,Webcam,2,1250,Delivered
+10949,2026-11-05,Kolkata  ,Keyboard,1,2000,Returned
+10950,2026-09-25,Pune,Monitor,6,12500,Returned
+10951,2026-08-08,Mumbai,Webcam,8,1250,Delivered
+10952,2026-06-29,Kolkata,Monitor,2,12500,Delivered
+10953,2026-09-02,Mumbai,Mouse,2,700,Delivered
+10954,2026-07-29,Delhi,Webcam,4,1250,Delivered
+10955,2026-10-23,Kolkata,Headphones,2,"₹1,500.00",Delivered
+10956,2026-12-02,Mumbai,Monitor,6,12500,Delivered
+10957,2026-03-21,PUNE,Headphones,5,1500,Delivered
+10958,2026-08-05,Kolkata,Webcam,6,1250,Delivered
+10959,2026-04-15, Pune,Monitor,9,12500,Delivered
+10960,2026-04-02,Delhi,Monitor,9,12500,Delivered
+10961,2026-06-07,Kolkata,Mouse,6,700,Delivered
+10962,2026-03-12,Chennai,Monitor,4,12500,Delivered
+10963,2026-02-21,Mumbai,Keyboard,9,2000,Delivered
+10964,2026-10-09,Kolkata,Mouse,1,700,Delivered
+10965,2026-02-16,Mumbai,Headphones,8,1500,Cancelled
+10966,2026-02-15,Chennai,Monitor,5,12500,Delivered
+10967,2026-11-08,Chennai,Headphones,7,1500,Cancelled
+10968,2026-11-11,Kolkata,Monitor,5,12500,Delivered
+10969,30/01/2026,Mumbai  ,Webcam,8,1250,Delivered
+10970,2026-12-03,Kolkata,Keyboard,5,2000,Delivered
+10971,2026-09-19,Kolkata,Webcam,4,"₹1,250.00",Delivered
+10972,2026-07-04,Mumbai,Headphones,1,1500,Cancelled
+10973,2026-05-22,Pune,Headphones,6,1500,Delivered
+10974,2026-10-28,mumbai,Monitor,9,12500,Delivered
+10975,2026-02-16,Kolkata,Headphones,5,1500,Delivered
+10976,26/10/2026,Delhi,Webcam,6,1250,Cancelled
+10977,2026-04-26,Kolkata,Mouse,4,700,Delivered
+10978,2026-10-22,Chennai,Monitor,5,12500,Delivered
+10979,2026-02-24,Kolkata,Webcam,2,1250,Delivered
+10980,2026-03-01,KOLKATA,Mouse,5,700,Returned
+10981,2026-05-09,Pune,Webcam,7,1250,Delivered
+10982,2026-06-23,PUNE,Keyboard,8,"₹2,000.00",Returned
+10983,2026-09-04,Chennai,Headphones,5,1500,Delivered
+10984,2026-12-13,Mumbai,Keyboard,6,2000,Delivered
+10985,2026-09-22,Kolkata,Mouse,1,₹700.00,Delivered
+10986,2026-05-08,Delhi,Mouse,2,700,Delivered
+10987,2026-02-08,KOLKATA,Mouse,3,700,Delivered
+10988,2026-04-22,Kolkata,Mouse,5,700,Delivered
+10989,2026-09-13,Mumbai,Keyboard,4,2000,Delivered
+10990,2026-04-16,Mumbai,Mouse,4,700,Returned
+10991,2026-07-02, Mumbai,Webcam,2,1250,Delivered
+10992,2026-12-13,PUNE,Headphones,1,1500,Delivered
+10993,2026-01-22,Pune,Webcam,6,1250,Delivered
+10994,2026-10-22, Delhi,Monitor,8,12500,Delivered
+10995,24/05/2026, Pune,Webcam,4,1250,Delivered
+10996,2026-01-28,Kolkata,Keyboard,7,2000,Delivered
+10997,2026-01-17,Kolkata,Webcam,6,1250,Delivered
+10998,2026-08-23,Chennai,Keyboard,9,2000,Delivered
+10999,2026-01-07,Mumbai  ,Headphones,7,1500,Delivered
+11000,2026-07-05,Kolkata,Mouse,5,700,Delivered
+11001,2026-05-02,Delhi,Mouse,8,700,Cancelled
+11002,2026-07-07,Mumbai,Mouse,8,700,Delivered
+11003,2026-12-25,Delhi,Monitor,6,"₹12,500.00",Returned
+11004,2026-08-19,Mumbai,Mouse,3,700,Cancelled
+11005,2026-02-21, Delhi,Keyboard,4,2000,Delivered
+11006,11/04/2026,mumbai,Monitor,3,12500,Delivered
+11007,2026-04-01,Pune,Headphones,8,1500,Delivered
+11008,2026-10-01,Delhi,Webcam,8,1250,Delivered
+11009,2026-10-18,Chennai,Webcam,7,1250,Delivered
+11010,2026-01-31,Mumbai,Keyboard,5,2000,Delivered
+11011,2026-08-19, Delhi,Headphones,5,1500,Delivered
+11012,2026-10-13,Delhi,Webcam,6,"₹1,250.00",Delivered
+11013,2026-06-29,Kolkata,Headphones,4,1500,Delivered
+11014,2026-03-31,Delhi,Webcam,6,1250,Delivered
+11015,2026-09-07,Pune,Webcam,2,1250,Delivered
+11016,2026-08-26,Mumbai,Mouse,3,700,Delivered
+11017,2026-08-04,Kolkata  ,Mouse,7,700,Returned
+11018,10/02/2026,mumbai,Headphones,6,1500,Delivered
+11019,2026-12-01,Delhi,Mouse,5,700,Delivered
+11020,2026-05-19,Pune,Monitor,6,12500,Delivered
+11021,19/08/2026,Pune,Webcam,3,1250,Delivered
+11022,2026-03-06,Mumbai,Headphones,5,"₹1,500.00",Cancelled
+11023,18/04/2026,Mumbai,Headphones,7,1500,Delivered
+11024,2026-08-31,KOLKATA,Headphones,1,1500,Delivered
+11025,2026-09-26,Chennai,Monitor,2,12500,Delivered
+11026,13/02/2026,Pune  ,Keyboard,5,2000,Delivered
+11027,2026-08-15,Mumbai,Mouse,3,700,Delivered
+11028,2026-01-15,Chennai,Keyboard,6,2000,Returned
+11029,2026-09-01,Pune,Mouse,9,700,Cancelled
+11030,16/08/2026,Mumbai,Webcam,9,1250,Delivered
+11031,2026-08-22,Kolkata,Webcam,7,1250,Delivered
+11787,2026-12-06,KOLKATA,Monitor,2,12500,Delivered
+11032,2026-06-08,delhi,Webcam,8,1250,Delivered
+11033,2026-08-15,Delhi,Headphones,6,"₹1,500.00",Delivered
+11034,05/06/2026,chennai,Keyboard,1,2000,Delivered
+11035,2026-06-26,Delhi,Keyboard,8,2000,Delivered
+11036,2026-09-02,delhi,Monitor,1,12500,Delivered
+11037,2026-11-02,MUMBAI,Mouse,1,700,Delivered
+11038,2026-07-30,Kolkata,Keyboard,7,"₹2,000.00",Delivered
+11039,2026-11-27,Pune,Keyboard,7,2000,Delivered
+11040,2026-08-05,MUMBAI,Headphones,9,"₹1,500.00",Delivered
+11041,2026-12-22,Delhi,Webcam,5,"₹1,250.00",Delivered
+11042,2026-05-18,Pune,Webcam,4,"₹1,250.00",Returned
+11043,2026-03-11,DELHI,Keyboard,2,2000,Delivered
+11044,2026-08-20,Delhi,Webcam,8,1250,Delivered
+11045,19/03/2026,Chennai,Headphones,9,1500,Delivered
+11046,2026-05-25,Delhi,Headphones,3,1500,Delivered
+11047,2026-04-30,Chennai  ,Headphones,3,1500,Delivered
+11048,2026-06-25, Pune,Keyboard,5,2000,Delivered
+11049,2026-07-10,Pune  ,Monitor,1,12500,Delivered
+11050,2026-01-29,delhi,Keyboard,7,2000,Delivered
+11051,2026-04-03,MUMBAI,Monitor,5,12500,Returned
+11052,2026-03-04,Mumbai,Headphones,7,1500,Delivered
+11053,2026-05-07,Chennai,Monitor,4,12500,Delivered
+11054,2026-09-24,Mumbai,Headphones,8,1500,Delivered
+11055,2026-06-15,Mumbai,Mouse,1,700,Delivered
+11056,2026-09-24,Chennai,Webcam,5,1250,Delivered
+11057,2026-04-12,DELHI,Mouse,1,700,Returned
+11058,2026-02-27,Mumbai,Keyboard,7,2000,Delivered
+11059,2026-05-22,KOLKATA,Keyboard,2,2000,Delivered
+11060,2026-01-05,Chennai,Keyboard,8,2000,Delivered
+11061,10/07/2026,Chennai,Keyboard,4,2000,Delivered
+11062,2026-12-18,Kolkata,Headphones,6,1500,Cancelled
+11063,2026-01-31,Delhi,Headphones,3,1500,Delivered
+11064,2026-03-06,Pune,Headphones,4,1500,Delivered
+11065,2026-11-27,Delhi,Webcam,8,1250,Delivered
+11066,2026-12-19,Pune,Headphones,6,1500,Delivered
+11067,2026-01-21,Pune,Mouse,8,700,Delivered
+11068,23/12/2026,Pune,Webcam,4,1250,Delivered
+11069,2026-06-28,Delhi,Webcam,8,1250,Delivered
+11070,11/10/2026,Mumbai  ,Webcam,2,1250,Delivered
+11071,2026-06-01,Delhi,Monitor,9,"₹12,500.00",Delivered
+11072,23/11/2026,Kolkata,Headphones,7,1500,Delivered
+11073,2026-11-14,Delhi,Headphones,4,1500,Delivered
+11074,2026-12-04,Kolkata,Headphones,7,1500,Delivered
+11075,2026-10-10,mumbai,Monitor,5,12500,Delivered
+11076,2026-02-26,Chennai,Mouse,9,700,Delivered
+11077,2026-03-08,Mumbai,Headphones,1,1500,Delivered
+11078,2026-04-09,Chennai,Monitor,1,"₹12,500.00",Delivered
+11079,2026-12-03,Pune,Monitor,9,12500,Delivered
+11080,2026-05-12,Chennai,Webcam,6,1250,Delivered
+11081,2026-01-07,Mumbai,Headphones,8,1500,Cancelled
+11082,2026-08-28,Chennai,Headphones,6,1500,Delivered
+11083,2026-07-08,Chennai,Monitor,5,12500,Delivered
+11084,05/06/2026,Chennai,Headphones,4,1500,Cancelled
+11085,2026-02-21,Mumbai,Headphones,9,1500,Delivered
+11086,2026-09-27,Mumbai,Keyboard,3,2000,Delivered
+11087,2026-08-01,Chennai,Webcam,6,"₹1,250.00",Delivered
+11088,2026-02-23,Mumbai,Monitor,3,12500,Delivered
+11089,2026-06-22,Mumbai,Webcam,9,"₹1,250.00",Cancelled
+11090,30/06/2026,delhi,Monitor,9,12500,Cancelled
+11091,2026-07-10,Pune,Mouse,7,700,Returned
+11092,2026-11-08,Mumbai,Mouse,N/A,700,Delivered
+11093,2026-05-11,Delhi,Webcam,8,"₹1,250.00",Delivered
+11094,2026-01-01,Chennai,Monitor,5,12500,Delivered
+11095,2026-03-11,Delhi,Webcam,1,"₹1,250.00",Delivered
+11096,2026-04-20,Delhi,Keyboard,1,2000,Delivered
+11097,2026-10-11,Kolkata,Mouse,9,700,Delivered
+11098,2026-03-21,Chennai,Webcam,1,1250,Delivered
+11099,2026-03-12, Delhi,Keyboard,6,2000,Returned
+11100,2026-04-30, Delhi,Keyboard,5,2000,Delivered
+11101,19/10/2026,Mumbai,Monitor,2,12500,Delivered
+11102,2026-03-30,Pune,Monitor,2,12500,Delivered
+11103,2026-01-20, Kolkata,Mouse,7,700,Delivered
+11104,2026-06-21,Delhi,Headphones,7,1500,Delivered
+11105,2026-04-27,KOLKATA,Headphones,1,1500,Delivered
+11106,2026-01-28,Delhi,Monitor,9,12500,Delivered
+11107,2026-10-17,Mumbai,Webcam,6,1250,Delivered
+11108,2026-03-20,Chennai,Keyboard,7,2000,Cancelled
+11109,22/10/2026,Kolkata,Webcam,2,"₹1,250.00",Delivered
+11110,2026-07-21,Mumbai,Mouse,3,700,Delivered
+11111,2026-10-20,Chennai,Monitor,9,"₹12,500.00",Delivered
+11112,2026-07-24,Kolkata,Headphones,7,1500,Delivered
+11113,2026-03-11,Pune,Keyboard,9,2000,Delivered
+11114,2026-11-30,Kolkata,Monitor,4,12500,Delivered
+11115,2026-05-07,Mumbai,Webcam,2,1250,Delivered
+11116,15/06/2026,Kolkata,Monitor,2,12500,Delivered
+11117,2026-08-05,Delhi,Monitor,6,12500,Delivered
+11118,2026-11-01,Chennai,Mouse,5,700,Delivered
+11119,2026-11-12,Pune,Mouse,3,700,Delivered
+11120,2026-04-13,Delhi,Keyboard,3,2000,Delivered
+11121,2026-02-27,Chennai,Headphones,4,1500,Cancelled
+11122,28/05/2026, Chennai,Keyboard,6,2000,Delivered
+11123,06/06/2026,Pune,Headphones,8,1500,Delivered
+11124,2026-10-03,Mumbai,Keyboard,4,2000,Delivered
+11125,2026-10-08,Pune,Mouse,3,700,Delivered
+11126,2026-07-12,Kolkata  ,Headphones,9,1500,Delivered
+11127,2026-01-31,Delhi,Keyboard,4,2000,Delivered
+11128,2026-05-19,Chennai,Webcam,8,1250,Delivered
+11129,2026-02-04,Pune,Headphones,5,1500,Delivered
+11130,2026-02-25,Chennai,Mouse,5,700,Returned
+11131,29/04/2026,Pune,Monitor,9,12500,Cancelled
+11132,2026-06-11,Pune,Headphones,9,1500,Delivered
+11133,14/09/2026,Pune,Keyboard,,2000,Cancelled
+11134,2026-01-21,Mumbai  ,Headphones,9,1500,Delivered
+11135,2026-07-21,Mumbai,Monitor,1,12500,Delivered
+11136,2026-07-01,Delhi,Mouse,4,700,Cancelled
+11137,2026-05-22,chennai,Webcam,5,1250,Returned
+11138,2026-10-12,Delhi,Headphones,4,1500,Delivered
+11139,2026-12-03,Mumbai,Monitor,2,12500,Delivered
+11140,2026-12-14,KOLKATA,Webcam,4,1250,Delivered
+11141,2026-03-20,Pune,Webcam,5,1250,Returned
+11142,2026-08-18,Kolkata,Mouse,3,₹700.00,Delivered
+11143,2026-10-25,Kolkata,Keyboard,4,"₹2,000.00",Returned
+11144,2026-12-19,Kolkata,Mouse,3,700,Delivered
+11145,2026-12-02,Kolkata,Keyboard,3,2000,Delivered
+11146,2026-09-30,Chennai,Webcam,3,1250,Delivered
+11147,2026-01-16,Delhi,Keyboard,7,2000,Cancelled
+11148,15/08/2026,Delhi,Mouse,3,700,Delivered
+11149,2026-03-09,Mumbai,Headphones,1,1500,Delivered
+11150,2026-11-12,Delhi,Webcam,4,"₹1,250.00",Delivered
+11151,2026-12-18,Chennai,Keyboard,6,2000,Delivered
+11152,2026-03-10,Kolkata,Monitor,8,12500,Delivered
+11153,2026-04-05,Pune,Mouse,8,700,Delivered
+11154,2026-04-09,Mumbai,Keyboard,1,2000,Delivered
+11155,2026-05-19,Pune,Headphones,4,1500,Delivered
+11156,2026-04-15,Chennai,Keyboard,3,2000,Cancelled
+11157,2026-11-12,Pune,Monitor,6,12500,Returned
+11158,2026-08-07,Pune,Keyboard,1,"₹2,000.00",Delivered
+11159,2026-06-10,Pune,Monitor,9,12500,Delivered
+11160,2026-09-24,Chennai  ,Headphones,8,1500,Delivered
+11161,2026-05-06,Kolkata,Headphones,9,"₹1,500.00",Delivered
+11162,2026-10-13,Pune,Headphones,9,1500,Delivered
+11163,2026-04-08,Delhi,Headphones,8,1500,Delivered
+11164,2026-05-27,Pune,Mouse,3,700,Delivered
+11165,2026-01-28,kolkata,Webcam,3,1250,Delivered
+11166,16/02/2026,Kolkata,Monitor,2,12500,Delivered
+11167,2026-12-23,Kolkata,Webcam,3,1250,Delivered
+11168,19/08/2026,Chennai,Mouse,3,700,Delivered
+11169,2026-08-21,Chennai,Keyboard,5,2000,Delivered
+11170,05/03/2026,Chennai,Keyboard,2,2000,Delivered
+11171,2026-02-13,Kolkata,Mouse,7,₹700.00,Delivered
+11172,2026-11-10,Mumbai,Webcam,7,1250,Delivered
+11173,2026-03-29,Delhi,Headphones,3,1500,Delivered
+11174,2026-04-02,Chennai,Keyboard,7,2000,Delivered
+11175,2026-05-28, Mumbai,Monitor,,12500,Returned
+11176,2026-01-02,KOLKATA,Keyboard,5,2000,Delivered
+11177,2026-09-13,Kolkata,Monitor,1,12500,Delivered
+11178,2026-05-02,Mumbai,Monitor,8,12500,Delivered
+11179,2026-02-10,Kolkata,Monitor,1,12500,Delivered
+11180,2026-05-23,Kolkata  ,Webcam,9,"₹1,250.00",Returned
+11181,2026-01-26,Mumbai,Keyboard,3,2000,Delivered
+11182,2026-01-19, Mumbai,Mouse,1,700,Delivered
+11183,2026-06-02,Delhi  ,Webcam,2,1250,Delivered
+11184,2026-04-02,Mumbai  ,Monitor,5,12500,Delivered
+11185,2026-10-21,Kolkata,Webcam,3,1250,Cancelled
+11186,04/07/2026, Chennai,Webcam,2,1250,Delivered
+11187,08/07/2026,Pune,Mouse,2,700,Delivered
+11188,03/02/2026,DELHI,Webcam,8,1250,Delivered
+11189,18/06/2026, Kolkata,Mouse,7,700,Delivered
+11190,2026-11-10,Chennai  ,Keyboard,2,2000,Delivered
+11191,2026-02-14,Pune,Webcam,5,1250,Delivered
+11192,2026-05-13,Kolkata,Mouse,6,700,Cancelled
+11193,2026-10-16,Pune,Webcam,9,1250,Delivered
+11194,2026-09-10,Mumbai  ,Monitor,4,12500,Delivered
+11195,01/01/2026,Chennai,Keyboard,1,"₹2,000.00",Delivered
+11196,2026-04-17,Kolkata,Headphones,7,1500,Delivered
+11197,2026-06-29,Kolkata,Mouse,4,700,Delivered
+11198,2026-12-20,Delhi,Keyboard,5,2000,Delivered
+11199,2026-06-03,Kolkata,Mouse,9,700,Delivered
+11200,2026-02-28,Delhi,Headphones,6,1500,Delivered
+11201,2026-11-12,Chennai,Webcam,3,1250,Delivered
+11202,11/12/2026,Pune,Mouse,8,700,Delivered
+11203,2026-09-04,Mumbai,Keyboard,8,2000,Returned
+10757,2026-12-27,Mumbai,Mouse,5,700,Delivered
+11204,2026-06-21,Pune,Webcam,7,1250,Cancelled
+11205,2026-09-24,Delhi,Headphones,6,1500,Delivered
+11206,2026-04-17,Kolkata,Headphones,6,1500,Delivered
+11207,03/02/2026,Mumbai,Mouse,5,700,Returned
+11208,2026-07-12,Kolkata,Mouse,3,700,Delivered
+11209,2026-04-06,Kolkata,Monitor,2,12500,Returned
+11210,2026-12-28,Delhi,Mouse,1,700,Delivered
+11211,2026-09-12,Mumbai,Headphones,6,1500,Delivered
+11212,2026-04-21,KOLKATA,Mouse,5,₹700.00,Delivered
+11213,2026-01-20,Mumbai,Mouse,2,700,Delivered
+11214,2026-09-05,Kolkata,Headphones,3,1500,Delivered
+11215,2026-09-26,Delhi,Monitor,6,"₹12,500.00",Delivered
+11216,2026-09-22,Mumbai,Headphones,4,"₹1,500.00",Delivered
+11217,2026-07-18, Kolkata,Monitor,2,12500,Delivered
+11218,2026-12-18, Kolkata,Headphones,2,1500,Delivered
+11219,2026-02-22,Kolkata,Headphones,5,1500,Delivered
+11220,2026-11-24,Mumbai,Mouse,6,700,Delivered
+11221,2026-05-22,kolkata,Mouse,N/A,700,Delivered
+11222,20/05/2026,Mumbai,Headphones,3,1500,Delivered
+11223,2026-11-15,Kolkata,Headphones,9,"₹1,500.00",Delivered
+11224,2026-06-29,Kolkata  ,Webcam,6,1250,Delivered
+11225,2026-10-21,Mumbai,Mouse,3,700,Delivered
+11226,23/06/2026,Kolkata,Webcam,8,1250,Delivered
+11227,2026-08-30,Chennai,Headphones,2,1500,Delivered
+10256,2026-08-09,Chennai  ,Webcam,2,1250,Returned
+11228,2026-08-07,Pune,Headphones,3,1500,Delivered
+11229,19/11/2026,Pune,Webcam,6,"₹1,250.00",Delivered
+11230,2026-12-10,Kolkata,Keyboard,2,2000,Cancelled
+11231,2026-10-18,Mumbai,Monitor,2,12500,Returned
+11232,2026-02-19,Pune,Monitor,5,12500,Delivered
+11233,2026-08-29,Mumbai,Monitor,4,12500,Delivered
+11234,2026-05-13,Delhi,Webcam,7,1250,Delivered
+11235,2026-06-16,Pune,Mouse,8,700,Delivered
+11236,2026-02-27,Delhi,Monitor,8,12500,Delivered
+11237,2026-05-25,Delhi,Keyboard,3,2000,Delivered
+11659,2026-06-24,Mumbai,Webcam,1,"₹1,250.00",Delivered
+11238,2026-02-24,Delhi,Monitor,9,"₹12,500.00",Delivered
+11239,2026-09-30,Pune,Mouse,7,700,Delivered
+11240,2026-11-14,Mumbai,Keyboard,9,2000,Delivered
+11241,2026-07-16,Chennai,Monitor,6,12500,Delivered
+11242,2026-08-09,PUNE,Webcam,6,1250,Delivered
+11243,2026-03-30,Chennai,Keyboard,8,2000,Delivered
+11244,26/08/2026,Delhi,Webcam,9,1250,Delivered
+11245,2026-04-01,Delhi,Monitor,7,"₹12,500.00",Delivered
+11246,17/12/2026,Kolkata,Headphones,7,"₹1,500.00",Delivered
+11247,16/02/2026,Mumbai  ,Headphones,3,1500,Returned
+11248,2026-03-17,Mumbai,Headphones,,"₹1,500.00",Delivered
+11249,12/11/2026,Kolkata,Monitor,8,12500,Delivered
+11250,2026-06-03,Kolkata,Mouse,5,700,Returned
+11251,2026-06-26,Chennai,Monitor,1,12500,Delivered
+11252,2026-07-26,Mumbai,Webcam,5,1250,Delivered
+11253,2026-01-28,Chennai,Webcam,9,1250,Returned
+11254,2026-02-26,delhi,Mouse,1,700,Delivered
+11255,2026-07-21,Delhi,Webcam,7,1250,Delivered
+11256,07/10/2026,Mumbai,Monitor,3,12500,Delivered
+11257,2026-10-12, Pune,Keyboard,6,2000,Returned
+11258,28/05/2026,Mumbai,Keyboard,3,2000,Delivered
+11259,2026-03-15, Pune,Headphones,7,1500,Cancelled
+11260,2026-02-13,mumbai,Keyboard,7,"₹2,000.00",Returned
+11261,06/08/2026,Kolkata  ,Webcam,3,"₹1,250.00",Delivered
+11262,2026-10-10,Pune,Monitor,7,"₹12,500.00",Delivered
+11263,2026-08-06,Kolkata  ,Keyboard,1,2000,Delivered
+11264,2026-12-31,Kolkata,Keyboard,5,2000,Delivered
+11265,2026-10-23,Delhi,Webcam,1,1250,Cancelled
+11266,2026-09-05,Delhi,Webcam,2,1250,Delivered
+11267,2026-03-14,Kolkata,Headphones,5,1500,Delivered
+11268,2026-09-25,Kolkata,Headphones,2,1500,Delivered
+11269,17/12/2026,Kolkata  ,Headphones,5,1500,Delivered
+11270,2026-10-01,Chennai,Mouse,8,700,Delivered
+11271,21/10/2026,Delhi  ,Monitor,7,12500,Delivered
+11272,2026-05-29,Mumbai,Mouse,1,700,Delivered
+11273,2026-06-05,Kolkata,Webcam,5,"₹1,250.00",Delivered
+11274,2026-10-24,Mumbai,Monitor,1,12500,Delivered
+11275,2026-11-16,Chennai,Mouse,5,700,Delivered
+11276,2026-09-16,Chennai,Keyboard,5,2000,Delivered
+11277,24/05/2026,Delhi,Webcam,5,1250,Delivered
+11278,2026-11-06,Mumbai,Headphones,3,1500,Delivered
+11279,2026-03-31,Delhi,Mouse,4,700,Delivered
+11280,2026-01-17,Delhi,Webcam,2,1250,Cancelled
+11281,2026-03-20,Pune,Webcam,7,1250,Delivered
+11282,2026-12-05,Pune,Keyboard,3,2000,Delivered
+11283,2026-01-28,Delhi,Mouse,2,700,Delivered
+11284,2026-07-24,Pune,Monitor,5,12500,Delivered
+11285,2026-04-30,Pune,Webcam,7,1250,Delivered
+11286,2026-09-29,pune,Keyboard,1,2000,Delivered
+11287,2026-07-15,Delhi,Monitor,9,12500,Delivered
+11288,2026-02-19,Kolkata  ,Headphones,6,1500,Cancelled
+11289,2026-11-09, Delhi,Monitor,6,12500,Delivered
+11290,2026-05-11,Kolkata  ,Headphones,7,1500,Delivered
+11291,2026-12-11,Kolkata,Keyboard,4,2000,Delivered
+11292,2026-06-10,Kolkata,Keyboard,1,2000,Delivered
+11293,2026-01-07,PUNE,Headphones,2,"₹1,500.00",Delivered
+11294,2026-06-29,Mumbai,Monitor,5,"₹12,500.00",Delivered
+11295,2026-01-13,Kolkata,Headphones,2,1500,Delivered
+11296,2026-12-03,Mumbai,Webcam,2,"₹1,250.00",Delivered
+11297,2026-02-14,Kolkata,Headphones,3,1500,Delivered
+11298,2026-04-05,Chennai,Webcam,3,1250,Delivered
+11299,2026-12-05,Chennai,Monitor,8,12500,Cancelled
+11300,2026-08-07,Delhi,Mouse,5,₹700.00,Delivered
+11301,2026-05-22,Chennai,Headphones,7,1500,Delivered
+11302,2026-05-13,Delhi,Headphones,3,1500,Delivered
+11303,2026-04-13,Kolkata,Monitor,7,"₹12,500.00",Delivered
+11304,2026-02-25,Mumbai  ,Monitor,9,"₹12,500.00",Delivered
+11305,2026-11-11,Chennai,Keyboard,8,2000,Delivered
+11306,2026-01-18,Chennai,Headphones,2,1500,Delivered
+11307,2026-08-17,Chennai,Mouse,8,700,Delivered
+11308,20/01/2026,Pune,Headphones,5,1500,Delivered
+11309,2026-07-20, Kolkata,Mouse,1,700,Delivered
+11310,02/09/2026,Pune,Monitor,7,"₹12,500.00",Returned
+11311,2026-10-04,Mumbai,Headphones,1,"₹1,500.00",Delivered
+11312,2026-03-04,Kolkata,Monitor,9,12500,Cancelled
+11313,2026-06-20,Delhi,Mouse,7,700,Delivered
+11314,07/07/2026,Kolkata,Headphones,6,1500,Delivered
+11315,29/05/2026,Mumbai,Monitor,3,12500,Delivered
+11316,2026-12-05, Mumbai,Monitor,5,12500,Delivered
+11317,2026-11-19, Delhi,Headphones,8,1500,Delivered
+11318,2026-04-08,Mumbai,Monitor,1,"₹12,500.00",Delivered
+11319,2026-05-03,Pune,Webcam,7,1250,Delivered
+11320,26/11/2026,Delhi,Webcam,8,1250,Delivered
+11321,2026-01-09,Chennai,Monitor,6,"₹12,500.00",Delivered
+11322,27/07/2026,Chennai,Headphones,4,1500,Returned
+11323,2026-08-23,Kolkata,Webcam,3,"₹1,250.00",Delivered
+11324,2026-02-06, Chennai,Keyboard,3,2000,Delivered
+11325,2026-08-30,Kolkata,Headphones,1,1500,Delivered
+11326,2026-01-08,Mumbai,Keyboard,1,2000,Returned
+11327,2026-08-22,Kolkata,Headphones,3,1500,Returned
+11328,2026-02-24,Chennai,Headphones,8,1500,Delivered
+11329,2026-04-23, Chennai,Webcam,4,1250,Delivered
+11330,2026-06-16,chennai,Monitor,9,12500,Delivered
+11331,2026-01-24, Kolkata,Keyboard,3,"₹2,000.00",Delivered
+11332,21/05/2026,Mumbai,Headphones,7,1500,Delivered
+11333,11/10/2026,Mumbai,Mouse,8,₹700.00,Delivered
+11334,2026-01-21,Mumbai,Webcam,2,1250,Delivered
+11335,12/07/2026,Mumbai,Webcam,1,1250,Returned
+11336,2026-01-04,Chennai,Headphones,3,1500,Cancelled
+11337,2026-05-26,pune,Webcam,8,1250,Delivered
+11338,2026-03-15,DELHI,Keyboard,9,2000,Delivered
+11339,2026-03-31,Kolkata,Keyboard,1,"₹2,000.00",Delivered
+11340,2026-11-10,Chennai,Monitor,5,12500,Delivered
+11341,2026-10-13,mumbai,Headphones,4,1500,Delivered
+11342,2026-02-18,Kolkata,Webcam,6,1250,Returned
+11343,2026-09-17,Mumbai,Webcam,8,1250,Delivered
+11344,2026-05-22,Chennai,Keyboard,4,2000,Delivered
+11345,17/12/2026,Pune,Keyboard,8,2000,Delivered
+11346,2026-01-28,DELHI,Headphones,5,1500,Delivered
+11347,2026-06-21, Kolkata,Mouse,8,₹700.00,Delivered
+11348,2026-10-03,Mumbai,Headphones,3,1500,Delivered
+11349,2026-09-21,Chennai,Monitor,2,12500,Returned
+11350,2026-10-31,Kolkata,Monitor,6,12500,Delivered
+11351,2026-04-28, Chennai,Mouse,6,700,Delivered
+11352,2026-07-31,Mumbai  ,Keyboard,7,2000,Returned
+11353,2026-08-30,Kolkata,Headphones,8,1500,Delivered
+11354,2026-03-16,Mumbai,Monitor,8,"₹12,500.00",Delivered
+11355,2026-03-11,Pune,Mouse,4,₹700.00,Delivered
+11356,14/04/2026,Delhi,Mouse,3,700,Delivered
+11357,2026-01-31,Delhi,Webcam,3,1250,Delivered
+11358,23/08/2026,Pune,Monitor,3,12500,Delivered
+11359,2026-06-01,Kolkata,Keyboard,3,2000,Delivered
+11360,2026-03-29,Kolkata,Webcam,9,1250,Returned
+11361,2026-07-30,Kolkata,Headphones,8,1500,Returned
+11362,30/10/2026,Pune,Keyboard,8,2000,Delivered
+11363,2026-05-07,Mumbai,Monitor,6,12500,Delivered
+11364,2026-10-30,Mumbai,Keyboard,1,2000,Delivered
+11365,2026-01-21,Pune,Headphones,9,"₹1,500.00",Delivered
+11366,2026-07-21, Pune,Webcam,2,"₹1,250.00",Delivered
+11367,2026-02-12, Kolkata,Keyboard,1,2000,Delivered
+11368,22/04/2026,Mumbai,Monitor,6,12500,Delivered
+11369,2026-01-09,PUNE,Headphones,5,1500,Delivered
+11370,20/10/2026,Kolkata,Monitor,1,12500,Cancelled
+11371,2026-03-12, Pune,Monitor,3,12500,Delivered
+11372,2026-11-17,Pune,Mouse,1,700,Returned
+11373,2026-07-17,DELHI,Headphones,9,1500,Delivered
+11374,2026-05-19,Kolkata,Monitor,9,"₹12,500.00",Delivered
+11375,2026-12-17,Chennai  ,Keyboard,6,2000,Delivered
+11376,2026-09-21, Delhi,Headphones,1,1500,Delivered
+11377,2026-08-27,Kolkata,Mouse,1,700,Delivered
+11378,2026-11-28,Kolkata,Keyboard,2,2000,Delivered
+11379,2026-03-12,Delhi,Keyboard,4,2000,Delivered
+11380,2026-10-25,Mumbai,Monitor,4,"₹12,500.00",Delivered
+11381,2026-09-15,Pune,Mouse,5,₹700.00,Delivered
+11382,2026-06-26,Pune,Mouse,8,700,Delivered
+11383,2026-08-29,Kolkata,Headphones,9,1500,Returned
+11384,2026-11-14,Delhi,Monitor,2,12500,Delivered
+11385,2026-02-14,Chennai,Monitor,7,12500,Returned
+11386,2026-02-09,Chennai,Mouse,3,700,Delivered
+11387,2026-09-12,Mumbai,Keyboard,4,2000,Delivered
+11388,2026-05-31,Pune,Headphones,9,1500,Cancelled
+11389,2026-06-27,Pune,Monitor,8,12500,Delivered
+11390,2026-05-30, Mumbai,Headphones,2,1500,Delivered
+11391,24/09/2026,Delhi,Keyboard,7,2000,Delivered
+11392,06/09/2026, Kolkata,Mouse,,700,Returned
+11393,2026-08-23,Delhi,Monitor,3,12500,Returned
+11394,2026-03-29, Delhi,Mouse,4,700,Delivered
+11395,2026-01-25, Mumbai,Mouse,6,700,Delivered
+11396,2026-11-13,Mumbai,Keyboard,9,2000,Delivered
+11397,2026-12-29,Mumbai,Keyboard,3,2000,Delivered
+11398,2026-06-12,Kolkata,Headphones,3,1500,Delivered
+11399,2026-04-05,Mumbai,Mouse,9,₹700.00,Delivered
+11400,2026-06-26,Mumbai,Mouse,6,700,Delivered
+11401,2026-10-01,Delhi,Keyboard,2,2000,Cancelled
+11402,2026-09-13,Mumbai,Monitor,8,12500,Cancelled
+11403,03/01/2026,Kolkata,Keyboard,9,2000,Delivered
+11404,2026-08-31,Delhi,Mouse,3,700,Delivered
+10706,2026-07-20,Kolkata,Webcam,1,1250,Delivered
+11405,2026-06-23,Chennai  ,Monitor,8,12500,Returned
+11406,2026-12-14,Kolkata,Keyboard,2,"₹2,000.00",Delivered
+11407,2026-11-13,Mumbai,Monitor,8,12500,Delivered
+11408,2026-01-29,Kolkata,Mouse,4,₹700.00,Delivered
+11409,23/05/2026,Mumbai,Keyboard,1,2000,Delivered
+11410,2026-12-13,Chennai,Monitor,9,12500,Delivered
+11411,2026-06-12,Kolkata,Monitor,9,12500,Cancelled
+11412,2026-07-23,Mumbai,Mouse,7,700,Delivered
+11413,07/01/2026,Delhi,Mouse,6,700,Delivered
+11414,2026-10-15,chennai,Monitor,4,12500,Delivered
+11415,2026-08-01,PUNE,Monitor,5,12500,Delivered
+11416,2026-08-01,Mumbai,Monitor,2,12500,Delivered
+11417,2026-09-01,Kolkata,Mouse,6,700,Delivered
+11418,2026-07-12,Chennai,Webcam,1,1250,Delivered
+11419,2026-08-01,Mumbai,Mouse,9,700,Delivered
+11420,2026-03-12,Mumbai,Webcam,3,1250,Returned
+11421,2026-10-11, Pune,Mouse,1,700,Returned
+11422,2026-10-27,Delhi,Mouse,8,₹700.00,Delivered
+11423,25/04/2026,Chennai,Monitor,1,12500,Delivered
+11424,2026-11-24,Pune,Mouse,2,₹700.00,Delivered
+11425,2026-08-02, Mumbai,Mouse,8,700,Returned
+11426,2026-01-15,Chennai,Keyboard,5,2000,Delivered
+11427,03/11/2026,Delhi,Headphones,8,1500,Delivered
+11428,2026-11-18,Pune,Mouse,2,700,Delivered
+11429,09/01/2026,Delhi,Webcam,3,1250,Delivered
+11430,2026-06-13,Pune,Keyboard,3,"₹2,000.00",Delivered
+11431,2026-05-20,Delhi,Headphones,7,1500,Delivered
+11432,2026-01-25,Delhi,Mouse,5,700,Delivered
+11433,2026-09-21,Mumbai,Headphones,3,1500,Delivered
+11434,2026-03-27,kolkata,Webcam,6,1250,Returned
+11435,2026-05-19, Delhi,Mouse,2,700,Delivered
+11436,2026-03-15,Chennai,Mouse,3,700,Delivered
+11437,2026-09-06,Pune,Mouse,6,700,Cancelled
+11438,2026-02-22,Mumbai,Keyboard,,"₹2,000.00",Delivered
+11439,14/10/2026,Kolkata,Keyboard,9,2000,Returned
+11440,2026-12-26,Chennai,Webcam,7,1250,Delivered
+11441,2026-03-01,Mumbai,Headphones,1,1500,Delivered
+11442,2026-12-20,Delhi,Mouse,3,700,Returned
+11443,2026-09-25,Delhi,Webcam,3,1250,Delivered
+11444,2026-03-02,mumbai,Headphones,3,"₹1,500.00",Returned
+11445,2026-12-19,Mumbai,Keyboard,5,2000,Delivered
+11446,2026-02-10,Pune,Keyboard,2,2000,Delivered
+11447,2026-08-09,Chennai,Monitor,4,12500,Delivered
+11448,2026-10-31,Chennai,Webcam,8,1250,Delivered
+11449,2026-01-23,Chennai,Mouse,5,700,Delivered
+11450,2026-03-05,Kolkata,Headphones,4,1500,Delivered
+11451,2026-04-05,Delhi,Keyboard,1,2000,Delivered
+11452,2026-10-24,Delhi,Mouse,6,700,Delivered
+11453,2026-11-10,Mumbai,Webcam,9,"₹1,250.00",Delivered
+11454,2026-10-24,Chennai,Headphones,9,1500,Delivered
+11455,25/05/2026,MUMBAI,Keyboard,9,2000,Delivered
+11456,2026-04-20,Kolkata,Headphones,8,1500,Delivered
+11457,2026-04-05,Pune,Webcam,2,1250,Delivered
+11458,2026-07-14,Pune,Mouse,4,700,Delivered
+11459,2026-02-27,Delhi,Monitor,2,"₹12,500.00",Delivered
+11460,2026-03-11,pune,Webcam,6,"₹1,250.00",Delivered
+11461,2026-01-21,Chennai,Webcam,6,1250,Delivered
+11462,2026-05-26,Pune,Monitor,5,"₹12,500.00",Delivered
+11463,26/04/2026,Kolkata,Monitor,7,12500,Delivered
+11464,2026-04-07,Chennai  ,Monitor,8,12500,Cancelled
+11465,2026-04-02,Chennai,Mouse,8,700,Delivered
+11466,2026-08-13, Kolkata,Monitor,2,"₹12,500.00",Delivered
+11467,2026-07-25,Kolkata,Monitor,2,12500,Delivered
+11468,2026-02-03,Delhi,Keyboard,4,2000,Delivered
+11469,2026-07-26,Chennai,Webcam,4,1250,Returned
+11470,2026-05-23,Kolkata,Monitor,5,"₹12,500.00",Delivered
+11471,2026-07-02,Pune,Monitor,7,12500,Cancelled
+11472,2026-05-23,Mumbai,Webcam,8,1250,Delivered
+11473,2026-09-08,Pune,Mouse,4,₹700.00,Delivered
+11474,2026-01-16,Chennai,Keyboard,1,2000,Returned
+11475,2026-12-14,Chennai,Monitor,3,12500,Delivered
+11476,2026-03-20,Delhi,Mouse,2,700,Delivered
+11477,2026-09-10,Pune,Webcam,4,1250,Delivered
+10160,2026-08-19,PUNE,Monitor,5,12500,Returned
+11478,2026-09-09,Kolkata,Monitor,5,"₹12,500.00",Delivered
+11479,2026-10-07,Chennai,Webcam,1,1250,Cancelled
+11480,2026-07-16,Pune,Headphones,6,"₹1,500.00",Returned
+11481,24/08/2026,Chennai,Monitor,1,12500,Delivered
+11482,2026-12-28,Mumbai,Mouse,8,700,Delivered
+11483,2026-07-19,Pune,Mouse,2,700,Delivered
+11484,2026-12-04,Kolkata,Monitor,9,"₹12,500.00",Delivered
+11485,2026-10-15,Mumbai,Monitor,9,12500,Delivered
+11486,2026-09-11,Kolkata,Mouse,7,700,Delivered
+11487,2026-05-26,Delhi,Mouse,1,700,Delivered
+11488,2026-03-07,Delhi,Headphones,6,1500,Returned
+11489,2026-01-14,Delhi,Webcam,7,1250,Delivered
+11490,2026-07-02,Pune,Mouse,6,700,Delivered
+11491,2026-05-07,Mumbai,Keyboard,5,2000,Delivered
+11492,2026-06-06,Chennai,Headphones,6,1500,Delivered
+11493,2026-06-16,Chennai,Webcam,8,1250,Delivered
+11494,2026-10-18,Kolkata,Monitor,7,12500,Delivered
+11495,2026-10-29,Chennai,Monitor,6,"₹12,500.00",Delivered
+11496,2026-06-15,Kolkata,Monitor,2,12500,Returned
+11497,2026-12-20,Mumbai,Headphones,6,"₹1,500.00",Delivered
+11498,2026-03-27,KOLKATA,Mouse,5,₹700.00,Delivered
+11499,2026-04-14,Pune,Monitor,2,12500,Returned
+11500,2026-04-20,Delhi,Webcam,5,1250,Delivered
+11501,2026-07-25, Mumbai,Webcam,2,1250,Delivered
+11502,18/02/2026,Kolkata,Webcam,6,1250,Delivered
+11503,29/09/2026,Pune,Webcam,7,1250,Delivered
+11504,2026-11-30,Delhi,Headphones,9,1500,Returned
+11505,2026-12-06,Kolkata,Monitor,6,12500,Delivered
+11720,2026-11-03,Delhi,Monitor,1,"₹12,500.00",Returned
+11506,2026-05-09,Kolkata,Monitor,9,12500,Delivered
+11507,2026-04-03,Chennai  ,Webcam,9,1250,Returned
+11508,2026-09-13,Mumbai,Webcam,8,1250,Delivered
+11509,2026-11-11,Pune,Webcam,1,1250,Delivered
+11510,2026-08-25,Mumbai,Mouse,4,700,Delivered
+11511,2026-08-11,Pune,Mouse,6,700,Returned
+11512,2026-11-21,Mumbai,Headphones,7,1500,Delivered
+11513,2026-11-27, Mumbai,Mouse,5,700,Delivered
+11514,2026-07-27,Mumbai,Keyboard,2,"₹2,000.00",Delivered
+11515,2026-05-06,Delhi,Headphones,8,1500,Delivered
+11516,2026-08-05,Chennai,Monitor,4,12500,Delivered
+11517,15/01/2026,Delhi,Keyboard,5,2000,Delivered
+11518,2026-11-26,Chennai,Keyboard,8,2000,Delivered
+11519,12/02/2026,Delhi,Headphones,5,"₹1,500.00",Returned
+11520,2026-07-06,Chennai,Monitor,7,12500,Cancelled
+11521,2026-05-01,Chennai,Keyboard,9,2000,Cancelled
+11522,2026-12-07,Kolkata,Webcam,,1250,Delivered
+11523,2026-05-02,Kolkata,Headphones,2,"₹1,500.00",Delivered
+11524,2026-06-18,Kolkata,Mouse,7,700,Returned
+11525,05/08/2026,Mumbai,Keyboard,3,2000,Delivered
+11526,2026-05-21,Pune  ,Keyboard,7,2000,Delivered
+11527,2026-01-29,Pune,Webcam,9,"₹1,250.00",Delivered
+11528,2026-06-12,Kolkata,Headphones,7,1500,Delivered
+11529,23/05/2026,Mumbai,Keyboard,6,2000,Delivered
+11530,2026-06-07,Chennai,Mouse,1,700,Returned
+11531,2026-12-20,Mumbai,Headphones,5,1500,Delivered
+11532,24/11/2026,Delhi,Mouse,2,₹700.00,Delivered
+11533,2026-08-15,Pune,Keyboard,1,2000,Returned
+11534,2026-05-11, Delhi,Monitor,2,12500,Cancelled
+11535,2026-06-02,Mumbai,Keyboard,3,"₹2,000.00",Returned
+11536,2026-11-26,Pune,Mouse,1,700,Delivered
+11537,09/09/2026,Pune,Headphones,7,1500,Cancelled
+11538,2026-08-05,Chennai,Mouse,3,700,Delivered
+11539,2026-02-03,delhi,Webcam,7,1250,Delivered
+11540,17/06/2026, Pune,Webcam,1,1250,Delivered
+11541,2026-11-19,Pune,Keyboard,3,2000,Delivered
+11542,2026-11-18,DELHI,Keyboard,6,2000,Delivered
+11543,2026-03-22,Mumbai,Headphones,N/A,1500,Delivered
+11544,2026-11-01,Pune,Keyboard,6,2000,Delivered
+11545,14/05/2026,Mumbai,Keyboard,6,2000,Delivered
+11546,2026-02-13,Pune,Keyboard,6,2000,Delivered
+11547,2026-10-20,Mumbai,Monitor,1,12500,Cancelled
+11548,2026-11-28,Kolkata,Webcam,4,1250,Returned
+11549,2026-04-12,Delhi,Monitor,3,12500,Delivered
+11626,2026-11-05,Pune,Mouse,3,700,Returned
+11550,2026-08-08,kolkata,Webcam,5,1250,Delivered
+11551,2026-03-29,Kolkata,Mouse,2,₹700.00,Delivered
+11552,2026-08-11,pune,Webcam,8,1250,Delivered
+11553,2026-04-08,Delhi,Keyboard,5,2000,Delivered
+11554,2026-03-08,Pune,Monitor,4,12500,Delivered
+11555,13/12/2026,Mumbai,Mouse,7,700,Delivered
+11556,2026-01-15,Delhi,Keyboard,5,"₹2,000.00",Delivered
+11557,2026-05-08,Delhi,Monitor,8,12500,Delivered
+11558,2026-03-10,Delhi  ,Monitor,7,12500,Delivered
+11559,2026-12-29, Pune,Monitor,5,12500,Delivered
+11560,2026-01-31,Chennai,Webcam,6,"₹1,250.00",Cancelled
+11561,2026-07-01,Kolkata,Monitor,1,12500,Delivered
+11562,2026-11-14, Pune,Webcam,5,1250,Cancelled
+11563,2026-03-09,Kolkata,Mouse,1,700,Delivered
+11564,2026-03-28,Kolkata,Mouse,8,700,Cancelled
+11565,2026-03-09,Chennai,Monitor,6,12500,Delivered
+11566,2026-03-14,Delhi,Monitor,2,12500,Delivered
+11567,2026-09-13,Delhi,Keyboard,6,2000,Cancelled
+11568,2026-05-15,Kolkata,Mouse,5,700,Delivered
+11569,2026-03-26,Delhi,Monitor,8,"₹12,500.00",Delivered
+11570,2026-10-12,Pune,Keyboard,1,2000,Delivered
+11571,2026-04-28,Mumbai,Headphones,1,1500,Delivered
+11572,2026-12-28,Pune,Keyboard,7,2000,Delivered
+11573,2026-01-21,Pune,Monitor,6,12500,Cancelled
+11574,2026-09-06,Pune,Webcam,8,1250,Delivered
+11575,2026-03-05,Delhi,Keyboard,2,2000,Delivered
+11576,2026-04-03,Mumbai,Mouse,9,700,Returned
+11577,2026-12-06,Kolkata,Webcam,4,"₹1,250.00",Delivered
+11578,2026-09-27,Kolkata,Headphones,3,1500,Delivered
+11579,2026-05-07,Pune,Headphones,2,1500,Returned
+11580,2026-05-26,Chennai,Headphones,7,1500,Delivered
+11581,2026-06-15,Mumbai,Headphones,1,1500,Delivered
+11582,2026-08-21,Delhi  ,Monitor,1,12500,Delivered
+11583,2026-12-02,Kolkata,Headphones,8,1500,Delivered
+11584,2026-03-08,Mumbai,Webcam,1,1250,Returned
+11585,2026-06-15,Chennai  ,Mouse,2,₹700.00,Delivered
+11586,2026-07-15,chennai,Webcam,7,1250,Delivered
+11587,2026-07-24,Chennai,Keyboard,1,2000,Returned
+11588,2026-07-18,Pune,Keyboard,5,2000,Delivered
+11589,2026-03-03,Delhi,Keyboard,8,2000,Returned
+11590,2026-12-17,Kolkata,Mouse,3,700,Delivered
+11591,08/07/2026,Kolkata,Headphones,4,1500,Delivered
+11592,01/09/2026,Delhi,Monitor,7,"₹12,500.00",Delivered
+11593,2026-07-08,KOLKATA,Monitor,3,"₹12,500.00",Delivered
+11594,2026-02-17,Chennai,Monitor,9,12500,Delivered
+11595,2026-12-13,Mumbai,Monitor,3,12500,Cancelled
+11596,2026-11-19, Kolkata,Webcam,2,1250,Delivered
+11597,2026-02-10,Pune,Monitor,5,12500,Delivered
+11598,2026-12-17,Delhi,Keyboard,4,2000,Delivered
+11599,2026-10-19,Chennai,Mouse,9,700,Delivered
+11600,2026-09-20,Chennai,Headphones,9,"₹1,500.00",Delivered
+11601,2026-08-26,Kolkata,Headphones,5,1500,Delivered
+11602,2026-02-11,kolkata,Webcam,1,1250,Delivered
+11603,02/04/2026,Mumbai,Monitor,7,12500,Delivered
+11604,2026-12-27,Delhi  ,Monitor,6,12500,Delivered
+11605,2026-12-10,pune,Monitor,5,12500,Delivered
+11606,2026-04-19, Mumbai,Keyboard,2,2000,Delivered
+11607,2026-05-13,Chennai,Webcam,7,1250,Delivered
+11608,2026-07-22,Chennai,Headphones,1,1500,Delivered
+11609,2026-08-24,Pune  ,Monitor,8,12500,Delivered
+11610,2026-07-04, Pune,Webcam,5,1250,Delivered
+11611,2026-01-08,Mumbai,Keyboard,2,2000,Returned
+11612,2026-01-14,Mumbai  ,Keyboard,8,2000,Delivered
+11613,2026-08-12,Kolkata,Keyboard,4,2000,Delivered
+11614,2026-03-17,Pune,Monitor,7,12500,Delivered
+11615,2026-03-20,Pune,Keyboard,8,2000,Delivered
+11616,2026-10-27,Mumbai,Monitor,4,12500,Delivered
+11617,2026-01-27,Delhi,Monitor,1,12500,Delivered
+11618,2026-08-01,Pune,Monitor,9,"₹12,500.00",Cancelled
+11619,2026-09-07,Pune,Headphones,N/A,"₹1,500.00",Delivered
+11620,14/12/2026,Pune,Webcam,4,1250,Delivered
+11621,10/01/2026,Pune,Webcam,6,1250,Delivered
+11622,2026-11-28,Pune,Mouse,8,700,Delivered
+11623,2026-11-27,Delhi,Webcam,8,1250,Delivered
+11624,2026-03-24,Delhi,Headphones,4,1500,Delivered
+11625,2026-04-29,KOLKATA,Monitor,4,12500,Delivered
+11626,2026-11-05,Pune,Mouse,3,700,Returned
+11627,02/08/2026,DELHI,Monitor,8,12500,Delivered
+11628,2026-11-15,Mumbai,Keyboard,5,2000,Delivered
+11629,08/12/2026,Pune,Headphones,3,"₹1,500.00",Delivered
+11630,2026-11-07,Pune,Keyboard,2,2000,Delivered
+11631,2026-06-05,Mumbai,Monitor,4,"₹12,500.00",Delivered
+11632,2026-07-03,Delhi,Headphones,6,1500,Delivered
+11633,2026-09-15,Chennai,Keyboard,2,2000,Delivered
+11634,2026-11-13,Mumbai,Headphones,2,1500,Delivered
+11635,2026-05-13,Delhi,Monitor,6,"₹12,500.00",Delivered
+11636,2026-05-17,Mumbai,Webcam,9,"₹1,250.00",Delivered
+11637,2026-12-28,Chennai,Headphones,8,1500,Delivered
+11638,2026-02-24,Kolkata,Headphones,2,1500,Returned
+11639,2026-09-17,CHENNAI,Headphones,3,1500,Delivered
+11640,2026-07-05,Mumbai,Keyboard,5,2000,Delivered
+11641,2026-09-13,Chennai,Webcam,3,1250,Delivered
+11642,2026-03-12,Chennai,Mouse,4,700,Delivered
+11643,2026-01-04,Mumbai,Monitor,8,12500,Delivered
+11644,2026-03-29,Chennai,Webcam,5,1250,Delivered
+11645,2026-07-04,Mumbai,Monitor,3,12500,Delivered
+11646,2026-08-04,Mumbai  ,Webcam,3,1250,Returned
+11647,29/07/2026,Pune,Monitor,9,12500,Delivered
+11648,2026-01-16,Pune,Mouse,3,700,Delivered
+11649,2026-02-05,Chennai,Webcam,6,1250,Delivered
+11650,2026-08-11,Chennai,Keyboard,7,2000,Delivered
+11651,2026-10-22,Chennai,Keyboard,9,2000,Cancelled
+11652,2026-07-25,Kolkata  ,Monitor,5,12500,Delivered
+11653,26/06/2026, Chennai,Mouse,5,₹700.00,Returned
+11654,17/03/2026,Pune,Webcam,,1250,Delivered
+11655,2026-11-16,Kolkata,Webcam,8,"₹1,250.00",Delivered
+11656,2026-04-12,Delhi,Monitor,2,12500,Delivered
+11657,2026-07-19,Mumbai,Mouse,9,700,Cancelled
+11658,2026-04-20,Chennai,Mouse,9,₹700.00,Delivered
+11659,2026-06-24,Mumbai,Webcam,1,"₹1,250.00",Delivered
+11660,2026-10-31,Delhi,Webcam,4,1250,Returned
+11661,2026-08-05,Kolkata,Mouse,2,700,Delivered
+11662,13/05/2026,Kolkata,Mouse,6,700,Delivered
+11663,18/08/2026, Delhi,Headphones,1,1500,Delivered
+11664,25/10/2026,Kolkata,Keyboard,9,2000,Returned
+11665,2026-06-29,Delhi,Keyboard,5,2000,Delivered
+10122,2026-05-23,Pune,Monitor,5,12500,Returned
+11666,2026-12-11,Mumbai,Webcam,7,1250,Delivered
+11667,2026-02-23,Delhi,Keyboard,9,2000,Delivered
+11668,2026-08-21,Chennai,Mouse,3,700,Delivered
+11669,2026-02-11, Chennai,Monitor,1,12500,Delivered
+11670,01/09/2026,Mumbai,Keyboard,8,2000,Delivered
+11671,2026-07-26,Kolkata,Webcam,9,1250,Delivered
+11672,2026-05-16,Kolkata,Monitor,8,12500,Delivered
+11673,2026-12-19,Pune,Monitor,7,12500,Returned
+11674,2026-09-16,Mumbai,Keyboard,8,2000,Delivered
+11675,2026-12-27,Kolkata,Keyboard,9,2000,Delivered
+11676,2026-08-22,Pune,Keyboard,1,2000,Delivered
+11677,2026-07-09,Chennai,Webcam,7,1250,Delivered
+11678,2026-10-20,Delhi,Mouse,1,700,Delivered
+11679,10/07/2026,Delhi  ,Headphones,6,1500,Delivered
+11680,2026-01-15,MUMBAI,Monitor,3,12500,Delivered
+11681,2026-01-25,Delhi,Monitor,5,12500,Delivered
+11682,2026-01-02, Chennai,Monitor,9,12500,Delivered
+11683,2026-08-02,Pune,Headphones,5,1500,Delivered
+11684,2026-07-13,Pune,Mouse,3,₹700.00,Delivered
+11685,2026-11-22,Pune,Webcam,8,1250,Delivered
+11686,2026-06-16,Chennai  ,Keyboard,7,2000,Delivered
+11687,2026-06-23,Kolkata,Monitor,1,12500,Cancelled
+11688,2026-05-23,Chennai,Monitor,3,12500,Delivered
+11689,2026-11-19,Delhi,Webcam,9,1250,Delivered
+11690,2026-02-13,Mumbai,Webcam,9,1250,Delivered
+11691,2026-10-19,Kolkata,Headphones,4,1500,Delivered
+11692,2026-01-10,Chennai,Webcam,9,1250,Delivered
+11693,2026-05-21,Mumbai  ,Headphones,4,1500,Returned
+11694,2026-08-16,Chennai,Webcam,9,1250,Delivered
+11695,2026-10-29, Chennai,Monitor,8,12500,Returned
+11696,2026-06-24,Pune,Headphones,3,1500,Delivered
+11697,2026-06-12,Pune,Webcam,5,1250,Delivered
+11698,2026-10-05,MUMBAI,Headphones,5,1500,Delivered
+11699,2026-02-15,Mumbai,Mouse,5,700,Cancelled
+11700,2026-01-31,Kolkata,Keyboard,6,2000,Delivered
+11701,2026-06-02,Pune,Headphones,2,1500,Delivered
+11702,2026-06-15,Delhi,Monitor,7,12500,Cancelled
+11703,27/01/2026,Mumbai,Headphones,4,1500,Delivered
+11704,2026-05-02,Pune,Webcam,9,1250,Delivered
+11705,2026-02-28,Delhi,Monitor,1,12500,Delivered
+11706,2026-07-28,Chennai,Webcam,8,1250,Delivered
+11707,2026-01-10,Delhi,Keyboard,9,2000,Cancelled
+11708,2026-05-07,Kolkata,Headphones,3,1500,Delivered
+11709,2026-08-17,Chennai,Monitor,9,12500,Delivered
+11710,11/07/2026,Kolkata,Keyboard,3,"₹2,000.00",Delivered
+11711,2026-08-05,Kolkata,Webcam,8,1250,Delivered
+11712,2026-11-14,Delhi,Monitor,3,12500,Delivered
+11713,2026-05-20,Kolkata,Monitor,5,"₹12,500.00",Returned
+11714,29/06/2026,Mumbai,Monitor,9,12500,Delivered
+11715,2026-10-01,Kolkata,Keyboard,2,2000,Delivered
+11716,2026-12-24, Chennai,Monitor,3,"₹12,500.00",Delivered
+11717,2026-08-10,Mumbai,Mouse,9,₹700.00,Cancelled
+11718,2026-12-16,Delhi,Mouse,5,700,Cancelled
+11719,2026-05-20,Mumbai,Monitor,6,12500,Delivered
+11720,2026-11-03,Delhi,Monitor,1,"₹12,500.00",Returned
+11721,2026-11-27,Chennai,Keyboard,8,2000,Delivered
+11722,2026-12-11,Mumbai,Headphones,7,"₹1,500.00",Delivered
+11723,2026-07-21,Kolkata,Monitor,2,12500,Delivered
+11724,03/10/2026,Chennai,Headphones,8,1500,Delivered
+11725,12/07/2026,Kolkata,Mouse,6,700,Delivered
+11726,2026-03-05,Pune,Headphones,6,1500,Cancelled
+11727,2026-01-05,Mumbai,Monitor,1,12500,Delivered
+11728,2026-04-09,Chennai,Mouse,5,700,Returned
+11729,2026-04-30,Pune,Keyboard,6,2000,Delivered
+11730,2026-12-27,KOLKATA,Monitor,4,"₹12,500.00",Delivered
+11731,26/02/2026,Delhi  ,Monitor,9,12500,Delivered
+11732,10/04/2026,Kolkata,Webcam,3,1250,Delivered
+11733,2026-02-03,Mumbai,Keyboard,5,2000,Cancelled
+11734,2026-09-25,Delhi,Keyboard,4,2000,Returned
+11735,2026-12-21,Kolkata,Headphones,5,1500,Delivered
+11736,2026-01-02,Pune,Monitor,1,12500,Returned
+11737,2026-08-10,Pune,Mouse,5,700,Delivered
+11738,2026-08-27,Pune,Webcam,6,"₹1,250.00",Delivered
+11739,2026-04-25,Chennai,Headphones,5,1500,Returned
+11740,2026-08-18,Delhi,Webcam,1,1250,Delivered
+11741,2026-02-11,Kolkata,Mouse,1,700,Cancelled
+11742,2026-12-20,Pune,Keyboard,2,2000,Returned
+11743,2026-03-26,Delhi,Keyboard,5,2000,Delivered
+11744,2026-01-15, Pune,Headphones,7,1500,Returned
+11745,2026-11-17,Delhi,Webcam,5,1250,Delivered
+11746,03/05/2026,Delhi,Monitor,1,12500,Returned
+11747,2026-05-02,Chennai,Webcam,8,1250,Delivered
+11748,2026-10-24,Chennai,Monitor,2,12500,Cancelled
+11749,2026-07-13,Delhi,Headphones,2,1500,Delivered
+11750,2026-08-15,Chennai,Headphones,5,"₹1,500.00",Delivered
+11751,2026-02-03,Chennai,Monitor,1,12500,Delivered
+11752,2026-07-15,Pune,Mouse,2,700,Delivered
+11753,2026-04-30,Kolkata,Monitor,1,12500,Delivered
+11754,2026-08-08,Kolkata,Monitor,2,12500,Delivered
+11755,2026-08-21,Kolkata,Headphones,6,1500,Delivered
+11756,2026-02-22,Chennai,Headphones,2,1500,Delivered
+11757,2026-10-21, Mumbai,Keyboard,9,2000,Delivered
+11758,04/09/2026,Kolkata,Monitor,8,12500,Delivered
+11759,23/01/2026,Chennai,Keyboard,3,2000,Delivered
+11760,2026-09-20,Delhi,Monitor,5,12500,Delivered
+11761,2026-03-16,Mumbai,Webcam,8,1250,Delivered
+11762,2026-05-30,Delhi,Mouse,1,700,Delivered
+11763,2026-01-30,Mumbai,Keyboard,9,2000,Returned
+11764,2026-01-28,Pune,Webcam,6,"₹1,250.00",Delivered
+11765,2026-11-24,Mumbai,Keyboard,2,2000,Delivered
+11766,22/12/2026, Pune,Monitor,6,"₹12,500.00",Returned
+11767,2026-06-21,Kolkata,Webcam,5,1250,Delivered
+11768,23/02/2026,Pune,Keyboard,1,2000,Delivered
+11769,2026-11-24,Mumbai,Headphones,4,1500,Delivered
+11770,2026-05-03,Pune,Keyboard,6,2000,Returned
+11771,2026-04-16,Pune,Monitor,3,12500,Returned
+11772,2026-07-05,Chennai,Headphones,2,1500,Delivered
+11773,2026-02-28,Mumbai,Webcam,5,1250,Delivered
+11774,04/07/2026,Chennai,Webcam,1,1250,Delivered
+11775,2026-03-31, Mumbai,Mouse,5,700,Delivered
+11776,2026-10-11,Mumbai,Mouse,N/A,700,Delivered
+11777,2026-05-15,CHENNAI,Keyboard,1,2000,Returned
+11778,2026-07-14,Chennai,Keyboard,6,2000,Cancelled
+11779,2026-08-22,mumbai,Mouse,6,700,Returned
+11780,2026-09-27,kolkata,Keyboard,7,2000,Returned
+11781,02/03/2026,Mumbai,Headphones,3,1500,Delivered
+11782,2026-09-30,Pune,Keyboard,6,2000,Delivered
+11783,2026-11-22,Mumbai,Monitor,1,12500,Delivered
+11784,2026-04-07,Kolkata,Webcam,5,1250,Delivered
+11785,2026-05-07,Chennai,Mouse,5,700,Returned
+11786,27/10/2026,Pune,Webcam,4,1250,Delivered
+11787,2026-12-06,KOLKATA,Monitor,2,12500,Delivered
+11788,2026-11-27,Kolkata,Monitor,6,12500,Delivered
+11789,2026-04-02, Delhi,Monitor,6,12500,Delivered
+11790,11/09/2026,Pune,Monitor,5,12500,Delivered
+11791,2026-11-29,Chennai,Webcam,4,1250,Delivered
+11792,2026-08-20,Mumbai,Keyboard,7,2000,Delivered
+11793,2026-07-13,Kolkata,Monitor,3,12500,Cancelled
+11794,2026-05-11,Kolkata,Mouse,2,700,Delivered
+11795,2026-06-01,Pune,Headphones,9,1500,Delivered
+11796,2026-01-22,Pune,Webcam,9,1250,Delivered
+11797,2026-08-19, Pune,Monitor,7,"₹12,500.00",Delivered
+11798,12/06/2026,Delhi,Monitor,7,12500,Delivered
+11799,2026-04-30, Delhi,Monitor,2,12500,Delivered
+11800,2026-05-31,Kolkata,Headphones,9,"₹1,500.00",Delivered
+11801,2026-05-22,mumbai,Headphones,2,1500,Delivered
+11802,2026-01-20,Kolkata,Mouse,4,700,Delivered
+11803,2026-05-09,Delhi,Mouse,5,₹700.00,Delivered
+11804,2026-03-12,Kolkata,Webcam,5,1250,Delivered
+11805,2026-05-25,DELHI,Mouse,7,700,Cancelled
+11806,02/12/2026,Chennai,Webcam,8,1250,Delivered
+11807,23/07/2026,Mumbai,Keyboard,4,2000,Delivered
+11808,2026-08-31,Mumbai,Keyboard,9,2000,Delivered
+11809,28/08/2026, Pune,Webcam,6,1250,Delivered
+11810,2026-04-07,Pune,Mouse,,₹700.00,Delivered
+11811,2026-10-13,CHENNAI,Monitor,6,"₹12,500.00",Delivered
+11812,2026-06-06,Chennai,Keyboard,8,"₹2,000.00",Returned
+11813,2026-06-23,mumbai,Mouse,7,700,Delivered
+11814,2026-12-20, Kolkata,Monitor,5,"₹12,500.00",Delivered
+11815,2026-10-18,Chennai,Headphones,3,1500,Delivered
+11816,2026-10-18,Kolkata,Mouse,7,700,Cancelled
+11817,2026-07-20,Chennai,Keyboard,9,2000,Delivered
+11818,2026-02-25,Delhi,Monitor,8,12500,Delivered
+11819,2026-02-17,Mumbai,Mouse,2,₹700.00,Delivered
+11820,2026-01-17,Kolkata,Keyboard,8,2000,Delivered
+11821,05/02/2026,Pune,Keyboard,5,"₹2,000.00",Delivered
+11822,2026-12-04,Kolkata,Mouse,2,₹700.00,Delivered
+11823,2026-09-23,Chennai,Mouse,3,700,Delivered
+11824,2026-07-20,Mumbai,Monitor,2,12500,Delivered
+11825,2026-09-02,CHENNAI,Monitor,7,"₹12,500.00",Cancelled
+11826,2026-03-08,Mumbai,Keyboard,5,"₹2,000.00",Delivered
+11827,2026-03-23,Kolkata,Monitor,5,12500,Delivered
+11828,2026-12-17,Pune,Webcam,5,1250,Delivered
+11829,17/08/2026,Chennai,Keyboard,7,2000,Delivered
+11830,2026-09-27,delhi,Keyboard,8,2000,Delivered
+11831,21/01/2026,Chennai,Webcam,5,1250,Delivered
+11832,2026-06-27,Delhi,Monitor,7,12500,Delivered
+11833,2026-08-01,Mumbai,Keyboard,3,2000,Returned
+11834,2026-08-23,Pune,Monitor,3,12500,Delivered
+11835,21/07/2026,Chennai,Headphones,4,1500,Returned
+11836,2026-05-21,Kolkata,Keyboard,5,2000,Delivered
+11837,2026-12-24,mumbai,Headphones,8,1500,Delivered
+11838,2026-03-04,Delhi,Webcam,2,1250,Delivered
+11839,2026-06-16,Pune,Webcam,8,1250,Delivered
+11840,2026-09-17,Chennai,Keyboard,N/A,2000,Delivered
+11841,15/07/2026,Delhi,Monitor,7,12500,Returned
+11842,2026-01-20,Chennai,Monitor,5,12500,Delivered
+11843,2026-06-17,pune,Keyboard,8,"₹2,000.00",Delivered
+11844,2026-10-08,Mumbai,Headphones,8,"₹1,500.00",Delivered
+11845,24/03/2026,Mumbai,Mouse,1,700,Delivered
+11846,2026-05-31,Chennai,Keyboard,9,2000,Delivered
+11847,2026-02-09,Chennai  ,Keyboard,5,2000,Delivered
+11848,2026-04-02,Mumbai,Mouse,1,700,Returned
+11849,2026-04-21,Pune,Webcam,1,1250,Returned
+11850,2026-11-25,Chennai,Webcam,7,1250,Delivered
+11851,2026-01-27,Kolkata,Monitor,1,12500,Delivered
+11852,2026-04-14,Mumbai,Monitor,6,12500,Returned
+11853,16/02/2026,Chennai,Keyboard,7,2000,Delivered
+11854,2026-06-22,Mumbai,Headphones,2,1500,Delivered
+11855,2026-12-07,Mumbai,Headphones,3,"₹1,500.00",Delivered
+11856,2026-02-25,Delhi,Webcam,6,1250,Delivered
+11857,2026-11-16,Mumbai,Keyboard,9,2000,Delivered
+11858,2026-03-03,Mumbai,Monitor,4,12500,Delivered
+11859,30/03/2026,Chennai,Mouse,7,700,Delivered
+11860,2026-07-19,Mumbai,Headphones,8,1500,Delivered
+11861,2026-11-29,Kolkata,Mouse,6,₹700.00,Delivered
+11862,2026-07-30, Delhi,Keyboard,8,2000,Cancelled
+11863,2026-12-31,Kolkata,Headphones,3,"₹1,500.00",Delivered
+11864,2026-11-04,Delhi,Headphones,7,1500,Delivered
+11865,2026-06-20,Mumbai,Keyboard,6,2000,Cancelled
+11866,2026-02-04,Delhi,Monitor,1,12500,Delivered
+11867,2026-08-18,Pune,Webcam,9,1250,Delivered
+11868,2026-09-15,Kolkata  ,Keyboard,1,"₹2,000.00",Delivered
+11869,2026-03-05,DELHI,Webcam,4,"₹1,250.00",Delivered
+11870,2026-11-14,Chennai,Keyboard,1,2000,Delivered
+11871,2026-06-01,Mumbai  ,Monitor,3,12500,Delivered
+11872,2026-05-02,Kolkata,Headphones,8,1500,Delivered
+11873,2026-03-10,Delhi,Mouse,6,700,Delivered
+11874,2026-09-24,Pune,Headphones,5,1500,Delivered
+11875,2026-06-19,Delhi,Keyboard,4,2000,Delivered
+11876,2026-12-07,Mumbai,Headphones,4,1500,Delivered
+11877,2026-09-24,Delhi,Monitor,3,"₹12,500.00",Delivered
+11878,2026-02-03,Pune,Headphones,2,1500,Cancelled
+11879,2026-11-21,Mumbai  ,Headphones,4,1500,Delivered
+11880,2026-10-31,Kolkata,Keyboard,4,2000,Delivered
+11881,2026-08-07,Pune  ,Headphones,5,"₹1,500.00",Delivered
+11882,06/05/2026,Pune,Keyboard,3,2000,Delivered
+11883,2026-05-27,Kolkata,Mouse,8,700,Cancelled
+11884,2026-05-20,Pune,Keyboard,2,"₹2,000.00",Cancelled
+11885,2026-07-23,Pune,Mouse,3,700,Delivered
+11886,2026-09-16,Kolkata,Monitor,7,"₹12,500.00",Delivered
+11887,2026-01-11,Pune,Monitor,7,12500,Returned
+11888,01/11/2026,Kolkata,Mouse,3,700,Delivered
+11889,2026-05-12,Pune,Keyboard,8,2000,Delivered
+11890,12/07/2026,Kolkata,Mouse,8,700,Delivered
+11089,2026-06-22,Mumbai,Webcam,9,"₹1,250.00",Cancelled
+11891,2026-08-29,Mumbai,Keyboard,3,2000,Returned
+11892,2026-01-07,Kolkata,Headphones,6,1500,Delivered
+11893,22/07/2026,Delhi,Monitor,7,"₹12,500.00",Delivered
+11894,06/02/2026,pune,Webcam,1,1250,Cancelled
+11895,2026-07-17,kolkata,Headphones,3,"₹1,500.00",Delivered
+11896,2026-05-11,Delhi  ,Monitor,9,12500,Delivered
+11897,2026-12-23,chennai,Mouse,7,₹700.00,Cancelled
+11898,2026-05-05,Pune,Keyboard,1,2000,Cancelled
+11899,2026-11-20,Chennai,Mouse,3,700,Delivered
+11900,2026-12-15,Mumbai,Monitor,5,12500,Delivered
+11901,2026-12-06,Mumbai  ,Webcam,1,"₹1,250.00",Delivered
+11902,26/11/2026,Pune,Headphones,7,1500,Delivered
+11903,2026-09-23,Mumbai,Headphones,7,"₹1,500.00",Delivered
+11904,2026-05-10,Delhi,Monitor,9,12500,Cancelled
+11905,2026-10-28,Delhi,Monitor,7,12500,Delivered
+11906,2026-02-25,Kolkata,Headphones,6,1500,Returned
+11907,2026-04-18,pune,Mouse,5,700,Delivered
+11908,2026-09-09,Chennai,Keyboard,2,2000,Delivered
+11909,2026-09-26,Pune,Monitor,5,12500,Delivered
+11910,2026-04-01,Delhi,Keyboard,3,2000,Delivered
+11911,07/09/2026,Mumbai,Keyboard,9,2000,Cancelled
+11912,2026-10-18,Mumbai,Monitor,3,12500,Delivered
+11913,09/04/2026,Delhi,Keyboard,7,2000,Delivered
+11914,2026-02-25,Mumbai,Webcam,2,1250,Delivered
+11915,05/03/2026,Delhi,Monitor,2,12500,Delivered
+11916,2026-05-01,pune,Webcam,8,1250,Delivered
+11917,2026-01-05,CHENNAI,Headphones,5,1500,Delivered
+11918,2026-12-07,Kolkata,Headphones,1,1500,Delivered
+11919,2026-01-04,Pune,Webcam,9,1250,Cancelled
+11920,2026-09-06,Pune,Mouse,6,700,Delivered
+11921,09/07/2026,Delhi,Mouse,6,700,Returned
+11240,2026-11-14,Mumbai,Keyboard,9,2000,Delivered
+11922,2026-12-07,Pune,Mouse,7,700,Delivered
+11923,2026-06-19,Chennai,Mouse,1,700,Delivered
+11924,2026-03-13,Chennai,Monitor,2,"₹12,500.00",Returned
+11925,2026-12-25,Mumbai,Mouse,6,700,Delivered
+11926,2026-09-21,Pune,Monitor,4,12500,Delivered
+11927,09/01/2026,Delhi,Mouse,1,700,Cancelled
+11928,2026-12-14,Pune,Mouse,4,700,Delivered
+11929,2026-11-10,CHENNAI,Monitor,6,"₹12,500.00",Delivered
+11930,04/12/2026,Chennai,Monitor,7,12500,Delivered
+11931,31/12/2026,Mumbai,Keyboard,9,2000,Returned
+11932,2026-01-17,Mumbai,Webcam,8,1250,Delivered
+11933,2026-12-11,Kolkata,Mouse,8,700,Delivered
+11934,2026-03-01,Pune,Monitor,9,12500,Delivered
+11935,2026-03-29,Chennai,Keyboard,2,2000,Delivered
+11936,2026-03-24,Delhi  ,Headphones,7,1500,Delivered
+11937,2026-05-12,Pune,Keyboard,2,2000,Delivered
+11938,2026-11-21,Pune,Webcam,2,1250,Delivered
+11939,2026-04-25,Kolkata,Mouse,2,₹700.00,Delivered
+11940,15/07/2026,KOLKATA,Monitor,7,12500,Returned
+11941,13/05/2026,Chennai,Keyboard,5,2000,Delivered
+11942,2026-06-24,Kolkata,Headphones,,"₹1,500.00",Delivered
+11943,2026-10-21,Delhi,Headphones,3,"₹1,500.00",Returned
+11944,23/10/2026,Chennai,Monitor,5,12500,Delivered
+11945,2026-04-08,Pune,Webcam,7,1250,Delivered
+11946,14/12/2026,Mumbai  ,Mouse,9,700,Delivered
+11947,2026-04-24,Chennai  ,Webcam,7,1250,Delivered
+11948,11/06/2026,Mumbai,Monitor,5,12500,Returned
+11949,2026-12-15,Pune,Monitor,3,12500,Delivered
+11950,2026-12-07,Chennai,Keyboard,6,"₹2,000.00",Delivered
+11951,2026-05-21,Kolkata,Headphones,8,1500,Delivered
+11952,2026-09-11,Delhi,Keyboard,7,"₹2,000.00",Delivered
+11953,20/03/2026,Mumbai,Mouse,4,₹700.00,Delivered
+11954,2026-04-02,Pune,Headphones,7,"₹1,500.00",Delivered
+11955,2026-01-12,Kolkata,Keyboard,7,"₹2,000.00",Delivered
+11956,2026-06-28,Pune  ,Monitor,7,12500,Delivered
+11957,2026-05-25,Mumbai,Mouse,9,700,Delivered
+11958,2026-06-15,Kolkata,Keyboard,1,2000,Returned
+11959,23/08/2026,MUMBAI,Mouse,3,700,Delivered
+11960,30/05/2026,Mumbai,Monitor,4,12500,Delivered
+11961,2026-11-30,Chennai,Keyboard,6,2000,Delivered
+11962,2026-02-22,Mumbai,Webcam,7,1250,Cancelled
+11963,14/12/2026,Mumbai,Monitor,1,12500,Delivered
+11964,02/04/2026,Chennai,Monitor,2,12500,Cancelled
+11965,2026-10-31,Pune,Mouse,3,₹700.00,Delivered
+11966,2026-05-06,Chennai  ,Monitor,2,12500,Delivered
+11967,2026-06-04,Kolkata,Monitor,3,12500,Delivered
+11968,2026-12-21,Chennai,Monitor,8,12500,Returned
+11969,2026-05-21,Pune,Monitor,6,"₹12,500.00",Delivered
+11970,2026-02-12,Chennai,Headphones,8,1500,Delivered
+11971,2026-04-26,Chennai,Webcam,8,1250,Delivered
+11972,2026-10-31,Mumbai  ,Headphones,7,"₹1,500.00",Delivered
+11973,2026-06-02,Kolkata,Monitor,3,12500,Delivered
+11974,2026-10-03,Mumbai,Headphones,7,1500,Returned
+11975,2026-07-21,Kolkata,Headphones,9,"₹1,500.00",Delivered
+11976,08/09/2026,Chennai,Webcam,9,1250,Returned
+11977,2026-11-30,Chennai,Webcam,4,1250,Cancelled
+11978,2026-04-03,Kolkata,Headphones,3,"₹1,500.00",Delivered
+11979,2026-06-10,Chennai,Monitor,1,12500,Delivered
+11980,2026-12-01,Mumbai,Keyboard,2,2000,Delivered
+11981,2026-02-13,Chennai,Headphones,9,1500,Delivered
+11982,2026-03-29, Pune,Webcam,1,1250,Delivered
+11983,2026-09-23,delhi,Headphones,9,1500,Delivered
+11984,2026-09-09,Delhi  ,Webcam,9,1250,Returned
+11985,2026-11-07,Kolkata,Mouse,9,700,Delivered
+11986,2026-12-06,Chennai,Headphones,N/A,1500,Delivered
+11987,2026-06-03,Mumbai,Keyboard,3,2000,Delivered
+11988,2026-10-30,Delhi,Keyboard,5,2000,Delivered
+11989,2026-08-05,Chennai,Webcam,9,1250,Delivered
+11990,2026-11-29,Mumbai,Monitor,7,12500,Delivered
+11991,2026-12-13,Pune,Mouse,3,700,Delivered
+11992,2026-11-19,Delhi,Headphones,4,1500,Delivered
+11993,2026-12-03,Kolkata,Webcam,3,1250,Delivered
+11994,2026-06-11,PUNE,Keyboard,7,"₹2,000.00",Delivered
+11995,2026-05-07,Chennai  ,Webcam,5,"₹1,250.00",Delivered
+11996,17/12/2026,Kolkata,Headphones,7,"₹1,500.00",Delivered
+11997,2026-07-05,Delhi,Headphones,5,1500,Delivered
+11998,2026-05-21,Chennai,Keyboard,2,2000,Delivered
+11999,2026-07-13,Chennai  ,Keyboard,2,2000,Delivered
+12000,2026-10-29,Pune,Mouse,2,700,Delivered

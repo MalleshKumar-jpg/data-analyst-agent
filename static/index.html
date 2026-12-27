@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV questions</title>
+<style>
+  body {
+    margin: 24px;
+    max-width: 760px;
+    font: 15px/1.5 system-ui, sans-serif;
+    color: #222;
+    background: #fafaf8;
+  }
+  h1 { font-size: 18px; margin: 0 0 20px; }
+  h2 { font-size: 15px; margin: 24px 0 6px; }
+  label { display: block; font-weight: 600; margin: 16px 0 4px; }
+  input { font: inherit; max-width: 100%; }
+  #question, #own {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    border: 1px solid #aaa;
+    background: #fff;
+    color: inherit;
+  }
+  button {
+    margin-top: 12px;
+    padding: 6px 18px;
+    font: inherit;
+    color: #fff;
+    background: #3f5f4f;
+    border: 1px solid #3f5f4f;
+    cursor: pointer;
+  }
+  button:disabled { background: #777; border-color: #777; cursor: default; }
+  #options button { display: block; background: #fff; color: #222; border-color: #aaa; text-align: left; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; margin-top: 12px; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid #ccc; padding: 3px 10px; text-align: left; white-space: nowrap; }
+  th { background: #eee; }
+  .number { text-align: right; font-variant-numeric: tabular-nums; }
+  .note { color: #666; font-size: 13px; margin: 4px 0; }
+  pre {
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background: #fff;
+    font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+    overflow-x: auto;
+  }
+  .failure { border-top: 0; color: #a02020; max-height: 160px; overflow-y: auto; }
+  #error { color: #a02020; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>CSV questions</h1>
+
+<form id="form">
+  <label for="file">Data file</label>
+  <input type="file" id="file" accept=".csv">
+  <div id="preview" hidden>
+    <div class="scroll"><table id="table"></table></div>
+    <p class="note">First rows of the file</p>
+  </div>
+
+  <label for="question">Question</label>
+  <input type="text" id="question" autocomplete="off">
+
+  <button id="ask">Ask</button>
+</form>
+
+<div id="results" aria-live="polite">
+  <div id="error-part" hidden>
+    <h2>Error</h2>
+    <div id="error"></div>
+  </div>
+  <div id="options-part" hidden>
+    <h2 id="options-question"></h2>
+    <div id="options"></div>
+    <form id="own-form">
+      <label for="own">Or in your own words</label>
+      <input type="text" id="own" maxlength="200" autocomplete="off">
+      <button>Use this</button>
+    </form>
+  </div>
+  <p id="choice-part" hidden>Question read as: <span id="choice"></span></p>
+  <p id="assumption-part" hidden>Assumption: <span id="assumption"></span></p>
+  <div id="answer-part" hidden>
+    <h2>Answer</h2>
+    <pre id="answer"></pre>
+  </div>
+  <div id="attempts"></div>
+</div>
+
+<script>
+const PREVIEW_ROWS = 5;
+
+const form = document.getElementById("form");
+const fileInput = document.getElementById("file");
+const questionInput = document.getElementById("question");
+const button = document.getElementById("ask");
+
+// Commas and line breaks inside double quotes belong to the value.
+function parseCsv(text, maxRows) {
+  const rows = [];
+  let row = [];
+  let value = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length && rows.length < maxRows; i++) {
+    const char = text[i];
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') {
+        value += '"';
+        i++;
+      } else if (char === '"') {
+        quoted = false;
+      } else {
+        value += char;
+      }
+    } else if (char === '"') {
+      quoted = true;
+    } else if (char === ",") {
+      row.push(value);
+      value = "";
+    } else if (char === "\n") {
+      row.push(value);
+      if (row.join("") !== "") rows.push(row);
+      row = [];
+      value = "";
+    } else if (char !== "\r") {
+      value += char;
+    }
+  }
+  if (rows.length < maxRows && (value || row.length)) {
+    rows.push([...row, value]);
+  }
+  return rows;
+}
+
+function isNumber(value) {
+  return value.trim() !== "" && !isNaN(value);
+}
+
+function showTable(rows) {
+  const table = document.getElementById("table");
+  table.replaceChildren();
+  const body = rows.slice(1);
+
+  rows.forEach((row, index) => {
+    const line = table.insertRow();
+    row.forEach((value, column) => {
+      const cell = document.createElement(index === 0 ? "th" : "td");
+      cell.textContent = value;
+      if (body.length && body.every((r) => isNumber(r[column] || ""))) {
+        cell.className = "number";
+      }
+      line.append(cell);
+    });
+  });
+  document.getElementById("preview").hidden = rows.length === 0;
+}
+
+function show(name, text) {
+  document.getElementById(name).textContent = text;
+  document.getElementById(name + "-part").hidden = !text;
+}
+
+function clearResults() {
+  show("error", "");
+  document.getElementById("options-part").hidden = true;
+  show("choice", "");
+  show("assumption", "");
+  show("answer", "");
+  document.getElementById("attempts").replaceChildren();
+}
+
+function addBlock(parent, tag, text, className = "") {
+  const block = document.createElement(tag);
+  block.textContent = text;
+  block.className = className;
+  parent.append(block);
+}
+
+function showAttempts(attempts) {
+  const parent = document.getElementById("attempts");
+  attempts.forEach((attempt, index) => {
+    const status = attempt.ok ? "ran without errors" : "failed";
+    addBlock(parent, "h2", `Attempt ${index + 1}: ${status}`);
+    addBlock(parent, "pre", attempt.code);
+    if (attempt.error) addBlock(parent, "pre", attempt.error, "failure");
+  });
+}
+
+fileInput.addEventListener("change", async () => {
+  clearResults();
+  const file = fileInput.files[0];
+  if (!file || !file.name.toLowerCase().endsWith(".csv")) {
+    showTable([]);
+    if (file) show("error", "Only CSV files are supported.");
+    return;
+  }
+  const start = await file.slice(0, 100000).text();
+  showTable(parseCsv(start, PREVIEW_ROWS + 1));
+});
+
+let answerWith = null;
+
+function showOptions(result, file, question) {
+  answerWith = (choice) => send(file, question, choice);
+  document.getElementById("options-question").textContent = result.question;
+  document.getElementById("own").value = "";
+  const parent = document.getElementById("options");
+  parent.replaceChildren();
+  for (const option of result.options) {
+    const optionButton = document.createElement("button");
+    optionButton.type = "button";
+    optionButton.textContent = option;
+    optionButton.addEventListener("click", () => answerWith(option));
+    parent.append(optionButton);
+  }
+  document.getElementById("options-part").hidden = false;
+}
+
+document.getElementById("own-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const typed = document.getElementById("own").value.trim();
+  if (typed) answerWith(typed);
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  clearResults();
+
+  const file = fileInput.files[0];
+  const question = questionInput.value.trim();
+  if (!file) return show("error", "Choose a data file first.");
+  if (!question) return show("error", "Type a question first.");
+  send(file, question, "");
+});
+
+async function send(file, question, choice) {
+  clearResults();
+  const data = new FormData();
+  data.append("file", file);
+  data.append("question", question);
+  data.append("choice", choice);
+
+  button.disabled = true;
+  button.textContent = "Working...";
+  try {
+    const response = await fetch("/ask", { method: "POST", body: data });
+    const result = await response.json();
+    if (!response.ok) {
+      show("error", String(result.detail));
+    } else if (result.options.length) {
+      showOptions(result, file, question);
+    } else {
+      show(result.ok ? "answer" : "error", result.ok ? result.output : result.error);
+      show("choice", result.ok ? choice : "");
+      show("assumption", result.ok ? result.assumption : "");
+      showAttempts(result.attempts);
+    }
+  } catch {
+    show("error", "Could not get an answer from the server. Check that it is still running.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Ask";
+  }
+}
+</script>
+</body>
+</html>
