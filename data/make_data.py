@@ -1,5 +1,7 @@
 """Writes orders_messy.csv and prints the true answers.
 
+Run it from the project folder: uv run python -m data.make_data
+
 Counting rules for the true answers:
 - A repeated row is the same order, so it counts once.
 - An order with a missing quantity still counts as an order, with 0 units.
@@ -75,5 +77,5 @@ def print_answers(clean):
 
 if __name__ == "__main__":
     clean = make_clean_orders()
-    add_mess(clean).to_csv("orders_messy.csv", index=False)
+    add_mess(clean).to_csv("data/orders_messy.csv", index=False)
     print_answers(clean)

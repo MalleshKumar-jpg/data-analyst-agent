@@ -4,8 +4,8 @@ import io
 import pandas as pd
 import pytest
 
-from clean_data import clean_data
-from make_data import add_mess, make_clean_orders
+from agent.clean_data import clean_data
+from data.make_data import add_mess, make_clean_orders
 
 
 def clean(text):

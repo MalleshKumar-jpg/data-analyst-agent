@@ -57,10 +57,10 @@ If the data can't answer the question, the LLM says what is missing instead of w
 
 ## Example
 
-Part of a real run on `orders_messy.csv`. The cleaning notes, data report and code are left out.
+Part of a real run on `data/orders_messy.csv`. The cleaning notes, data report and code are left out.
 
 ```text
-Data file: orders_messy.csv
+Data file: data/orders_messy.csv
 Your question: Which city performs the worst?
 
 Which metric defines "worst" performance for a city?
@@ -80,7 +80,7 @@ Answer:
 Worst performing city: Chennai
 ```
 
-And one on `sales.csv`, which has no costs:
+And one on `data/sales.csv`, which has no costs:
 
 ```text
 Your question: What was the profit in March?
@@ -92,15 +92,25 @@ The data can't answer this: The data does not contain a profit column.
 
 **The code runs in Docker because nobody checks it first.** Each run gets a new container with no network, a read-only file system, 512 MB of memory, 1 CPU and 10 seconds.
 
-**Cleaning is done in code, not in the prompt.** With only a prompt, the model missed repeated rows, mixed date formats and prices stored as text, and gave confident wrong answers. Now `clean_data.py` fixes these the same way every time. If a date could be day first or month first, it is left alone and reported.
+**Cleaning is done in code, not in the prompt.** With only a prompt, the model missed repeated rows, mixed date formats and prices stored as text, and gave confident wrong answers. Now `agent/clean_data.py` fixes these the same way every time. If a date could be day first or month first, it is left alone and reported.
 
 **It can ask or refuse, because otherwise it guesses.** The reply has to match a JSON schema, and Python checks that it has exactly one of: code, a question, or a reason it can't answer. Before this, it answered "what was the profit" with the revenue.
+
+## Folders
+
+| Folder | What is in it |
+|---|---|
+| `app.py`, `server.py`, `static/` | The terminal version and the web page |
+| `agent/` | The agent loop, LLM calls, cleaning and sandbox |
+| `evals/` | The evaluation questions and the marking |
+| `tests/` | Tests that don't call the LLM |
+| `data/` | Sample CSV files and the scripts that make the messy ones |
 
 ## Tests and results
 
 `uv run pytest` runs 64 tests for the cleaning, reply handling and marking. They don't call the LLM.
 
-`eval_dev.py` asks 20 questions about three files, two of them messy on purpose. The right answers are worked out from the clean data and never sent to the LLM. Result of one run on `openai/gpt-oss-20b`:
+`evals/eval_dev.py` asks 20 questions about three files, two of them messy on purpose. The right answers are worked out from the clean data and never sent to the LLM. Result of one run on `openai/gpt-oss-20b`:
 
 | Kind of question | Right |
 |---|---|
@@ -150,6 +160,8 @@ docker build -t data-analyst-sandbox .
 uv run app.py
 ```
 
+Type `data/sales.csv` as the data file to try it.
+
 For the web page, run this and open http://localhost:8000:
 
 ```bash
@@ -159,7 +171,7 @@ uv run uvicorn server:app --host 127.0.0.1 --port 8000
 To run the 20 questions on the smaller model:
 
 ```bash
-GROQ_MODEL=openai/gpt-oss-20b uv run python eval_dev.py
+GROQ_MODEL=openai/gpt-oss-20b uv run python -m evals.eval_dev
 ```
 
-`GROQ_MODEL` works with the other commands too. The three CSV files in this repo contain made-up data.
+`GROQ_MODEL` works with the other commands too. The three CSV files in `data/` contain made-up data.

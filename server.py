@@ -6,7 +6,7 @@ from typing import Annotated
 from fastapi import FastAPI, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 
-from agent import answer_question
+from agent.agent import answer_question
 
 MAX_FILE_SIZE = 5 * 1024 * 1024
 MAX_CHOICE = 200  # characters

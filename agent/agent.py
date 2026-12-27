@@ -3,10 +3,10 @@ import tempfile
 import groq
 import pandas as pd
 
-from clean_data import clean_data
-from inspect_data import describe_data
-from llm import ask_llm
-from sandbox import run_in_sandbox
+from agent.clean_data import clean_data
+from agent.inspect_data import describe_data
+from agent.llm import ask_llm
+from agent.sandbox import run_in_sandbox
 
 MAX_ATTEMPTS = 5
 

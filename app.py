@@ -1,4 +1,4 @@
-from agent import answer_question
+from agent.agent import answer_question
 
 
 def ask_user(question, options):

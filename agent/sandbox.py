@@ -38,7 +38,7 @@ def run_in_sandbox(code, data_path):
     """Run code in a new container that only sees a copy of the data."""
     name = f"sandbox-{uuid.uuid4().hex[:8]}"
 
-    with tempfile.TemporaryDirectory(prefix=".run-", dir=Path(__file__).parent) as folder:
+    with tempfile.TemporaryDirectory(prefix=".run-", dir=Path(__file__).parent.parent) as folder:
         work = Path(folder)
         work.chmod(0o755)
         shutil.copyfile(data_path, work / "data.csv")

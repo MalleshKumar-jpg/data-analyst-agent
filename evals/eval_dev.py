@@ -3,15 +3,17 @@
 Replies are saved, so a repeat run is free. Use --fresh for a real new score, which makes
 about 20 to 40 Groq calls. Use --extra to ask the 4 extra questions instead. Use GROQ_MODEL
 to choose the model.
+
+Run it from the project folder: uv run python -m evals.eval_dev
 """
 import sys
 from collections import Counter
 
-import reply_cache
-from agent import answer_question
-from eval_questions import EXTRA_QUESTIONS, QUESTIONS
-from llm import MODEL
-from marking import mark
+from agent import reply_cache
+from agent.agent import answer_question
+from agent.llm import MODEL
+from evals.eval_questions import EXTRA_QUESTIONS, QUESTIONS
+from evals.marking import mark
 
 
 def describe(expected):

@@ -53,4 +53,4 @@ def add_mess(clean):
 
 
 if __name__ == "__main__":
-    add_mess(make_clean_rides()).to_csv("rides_messy.csv", index=False)
+    add_mess(make_clean_rides()).to_csv("data/rides_messy.csv", index=False)

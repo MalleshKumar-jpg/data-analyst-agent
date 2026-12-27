@@ -3,8 +3,7 @@ import json
 
 import pytest
 
-import agent
-import llm
+from agent import agent, llm
 
 EMPTY = {"cannot_answer": "", "question": "", "options": [], "assumption": "none", "code": ""}
 CODE = {"code": "print(1)"}
@@ -26,7 +25,7 @@ def run(monkeypatch):
         ran.clear()
         waiting = [json.dumps({**EMPTY, **reply}) for reply in replies]
         monkeypatch.setattr(llm, "call_groq", lambda request: waiting.pop(0))
-        result = agent.answer_question("q", "sales.csv", **options)
+        result = agent.answer_question("q", "data/sales.csv", **options)
         return result, len(ran), len(waiting)
 
     monkeypatch.setattr(agent, "run_in_sandbox", fake_sandbox)

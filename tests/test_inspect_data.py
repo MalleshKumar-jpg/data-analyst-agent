@@ -1,6 +1,6 @@
 import pandas as pd
 
-from inspect_data import describe_data
+from agent.inspect_data import describe_data
 
 
 def report(*values):

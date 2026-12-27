@@ -8,10 +8,10 @@ import sys
 
 import pandas as pd
 
-import reply_cache
-from agent import answer_question
-from llm import MODEL
-from make_data import make_clean_orders
+from agent import reply_cache
+from agent.agent import answer_question
+from agent.llm import MODEL
+from data.make_data import make_clean_orders
 
 
 def true_answers():
@@ -43,7 +43,7 @@ def main():
     print(f"Model: {MODEL}")
 
     for number, (question, truth) in enumerate(true_answers().items(), start=1):
-        result = answer_question(question, "orders_messy.csv", can_ask=False)
+        result = answer_question(question, "data/orders_messy.csv", can_ask=False)
         if isinstance(truth, pd.Series):
             truth = truth.to_string(header=False)
 

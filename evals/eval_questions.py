@@ -9,8 +9,8 @@ import calendar
 
 import pandas as pd
 
-from make_data import make_clean_orders
-from make_rides import make_clean_rides
+from data.make_data import make_clean_orders
+from data.make_rides import make_clean_rides
 
 EXACT = 0.01
 ROUNDED = 0.05  # averages and percentages, so one decimal place is enough
@@ -53,7 +53,7 @@ def largest(series):
 ASK = {"type": "ask"}
 CANNOT = {"type": "cannot"}
 
-sales = pd.read_csv("sales.csv")
+sales = pd.read_csv("data/sales.csv")
 sales["revenue"] = sales["units"] * sales["price"]
 sales_by_month = sales.groupby("month")["revenue"].sum()
 
@@ -72,7 +72,7 @@ busiest = largest(rides["Station"].value_counts())
 weekend = rides["day"].dt.day_of_week >= 5
 casual = rides["Rider Type"] == "Casual"
 
-SALES, ORDERS, RIDES = "sales.csv", "orders_messy.csv", "rides_messy.csv"
+SALES, ORDERS, RIDES = "data/sales.csv", "data/orders_messy.csv", "data/rides_messy.csv"
 
 # file, kind, question, expected answer
 ROWS = [

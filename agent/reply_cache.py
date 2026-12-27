@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-FOLDER = Path(__file__).parent / ".cache"
+FOLDER = Path(__file__).parent.parent / ".cache"
 
 enabled = False
 fresh = False  # ignore saved replies and replace them

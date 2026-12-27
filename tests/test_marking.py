@@ -2,9 +2,9 @@
 import pandas as pd
 import pytest
 
-from clean_data import clean_data
-from eval_questions import QUESTIONS, names, number, orders, rides, table
-from marking import mark
+from agent.clean_data import clean_data
+from evals.eval_questions import QUESTIONS, names, number, orders, rides, table
+from evals.marking import mark
 
 CITIES = ["Mumbai", "Pune", "Delhi"]
 TOP_TWO = table(pd.Series({"Mumbai": 1630, "Pune": 1540}), CITIES)
@@ -70,11 +70,11 @@ def test_failed_code_is_wrong():
 
 
 def test_files_match_the_data_used_for_the_answers():
-    cleaned, _ = clean_data(pd.read_csv("orders_messy.csv"))
+    cleaned, _ = clean_data(pd.read_csv("data/orders_messy.csv"))
     assert sorted(cleaned["Order ID"]) == sorted(orders["Order ID"])
     assert cleaned["Qty"].sum() == orders["Qty"].sum()
 
-    cleaned, _ = clean_data(pd.read_csv("rides_messy.csv"))
+    cleaned, _ = clean_data(pd.read_csv("data/rides_messy.csv"))
     cleaned = cleaned.sort_values("Ride", ignore_index=True)
     assert cleaned["Start Date"].tolist() == rides["day"].tolist()
     assert cleaned["Station"].tolist() == rides["Station"].tolist()
