@@ -47,7 +47,10 @@ def describe_data(df):
         )
         if values.empty:
             continue
-        if values.dtype.kind in "iufM":
+        if values.dtype.kind == "M" and (values == values.dt.normalize()).all():
+            # Without this, pandas shows midnight, as if the times were known.
+            lines.append(f"  from {values.min().date()} to {values.max().date()}, no time of day")
+        elif values.dtype.kind in "iufM":
             lines.append(f"  from {values.min()} to {values.max()}")
         else:
             lines.extend(describe_text(values.astype(str)))

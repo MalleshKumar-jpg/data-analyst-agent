@@ -86,6 +86,7 @@
   </div>
   <p id="choice-part" hidden>Question read as: <span id="choice"></span></p>
   <p id="assumption-part" hidden>Assumption: <span id="assumption"></span></p>
+  <p id="cannot-part" hidden>The data can't answer this: <span id="cannot"></span></p>
   <div id="answer-part" hidden>
     <h2>Answer</h2>
     <pre id="answer"></pre>
@@ -171,6 +172,7 @@ function clearResults() {
   show("error", "");
   document.getElementById("options-part").hidden = true;
   show("choice", "");
+  show("cannot", "");
   show("assumption", "");
   show("answer", "");
   document.getElementById("attempts").replaceChildren();
@@ -257,6 +259,7 @@ async function send(file, question, choice) {
     } else if (result.options.length) {
       showOptions(result, file, question);
     } else {
+      show("cannot", result.cannot_answer);
       show(result.ok ? "answer" : "error", result.ok ? result.output : result.error);
       show("choice", result.ok ? choice : "");
       show("assumption", result.ok ? result.assumption : "");

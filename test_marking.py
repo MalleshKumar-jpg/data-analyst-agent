@@ -12,8 +12,10 @@ TIE = names(["Mumbai", "Pune"], CITIES, [25])
 OCTOBER = names([10], range(1, 13), [3147750])
 
 
-def result(output="", ok=True, options=()):
-    return {"ok": ok, "output": output, "options": list(options)}
+def result(output="", ok=True, options=(), cannot_answer=""):
+    return {
+        "ok": ok, "output": output, "options": list(options), "cannot_answer": cannot_answer
+    }
 
 
 @pytest.mark.parametrize("expected, answer, outcome", [
@@ -40,7 +42,7 @@ def result(output="", ok=True, options=()):
     (TOP_TWO, "Mumbai 1630\nPune 1500", "wrong"),
     (TOP_TWO, "Mumbai 1630\nPune 1540\nDelhi 1561", "check by hand"),
     (TOP_TWO, "{'Mumbai': 1630, 'Pune': 1540}", "check by hand"),
-    ({"type": "cannot"}, "The data does not contain costs, so profit cannot be worked out.", "right"),
+    ({"type": "cannot"}, "The data does not contain costs.", "check by hand"),
     ({"type": "cannot"}, "Profit in March: 215500", "wrong"),
     ({"type": "cannot"}, "No cost column, but revenue was 215500", "check by hand"),
     ({"type": "ask"}, "Monitor", "wrong"),
@@ -54,6 +56,13 @@ def test_asking_is_right_only_for_vague_questions():
     asked = result(ok=False, options=["a", "b"])
     assert mark({"text": "q", "expected": {"type": "ask"}}, asked) == "right"
     assert mark({"text": "q", "expected": number(1)}, asked) == "wrong"
+
+
+def test_cannot_answer_is_right_only_when_the_data_cannot_answer():
+    refused = result(ok=False, cannot_answer="There is no cost column.")
+    assert mark({"text": "q", "expected": {"type": "cannot"}}, refused) == "right"
+    for expected in (number(1), TIE, TOP_TWO, {"type": "ask"}):
+        assert mark({"text": "q", "expected": expected}, refused) == "wrong"
 
 
 def test_failed_code_is_wrong():

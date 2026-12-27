@@ -52,6 +52,8 @@ def main():
             print("\nAssumption:", result["assumption"])
         print("\nAnswer:\n")
         print(result["output"])
+    elif result["cannot_answer"]:
+        print("\nThe data can't answer this:", result["cannot_answer"])
     else:
         print("\nError:\n")
         print(result["error"])

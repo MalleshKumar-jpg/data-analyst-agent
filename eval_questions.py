@@ -108,7 +108,24 @@ ROWS = [
     (ORDERS, "cannot answer", "What is the average age of our customers?", CANNOT),
     (RIDES, "cannot answer", "How many rides started before 8 in the morning?", CANNOT),
 ]
-QUESTIONS = [
-    {"file": file, "kind": kind, "text": text, "expected": expected}
-    for file, kind, text, expected in ROWS
+
+# A small extra check. Two need columns that do not exist, and two only look that way.
+order_days = (orders["day"].max() - orders["day"].min()).days
+costly = rides["Fare"] / rides["Minutes"] > 0.10
+EXTRA_ROWS = [
+    (ORDERS, "cannot answer", "Which supplier provided the most stock?", CANNOT),
+    (RIDES, "cannot answer", "What was the average distance of a ride?", CANNOT),
+    (ORDERS, "can work out", "How many days are there between the first and the last order?",
+     number(order_days)),
+    (RIDES, "can work out", "What percentage of rides cost more than 10 cents per minute?",
+     number(100 * costly.mean(), ROUNDED)),
 ]
+
+
+def as_questions(rows):
+    names = ("file", "kind", "text", "expected")
+    return [dict(zip(names, row)) for row in rows]
+
+
+QUESTIONS = as_questions(ROWS)
+EXTRA_QUESTIONS = as_questions(EXTRA_ROWS)

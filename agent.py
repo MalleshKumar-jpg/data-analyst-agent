@@ -23,6 +23,7 @@ def finish(ok, notes=(), report="", attempts=(), output="", error=""):
         "error": error,
         "question": "",
         "options": [],
+        "cannot_answer": "",
     }
 
 
@@ -49,7 +50,7 @@ def run_attempts(question, df, notes, clean_path, choice, can_ask):
         try:
             reply = ask_llm(question, df, report, attempts, choice, can_ask)
             # Assuming something means the question was vague, so ask the user instead.
-            if can_ask and reply["assumption"]:
+            if can_ask and reply["code"] and reply["assumption"]:
                 reply = ask_llm(question, df, report, assumed=reply["assumption"])
         except groq.GroqError as error:
             return finish(False, notes, report, attempts, error=f"The LLM call failed: {error}")
@@ -59,6 +60,9 @@ def run_attempts(question, df, notes, clean_path, choice, can_ask):
             )
             continue
 
+        if reply["cannot_answer"]:
+            result = finish(False, notes, report, attempts)
+            return {**result, "cannot_answer": reply["cannot_answer"]}
         if reply["question"]:
             result = finish(False, notes, report, attempts)
             return {**result, "question": reply["question"], "options": reply["options"]}

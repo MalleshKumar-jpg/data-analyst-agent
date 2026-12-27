@@ -36,10 +36,13 @@ Rules:
 
 CODE_FIELDS = """
 Reply with these fields:
+- cannot_answer: if the data does not have the columns the question needs, one sentence
+  saying what is missing. Do not use a different measure in its place. If the answer can
+  be worked out from the columns there are, work it out and leave this empty.
 - assumption: if the question can be read in more than one way, one sentence saying
   which reading you used (for example, "best customer" as the one who spent the most).
   If the question is clear, write "none".
-- code: the Python code."""
+- code: the Python code. Leave it empty if you filled in cannot_answer."""
 
 ASK_FIELDS = """
 You may ask the user one question before writing code. Ask only if their question can be
@@ -47,7 +50,7 @@ read in ways that would give different answers from this data, and it does not s
 one they mean. If you ask, also fill in:
 - question: one short question asking what they mean.
 - options: 2 to 4 short answers they can pick from, the most likely first.
-and leave code empty. If you do not ask, leave question and options empty."""
+and leave code and cannot_answer empty. If you do not ask, leave question and options empty."""
 
 MUST_ASK_FIELDS = """
 Do not write code yet. The user's question can be read in more than one way, so ask which
@@ -99,10 +102,10 @@ Question: {question}"""
         fields = ["question", "options"]
     elif can_ask:
         instructions = SYSTEM_PROMPT + CODE_FIELDS + ASK_FIELDS
-        fields = ["question", "options", "assumption", "code"]
+        fields = ["cannot_answer", "question", "options", "assumption", "code"]
     else:
         instructions = SYSTEM_PROMPT + CODE_FIELDS
-        fields = ["assumption", "code"]
+        fields = ["cannot_answer", "assumption", "code"]
 
     messages = [
         {"role": "system", "content": instructions},
@@ -157,7 +160,10 @@ def limit_message(error):
 
 
 def read_reply(reply, expected):
-    """Return the reply as a dict, or raise ValueError if it is not usable."""
+    """Return the reply as a dict, or raise ValueError if it is not usable.
+
+    A usable reply has exactly one of: code, a question, or a reason it cannot answer.
+    """
     try:
         fields = json.loads(reply)
     except ValueError:
@@ -165,31 +171,33 @@ def read_reply(reply, expected):
     if not isinstance(fields, dict):
         raise ValueError("The reply was not a JSON object.")
 
-    if "code" not in expected or ("question" in expected and fields.get("question")):
-        return read_question(fields)
+    result = {"cannot_answer": "", "question": "", "options": [], "assumption": "", "code": ""}
+    for name in expected:
+        if not isinstance(fields.get(name), type(result[name])):
+            raise ValueError(f"The reply had a missing or wrong field: {name}.")
+        result[name] = fields[name]
+    for name in ("cannot_answer", "question", "assumption"):
+        result[name] = result[name].strip()
+        if result[name].lower().strip(".") == "none":
+            result[name] = ""
+    result["code"] = extract_code(result["code"])
 
-    for name in ("assumption", "code"):
-        if not isinstance(fields.get(name), str):
-            raise ValueError(f"The reply had no text field named {name!r}.")
-
-    assumption = fields["assumption"].strip()
-    if assumption.lower().strip(".") == "none":
-        assumption = ""
-    code = extract_code(fields["code"])
-    if not code:
-        raise ValueError("The reply had no code in it.")
-    return {"question": "", "options": [], "assumption": assumption, "code": code}
+    filled = [name for name in ("cannot_answer", "question", "code") if result[name]]
+    if len(filled) != 1:
+        raise ValueError(f"Fill in exactly one of cannot_answer, question or code, not {filled}.")
+    if result["question"]:
+        result["options"] = read_options(result["options"])
+    else:
+        result["options"] = []
+    return result
 
 
-def read_question(fields):
-    question, options = fields.get("question"), fields.get("options")
-    if not isinstance(question, str) or not question.strip() or not isinstance(options, list):
-        raise ValueError("The question or its options were missing or had the wrong type.")
+def read_options(options):
     options = [str(option).strip() for option in options]
     different = {option.lower() for option in options}
     if not 2 <= len(options) <= 4 or "" in different or len(different) < len(options):
         raise ValueError("A question needs 2 to 4 different options.")
-    return {"question": question.strip(), "options": options, "assumption": "", "code": ""}
+    return options
 
 
 def extract_code(reply):

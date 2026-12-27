@@ -70,6 +70,8 @@ def mark(question, result):
     """question has "text" and "expected". result comes from answer_question."""
     expected = question["expected"]
     asked = bool(result["options"])
+    if result["cannot_answer"]:
+        return "right" if expected["type"] == "cannot" else "wrong"
     if expected["type"] == "ask":
         return "right" if asked else "wrong"
     if asked:
@@ -77,9 +79,8 @@ def mark(question, result):
 
     text = result["output"]
     if expected["type"] == "cannot":
-        if not result["ok"] or not CANNOT.search(text):
-            return "wrong"
-        return "check by hand" if find_numbers(text) else "right"
+        # The agent has a proper way to say this, so saying it in an answer is not enough.
+        return "check by hand" if result["ok"] and CANNOT.search(text) else "wrong"
     if not result["ok"]:
         return "wrong"
 
