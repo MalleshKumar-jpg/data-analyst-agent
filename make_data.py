@@ -14,10 +14,9 @@ CITIES = ["Chennai", "Mumbai", "Delhi", "Pune", "Kolkata"]
 ORDERS = 2000
 REPEATS = 30
 
-random.seed(42)
-
 
 def make_clean_orders():
+    random.seed(42)
     rows = []
     for number in range(ORDERS):
         product = random.choice(list(PRICES))

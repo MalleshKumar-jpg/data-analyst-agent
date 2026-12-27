@@ -1,0 +1,76 @@
+"""Checks the marker with made-up answers, without using the LLM."""
+import pandas as pd
+import pytest
+
+from clean_data import clean_data
+from eval_questions import QUESTIONS, names, number, orders, rides, table
+from marking import mark
+
+CITIES = ["Mumbai", "Pune", "Delhi"]
+TOP_TWO = table(pd.Series({"Mumbai": 1630, "Pune": 1540}), CITIES)
+TIE = names(["Mumbai", "Pune"], CITIES, [25])
+OCTOBER = names([10], range(1, 13), [3147750])
+
+
+def result(output="", ok=True, options=()):
+    return {"ok": ok, "output": output, "options": list(options)}
+
+
+@pytest.mark.parametrize("expected, answer, outcome", [
+    (number(173), "Cancelled orders: 173", "right"),
+    (number(173), "Cancelled orders: 177", "wrong"),
+    (number(173), "Cancelled orders: 1173", "wrong"),
+    (number(173), "173 of 2,000 orders, or 177 with repeats", "check by hand"),
+    (number(13000), "Difference: 13,000.0", "right"),
+    (number(11.9, 0.05), "Returned: 11.90%", "right"),
+    (number(11.9, 0.05), "Returned: 12%", "wrong"),
+    (number(5), "The top 3 total is 5", "right"),
+    (TIE, "Mumbai and Pune, 25 each", "right"),
+    (TIE, "Mumbai (25)", "check by hand"),
+    (TIE, "Delhi (25)", "wrong"),
+    (TIE, "Mumbai and Pune, 26 each", "wrong"),
+    (TIE, "Mumbai 25, Pune 25, Delhi 25", "check by hand"),
+    (OCTOBER, "Best month: 2026-10 (3147750.0)", "right"),
+    (OCTOBER, "Best month: October, 3,147,750", "right"),
+    (OCTOBER, "Best month: 2026-09 (3147750.0)", "wrong"),
+    (OCTOBER, "Best month: 10, 3147750", "check by hand"),
+    (TOP_TWO, "City  Units\n0 Mumbai 1630\n1 Pune 1540.0", "right"),
+    (TOP_TWO, "1. Mumbai: 1,630\n2. Pune: 1,540", "right"),
+    (TOP_TWO, "Mumbai 1540\nPune 1630", "wrong"),
+    (TOP_TWO, "Mumbai 1630\nPune 1500", "wrong"),
+    (TOP_TWO, "Mumbai 1630\nPune 1540\nDelhi 1561", "check by hand"),
+    (TOP_TWO, "{'Mumbai': 1630, 'Pune': 1540}", "check by hand"),
+    ({"type": "cannot"}, "The data does not contain costs, so profit cannot be worked out.", "right"),
+    ({"type": "cannot"}, "Profit in March: 215500", "wrong"),
+    ({"type": "cannot"}, "No cost column, but revenue was 215500", "check by hand"),
+    ({"type": "ask"}, "Monitor", "wrong"),
+])
+def test_marks(expected, answer, outcome):
+    question = {"text": "Which are the top 3?", "expected": expected}
+    assert mark(question, result(answer)) == outcome
+
+
+def test_asking_is_right_only_for_vague_questions():
+    asked = result(ok=False, options=["a", "b"])
+    assert mark({"text": "q", "expected": {"type": "ask"}}, asked) == "right"
+    assert mark({"text": "q", "expected": number(1)}, asked) == "wrong"
+
+
+def test_failed_code_is_wrong():
+    assert mark({"text": "q", "expected": number(1)}, result("1", ok=False)) == "wrong"
+
+
+def test_files_match_the_data_used_for_the_answers():
+    cleaned, _ = clean_data(pd.read_csv("orders_messy.csv"))
+    assert sorted(cleaned["Order ID"]) == sorted(orders["Order ID"])
+    assert cleaned["Qty"].sum() == orders["Qty"].sum()
+
+    cleaned, _ = clean_data(pd.read_csv("rides_messy.csv"))
+    cleaned = cleaned.sort_values("Ride", ignore_index=True)
+    assert cleaned["Start Date"].tolist() == rides["day"].tolist()
+    assert cleaned["Station"].tolist() == rides["Station"].tolist()
+    assert cleaned["Fare"].tolist() == rides["Fare"].tolist()
+
+
+def test_there_are_20_questions():
+    assert len(QUESTIONS) == 20

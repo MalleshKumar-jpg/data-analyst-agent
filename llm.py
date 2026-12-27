@@ -19,7 +19,7 @@ load_dotenv()
 
 MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 MAX_ERROR = 1500  # characters
-MAX_CALLS = 3
+MAX_CALLS = 8
 MAX_WAIT = 30  # seconds
 
 SYSTEM_PROMPT = """You write Python code that answers a question about a CSV file.

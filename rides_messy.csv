@@ -1,0 +1,613 @@
+Ride,Start Date,Station,Rider Type ,Minutes, Fare,Rating
+R-0001,2026-07-09,Airport,Casual,67,3.75,5.0
+R-0002,2026-05-08,Harbor,Member,95,9.25,4.0
+R-0003,2026-08-08,Harbor,Member,71,9.25,1.0
+R-0004,08/28/2026,Museum,casual,95,$3.75,2.0
+R-0005,04/08/2026,Museum,Member,85,4.5,2.0
+R-0006,2026-07-06,Library,casual,75,$2.50,1.0
+R-0007,08/15/2026,Harbor,Casual,66 min,4.5,1.0
+R-0008,2026-07-26,Museum,casual,68 min,9.25,2.0
+R-0009,2026-08-13,Park,Member,64,4.5,2.0
+R-0010,2026-06-07,Airport,member,30,3.75,
+R-0011,08/05/2026,Museum,Casual,13,6.0,5.0
+R-0012,2026-04-12,Airport,Member,86,3.75,2.0
+R-0013,2026-05-08,Library ,Member,87 min,4.5,3.0
+R-0014,2026-04-04,Library,Member,66,4.5,2.0
+R-0015,2026-05-26,Park,Casual,41,$9.25,5.0
+R-0016,2026-07-28,Library ,Member,19,9.25,4.0
+R-0017,06/19/2026,Museum,Casual,64,2.5,5.0
+R-0018,2026-07-27,Museum,member,68 min,6.0,5.0
+R-0019,2026-07-09,Airport,Member,30 min,$2.50,2.0
+R-0020,2026-05-07,Harbor ,Casual,37,4.5,3.0
+R-0021,08/09/2026,PARK,Member,18 min,4.5,4.0
+R-0022,2026-08-06,Airport,casual,66 min,6.0,1.0
+R-0023,2026-05-11,Harbor,Member,66 min,6.0,4.0
+R-0024,06/17/2026,Park,Casual,57,4.5,4.0
+R-0025,2026-06-20,Museum,Member,46 min,2.5,5.0
+R-0026,2026-06-26,Library,Casual,19,$3.75,1.0
+R-0027,06/14/2026,Park,Member,12,6.0,4.0
+R-0028,2026-04-20,Park,Member,58 min,4.5,1.0
+R-0029,2026-06-11,Museum,Member,88 min,4.5,3.0
+R-0030,2026-06-03,LIBRARY,Casual,59 min,$9.25,5.0
+R-0031,2026-05-19,Park,Casual,58,$2.50,4.0
+R-0032,08/20/2026,Museum,Member,14,2.5,4.0
+R-0033,07/25/2026,Park,Member,21,4.5,
+R-0034,04/13/2026,Library,Casual,74,3.75,3.0
+R-0035,2026-07-30,Museum,Member,40,4.5,5.0
+R-0036,2026-06-06,Park,Member,34,4.5,
+R-0037,2026-08-21,Park,Casual,19,3.75,3.0
+R-0038,2026-04-20,Park,Member,67,9.25,4.0
+R-0039,2026-07-25,Museum,Casual,61,6.0,3.0
+R-0040,2026-08-19,Museum,Member,15,3.75,5.0
+R-0041,2026-08-21,Museum ,Member,34,4.5,5.0
+R-0042,2026-08-24,Library,Member,6,6.0,4.0
+R-0043,2026-07-15,Museum,Casual,30,6.0,5.0
+R-0044,06/26/2026,Harbor,Casual,67,4.5,5.0
+R-0045,2026-05-03,Museum,casual,71,$3.75,2.0
+R-0046,06/09/2026,Park,Casual,53 min,$6.00,
+R-0047,07/20/2026,Museum,Casual,6,$3.75,1.0
+R-0048,07/18/2026,Museum,Casual,64,9.25,
+R-0049,04/01/2026,MUSEUM,Member,71,6.0,
+R-0050,06/03/2026,Library,casual,32 min,3.75,3.0
+R-0051,08/12/2026,Harbor,Casual,17 min,6.0,2.0
+R-0052,2026-08-20,Harbor,Casual,4 min,3.75,4.0
+R-0053,2026-08-24,LIBRARY,casual,86 min,4.5,3.0
+R-0054,06/04/2026,Museum,member,59,$2.50,2.0
+R-0055,04/19/2026,Harbor,Member,78,3.75,4.0
+R-0056,2026-06-06,Museum,Member,80,2.5,1.0
+R-0159,2026-07-13,Museum,member,24,$2.50,2.0
+R-0057,2026-08-16,Library ,Member,62,4.5,5.0
+R-0058,06/02/2026,Museum,Member,34 min,9.25,4.0
+R-0059,2026-04-08,Harbor,Casual,94,4.5,1.0
+R-0060,2026-04-06,Airport,Member,90,6.0,2.0
+R-0061,2026-06-05,Airport,Member,58,$4.50,4.0
+R-0062,2026-08-05,Museum,Member,47,6.0,5.0
+R-0063,2026-07-11,Park,Member,41,9.25,2.0
+R-0064,05/23/2026,Museum,member,29,4.5,4.0
+R-0065,2026-05-30,Museum,member,37,4.5,2.0
+R-0066,2026-08-05,Museum,Member,32,$6.00,4.0
+R-0067,2026-04-15,Airport,Casual,22,6.0,1.0
+R-0068,2026-05-25,Harbor,Member,80,3.75,4.0
+R-0069,2026-04-14,Park,casual,27,$6.00,
+R-0070,2026-06-20,Airport,Casual,14,3.75,5.0
+R-0071,2026-05-19,Harbor,Member,71,6.0,1.0
+R-0072,2026-06-19,LIBRARY,Casual,52,4.5,5.0
+R-0073,2026-07-23,Park ,Member,4,$2.50,5.0
+R-0074,2026-04-21,Park,Member,19,9.25,4.0
+R-0075,07/07/2026,Library,Member,43,6.0,2.0
+R-0076,2026-04-13,Harbor,Casual,29,4.5,
+R-0077,2026-05-20,Airport,Member,64,2.5,4.0
+R-0078,2026-06-03,Harbor,casual,55 min,$2.50,4.0
+R-0079,2026-04-09,Park,Member,11,4.5,4.0
+R-0080,2026-04-17,AIRPORT,Casual,47 min,$4.50,5.0
+R-0081,06/25/2026,Museum ,Casual,82 min,$2.50,5.0
+R-0082,06/21/2026,Airport,Casual,42,2.5,2.0
+R-0083,2026-04-07,PARK,Casual,17 min,6.0,
+R-0084,2026-07-08,Park,Casual,59,6.0,3.0
+R-0085,08/06/2026,Library,Member,42 min,3.75,4.0
+R-0086,2026-06-23,Airport,Casual,62,4.5,2.0
+R-0087,08/10/2026,Library,Member,24 min,$3.75,4.0
+R-0088,04/17/2026,Harbor,Member,65,9.25,5.0
+R-0089,2026-05-12,Museum,Casual,17,2.5,5.0
+R-0090,04/22/2026,Harbor,Member,57,6.0,
+R-0091,2026-05-15,Library,member,57,6.0,4.0
+R-0092,2026-08-16,Park,Casual,89,2.5,5.0
+R-0093,2026-06-15,Park,Member,38,4.5,5.0
+R-0094,06/06/2026,Museum,Member,35,3.75,4.0
+R-0095,05/31/2026,Park,Member,78,3.75,5.0
+R-0096,2026-04-17,Museum,member,35,9.25,4.0
+R-0097,04/26/2026,Park,Casual,8,2.5,1.0
+R-0098,2026-07-31,Harbor,Casual,33 min,6.0,5.0
+R-0099,2026-04-11,Airport,Casual,33,2.5,1.0
+R-0100,2026-05-19,Library,Member,78,3.75,2.0
+R-0101,2026-07-05,Museum,Member,26,6.0,5.0
+R-0102,04/02/2026,Library,Member,80,9.25,5.0
+R-0103,2026-05-26,Museum,Member,47 min,3.75,1.0
+R-0104,2026-05-23,Airport,Casual,8 min,9.25,4.0
+R-0105,2026-04-03,Museum,Casual,56,4.5,3.0
+R-0106,2026-06-19,Library,Member,8,6.0,
+R-0107,2026-04-17,Library,Member,54,9.25,3.0
+R-0108,08/15/2026,Harbor,Member,24 min,6.0,5.0
+R-0109,2026-07-14,Harbor,Casual,89,4.5,4.0
+R-0110,2026-04-14,Museum,Member,76 min,$4.50,4.0
+R-0111,2026-07-16,Library,Member,50,3.75,4.0
+R-0112,2026-07-13,Library,Member,4,6.0,3.0
+R-0113,2026-07-18,Park,Member,15 min,6.0,5.0
+R-0114,07/27/2026,HARBOR,Casual,20 min,$2.50,1.0
+R-0115,2026-08-20,Museum,Member,54,$2.50,5.0
+R-0116,2026-08-08,Museum,member,48,4.5,3.0
+R-0117,08/12/2026,Library,member,12,2.5,4.0
+R-0118,2026-08-04,Airport,casual,29,4.5,3.0
+R-0119,2026-04-12,Library,Casual,65,4.5,1.0
+R-0120,2026-07-09,Museum,Member,95 min,9.25,3.0
+R-0121,2026-05-27,Park,Member,82,3.75,
+R-0122,2026-05-17,Harbor,Member,9,6.0,3.0
+R-0123,2026-07-08,Museum,member,23,3.75,4.0
+R-0124,04/11/2026,Harbor,Casual,90,2.5,5.0
+R-0125,05/01/2026,MUSEUM,Member,62,$9.25,5.0
+R-0126,2026-07-17,Library,Member,35 min,$6.00,4.0
+R-0345,2026-04-05,Harbor,Member,93 min,3.75,5.0
+R-0127,2026-07-04,Harbor ,Member,60,3.75,1.0
+R-0128,2026-04-01,Museum,member,66,6.0,4.0
+R-0129,2026-07-24,Museum,Casual,62,$3.75,
+R-0130,2026-07-12,Harbor,Member,20 min,4.5,4.0
+R-0131,2026-07-03,Harbor,Member,60 min,$9.25,1.0
+R-0132,2026-04-11,Museum,Member,14 min,4.5,2.0
+R-0133,2026-04-14,Harbor,Casual,52,3.75,1.0
+R-0134,2026-04-17,Park,Casual,92,2.5,4.0
+R-0135,05/04/2026,HARBOR,casual,66 min,4.5,3.0
+R-0136,2026-05-27,Museum,Member,48 min,9.25,5.0
+R-0137,2026-05-11,Park,Member,82,4.5,
+R-0138,2026-05-07,Library,Member,65,3.75,5.0
+R-0139,08/08/2026,Harbor,Member,51,2.5,4.0
+R-0140,2026-05-17,Airport,Member,85,$4.50,5.0
+R-0141,07/06/2026,Library,member,37,2.5,1.0
+R-0142,07/02/2026,Museum,Casual,61,9.25,2.0
+R-0143,2026-06-04,Harbor,Casual,84,$6.00,5.0
+R-0144,2026-06-07,Airport,Member,51,9.25,3.0
+R-0145,2026-07-02,Museum,member,14,6.0,4.0
+R-0146,05/16/2026,Museum ,Member,10,$4.50,5.0
+R-0147,2026-06-19,Museum,Member,78,4.5,1.0
+R-0148,2026-04-09,Harbor,member,41,$9.25,4.0
+R-0149,2026-07-16,Museum,Member,10,3.75,
+R-0150,2026-05-29,Park,Member,9,2.5,1.0
+R-0151,2026-04-01,Airport,Member,42,2.5,5.0
+R-0152,08/15/2026,Harbor,Member,78,4.5,3.0
+R-0153,2026-05-23,Airport,Member,64,3.75,3.0
+R-0154,2026-04-04,Harbor,Casual,35,3.75,
+R-0155,04/25/2026,Park,Member,22,4.5,4.0
+R-0156,2026-06-07,HARBOR,Casual,11,9.25,5.0
+R-0157,2026-08-27,Harbor,Member,70,$6.00,4.0
+R-0158,05/13/2026,Museum,Casual,9 min,2.5,1.0
+R-0159,2026-07-13,Museum,member,24,$2.50,2.0
+R-0160,2026-04-04,Airport,Member,88 min,3.75,3.0
+R-0161,07/15/2026,Park,Member,81,$9.25,4.0
+R-0162,2026-05-15,Park,Member,12 min,$4.50,1.0
+R-0163,08/01/2026,Harbor,Casual,4,6.0,4.0
+R-0164,2026-07-29,Harbor ,Member,87 min,6.0,3.0
+R-0165,2026-05-28,Library,Casual,37,$3.75,1.0
+R-0166,2026-05-02,Park,member,92,$4.50,1.0
+R-0167,06/08/2026,Harbor ,Member,90 min,6.0,5.0
+R-0168,2026-06-15,Harbor ,Member,31,2.5,1.0
+R-0169,05/14/2026,Park,Member,34 min,3.75,3.0
+R-0170,2026-06-23,Harbor,Member,53,$4.50,4.0
+R-0171,2026-07-07,Museum,Casual,84,9.25,
+R-0172,2026-07-30,Harbor,Casual,93,2.5,1.0
+R-0173,2026-07-21,Airport,casual,33,$9.25,5.0
+R-0174,05/25/2026,Park,Member,78,2.5,3.0
+R-0175,2026-05-08,Airport,Member,18 min,2.5,3.0
+R-0176,2026-06-28,Harbor,Casual,93,2.5,1.0
+R-0177,2026-04-11,Airport,Member,86,2.5,2.0
+R-0178,04/12/2026,Harbor,Member,79,4.5,4.0
+R-0179,08/15/2026,LIBRARY,Casual,12 min,6.0,2.0
+R-0180,2026-06-03,Harbor,Member,18,2.5,1.0
+R-0181,04/23/2026,Museum,Casual,84,4.5,
+R-0182,2026-04-26,Airport,member,86,$3.75,5.0
+R-0183,2026-06-21,Harbor,Member,37,2.5,5.0
+R-0184,2026-06-05,Park,Casual,10,$4.50,5.0
+R-0185,2026-08-07,Park,Member,40,9.25,1.0
+R-0186,2026-07-15,Harbor,member,70,2.5,5.0
+R-0187,2026-07-30,Harbor,casual,72 min,$9.25,4.0
+R-0188,04/24/2026,Harbor,Member,40 min,3.75,4.0
+R-0189,2026-04-01,Library,Member,40,$2.50,1.0
+R-0190,2026-06-29,Airport,Member,66 min,3.75,
+R-0191,2026-06-28,Airport,Casual,69,4.5,3.0
+R-0192,2026-06-12,Library,Casual,93,3.75,
+R-0193,2026-05-13,Park,Member,85 min,2.5,
+R-0194,08/22/2026,Park,Casual,84,4.5,5.0
+R-0195,2026-04-25,Museum ,Member,54,2.5,4.0
+R-0196,2026-04-07,Museum,Member,42,4.5,4.0
+R-0197,08/18/2026,Library,member,52,3.75,
+R-0198,05/03/2026,Harbor,member,92,9.25,1.0
+R-0199,2026-06-29,Airport,Member,70 min,3.75,
+R-0200,2026-08-20,Museum,Casual,25,$6.00,
+R-0201,2026-06-05,Library,Member,20,4.5,
+R-0202,2026-05-31,Harbor,Member,38,$4.50,3.0
+R-0203,2026-05-10,Museum,casual,45,9.25,5.0
+R-0204,2026-05-12,Harbor,member,28,4.5,2.0
+R-0205,2026-05-13,Museum,casual,17,3.75,4.0
+R-0206,2026-05-09,Museum ,Casual,42 min,$4.50,4.0
+R-0207,2026-06-10,Harbor,member,85,2.5,5.0
+R-0208,2026-05-23,Harbor,Casual,63,2.5,1.0
+R-0209,07/12/2026,Library,Casual,59,3.75,5.0
+R-0210,2026-07-28,Park,Member,36,9.25,4.0
+R-0211,04/02/2026,Park,casual,59,9.25,4.0
+R-0212,2026-05-29,Airport,Casual,87,$9.25,4.0
+R-0213,05/17/2026,Harbor,Member,62 min,$6.00,5.0
+R-0214,2026-06-06,Airport,Member,16,6.0,4.0
+R-0215,2026-07-12,Park,Casual,84,3.75,5.0
+R-0216,2026-07-18,Park,Member,6 min,9.25,4.0
+R-0217,08/11/2026,Park,Casual,27,4.5,1.0
+R-0218,2026-07-09,Park,Casual,17,$2.50,5.0
+R-0219,2026-08-18,Library ,Member,95,$3.75,5.0
+R-0220,04/26/2026,Library,casual,62,9.25,4.0
+R-0221,2026-07-31,Museum,member,85,4.5,5.0
+R-0222,2026-07-15,AIRPORT,Casual,62,3.75,3.0
+R-0223,2026-07-10,Museum,Member,19,9.25,5.0
+R-0224,2026-04-15,Airport,Member,52,6.0,1.0
+R-0225,04/04/2026,Harbor,member,57,$4.50,5.0
+R-0226,2026-04-28,Park,Member,55,9.25,4.0
+R-0390,2026-06-05,Harbor,member,67,$4.50,5.0
+R-0227,2026-07-10,Airport ,Member,25 min,3.75,2.0
+R-0228,2026-05-20,Park,Member,75,3.75,3.0
+R-0229,06/30/2026,Park,Casual,56,6.0,5.0
+R-0230,2026-08-19,Harbor,Member,64,4.5,4.0
+R-0231,2026-06-08,Airport,Casual,91,4.5,4.0
+R-0232,05/18/2026,Museum,Member,39,4.5,4.0
+R-0233,2026-06-17,Museum,member,66 min,6.0,2.0
+R-0234,2026-07-02,Library,Member,42,6.0,1.0
+R-0235,04/22/2026,Harbor,Casual,45,3.75,5.0
+R-0236,2026-08-28,HARBOR,Member,5,3.75,2.0
+R-0237,2026-06-15,Library,Member,16,9.25,3.0
+R-0238,05/30/2026,PARK,Member,61,4.5,3.0
+R-0239,2026-05-24,Library,casual,72,3.75,2.0
+R-0240,08/19/2026,Museum,Casual,42,$3.75,
+R-0241,2026-05-25,Museum,Member,60,$2.50,2.0
+R-0242,2026-06-07,Harbor ,Member,21,6.0,
+R-0243,08/21/2026,Park,Member,63,3.75,
+R-0244,06/03/2026,Harbor,Member,73 min,9.25,1.0
+R-0245,2026-05-12,Museum,Casual,63,9.25,
+R-0246,2026-06-15,Museum,Casual,51,6.0,4.0
+R-0247,2026-04-20,Library,Member,50,2.5,1.0
+R-0248,04/12/2026,HARBOR,Casual,46,2.5,
+R-0249,2026-08-03,Airport,casual,22,2.5,4.0
+R-0250,2026-07-16,Museum,Member,47,2.5,5.0
+R-0251,2026-06-27,Park,Member,71,9.25,4.0
+R-0252,2026-06-12,Airport,Member,58 min,4.5,1.0
+R-0253,06/14/2026,Library,Member,67 min,6.0,5.0
+R-0254,2026-08-07,Library,Casual,68,$4.50,4.0
+R-0255,2026-08-05,Airport,Casual,46,3.75,5.0
+R-0256,2026-06-16,Library,Member,85,$2.50,1.0
+R-0257,2026-07-12,Museum,Casual,55,9.25,1.0
+R-0258,2026-07-12,MUSEUM,member,4,2.5,4.0
+R-0259,07/31/2026,Park,Member,88 min,$2.50,4.0
+R-0260,2026-05-08,Museum,Member,93 min,9.25,2.0
+R-0261,2026-05-25,Harbor,Member,85,6.0,3.0
+R-0262,04/26/2026,Airport,Casual,8,6.0,2.0
+R-0263,2026-04-04,Park,member,21 min,4.5,5.0
+R-0264,2026-06-17,Library,Member,8,4.5,1.0
+R-0265,07/20/2026,AIRPORT,Member,78,2.5,
+R-0266,2026-08-24,Library,member,19 min,6.0,4.0
+R-0267,2026-07-24,Harbor,Member,91 min,6.0,3.0
+R-0268,2026-07-31,Museum,Casual,74,$2.50,2.0
+R-0269,2026-07-30,Park,Member,23,2.5,4.0
+R-0270,2026-04-02,Library,Member,89 min,2.5,2.0
+R-0271,2026-05-26,LIBRARY,Casual,20,$6.00,1.0
+R-0272,2026-06-10,Museum,Casual,35 min,6.0,3.0
+R-0273,2026-04-13,Park,Member,95 min,3.75,2.0
+R-0274,2026-06-15,Museum,Member,94,$6.00,
+R-0275,2026-06-05,Library,Casual,10,2.5,1.0
+R-0276,04/16/2026,Library,Member,87,9.25,2.0
+R-0277,07/09/2026,Airport ,Member,80,$3.75,
+R-0278,2026-04-16,Library,Member,77,6.0,
+R-0279,2026-05-13,PARK,Member,18 min,4.5,3.0
+R-0280,2026-07-16,Museum,Member,61 min,$4.50,5.0
+R-0281,2026-06-14,Harbor,Member,83 min,9.25,5.0
+R-0282,04/04/2026,MUSEUM,Casual,80,4.5,4.0
+R-0283,2026-06-03,Harbor,Member,91,6.0,4.0
+R-0284,07/25/2026,Library,Member,4,4.5,5.0
+R-0113,2026-07-18,Park,Member,15 min,6.0,5.0
+R-0285,2026-06-08,Harbor,Member,79 min,2.5,5.0
+R-0286,2026-05-07,Park,Casual,77,3.75,5.0
+R-0287,2026-08-19,Harbor,Casual,67,$4.50,2.0
+R-0288,2026-08-17,Park,Member,52,3.75,4.0
+R-0289,06/19/2026,Park,Member,90 min,6.0,
+R-0290,2026-05-23,Airport,Casual,79,2.5,4.0
+R-0291,2026-07-27,Museum,Member,72,4.5,2.0
+R-0292,2026-05-30,Airport ,Member,70,4.5,5.0
+R-0293,2026-08-01,Harbor,Member,29 min,$3.75,4.0
+R-0294,05/20/2026,Harbor,Member,93,4.5,5.0
+R-0295,2026-08-26,Harbor,member,55,9.25,3.0
+R-0296,2026-06-03,Airport,Member,67,4.5,2.0
+R-0297,07/05/2026,Museum,Member,14,$3.75,5.0
+R-0298,2026-04-08,Airport,Member,70 min,9.25,1.0
+R-0299,2026-04-25,Museum,Member,76,6.0,4.0
+R-0300,2026-06-06,Park,Casual,39,6.0,2.0
+R-0301,07/24/2026,Library,Casual,81,3.75,5.0
+R-0476,07/07/2026,Museum,Member,49,4.5,4.0
+R-0302,2026-04-10,Airport ,Member,27 min,$6.00,2.0
+R-0303,2026-04-08,PARK,Member,75,4.5,
+R-0304,2026-08-03,Park,casual,12,9.25,4.0
+R-0305,05/01/2026,Harbor,Casual,15,4.5,5.0
+R-0306,2026-08-23,Harbor ,Member,15,9.25,4.0
+R-0307,05/17/2026,Harbor,Member,24,4.5,4.0
+R-0308,2026-05-27,PARK,Member,36 min,4.5,1.0
+R-0309,2026-08-20,Airport,Casual,10,4.5,
+R-0310,2026-04-15,Museum,Member,44,$2.50,4.0
+R-0311,2026-06-16,Museum,Member,60,2.5,
+R-0312,06/22/2026,Harbor,Member,53,2.5,5.0
+R-0313,2026-08-02,Museum,member,60,3.75,3.0
+R-0314,2026-04-04,MUSEUM,Member,28,2.5,3.0
+R-0315,2026-05-27,Harbor,Member,83,4.5,3.0
+R-0316,2026-07-24,Museum,Casual,53,2.5,2.0
+R-0317,2026-07-25,AIRPORT,Casual,45 min,3.75,
+R-0318,2026-04-30,Museum ,Member,22,4.5,4.0
+R-0319,04/15/2026,Airport,Member,61,9.25,3.0
+R-0320,2026-07-22,Park,Casual,38 min,$6.00,4.0
+R-0321,06/03/2026,Library ,Member,38 min,9.25,5.0
+R-0326,06/06/2026,Park,casual,34,2.5,4.0
+R-0322,2026-06-25,Park ,Casual,37 min,$6.00,2.0
+R-0323,2026-06-21,Park,Member,65,2.5,3.0
+R-0324,2026-08-10,Library,Member,89,3.75,
+R-0325,06/13/2026,Park,member,29,4.5,4.0
+R-0326,06/06/2026,Park,casual,34,2.5,4.0
+R-0327,2026-06-14,Harbor,Member,24,2.5,5.0
+R-0328,2026-05-07,MUSEUM,Casual,6,6.0,5.0
+R-0329,2026-08-09,Harbor,Member,4,9.25,5.0
+R-0330,05/18/2026,Museum,Member,9,6.0,4.0
+R-0331,2026-06-10,Library ,Member,21,3.75,4.0
+R-0332,2026-05-15,Park,Member,14,2.5,
+R-0333,2026-06-10,HARBOR,Member,21 min,9.25,4.0
+R-0334,2026-08-28,Library,Member,5,2.5,4.0
+R-0335,2026-04-15,Park,Member,48,4.5,5.0
+R-0336,2026-08-05,Museum,Member,56,6.0,3.0
+R-0337,06/08/2026,AIRPORT,Member,76,4.5,1.0
+R-0338,05/12/2026,Museum,Casual,77,$9.25,1.0
+R-0339,2026-07-01,Park,Member,61 min,9.25,2.0
+R-0340,2026-05-01,Park,member,35 min,$4.50,4.0
+R-0341,2026-08-26,Harbor,Casual,11,$4.50,2.0
+R-0342,2026-08-05,Museum ,Member,7,9.25,3.0
+R-0343,2026-04-06,Harbor,Member,15,3.75,3.0
+R-0344,05/13/2026,Park ,Member,36,9.25,1.0
+R-0345,2026-04-05,Harbor,Member,93 min,3.75,5.0
+R-0346,2026-04-05,Library,Casual,85 min,9.25,
+R-0347,2026-08-12,Library,member,60,2.5,5.0
+R-0348,2026-04-25,Park,Casual,9,4.5,2.0
+R-0349,07/29/2026,Harbor,Member,68,$4.50,2.0
+R-0350,05/02/2026,Harbor,Member,21,9.25,4.0
+R-0351,2026-05-29,Library,Member,77,6.0,4.0
+R-0352,2026-05-13,Harbor ,Casual,6,6.0,4.0
+R-0353,2026-08-13,Airport,Member,10,4.5,5.0
+R-0354,07/12/2026,Park,Member,46 min,6.0,5.0
+R-0355,2026-07-12,Park,Casual,10,4.5,3.0
+R-0356,06/30/2026,Park ,Member,58,2.5,5.0
+R-0357,2026-04-28,Airport,Member,12,4.5,4.0
+R-0358,2026-05-22,Museum,Member,6,3.75,3.0
+R-0359,07/17/2026,Museum,Casual,62,2.5,1.0
+R-0360,2026-04-09,Museum,Casual,83,4.5,5.0
+R-0361,2026-08-17,Harbor,Casual,8,9.25,2.0
+R-0362,2026-06-04,Museum,Member,5,$6.00,4.0
+R-0363,2026-04-11,Library,Member,43,$4.50,3.0
+R-0364,05/01/2026,Museum,Member,69,4.5,2.0
+R-0365,07/29/2026,Museum,member,22,6.0,2.0
+R-0366,2026-08-09,Harbor,Member,41,6.0,5.0
+R-0367,2026-06-10,Park,Member,15,9.25,5.0
+R-0368,2026-07-26,Harbor,Member,76,$3.75,4.0
+R-0369,2026-05-22,Park,Member,50 min,6.0,5.0
+R-0370,2026-08-01,Museum,Member,43,$2.50,4.0
+R-0371,06/25/2026,PARK,Member,69,9.25,4.0
+R-0372,2026-08-28,Library,Member,49 min,3.75,4.0
+R-0373,2026-06-22,Museum,Member,66,4.5,5.0
+R-0139,08/08/2026,Harbor,Member,51,2.5,4.0
+R-0374,2026-05-26,Library,member,6,$3.75,2.0
+R-0375,06/29/2026,Harbor,Member,11,9.25,4.0
+R-0376,07/22/2026,AIRPORT,member,17,9.25,4.0
+R-0377,2026-05-10,Museum,Member,89,4.5,3.0
+R-0378,2026-05-22,Airport,Member,39 min,9.25,2.0
+R-0379,07/31/2026,Library ,Member,84,$3.75,4.0
+R-0380,2026-04-27,Museum,Member,74,9.25,2.0
+R-0381,2026-08-06,HARBOR,Member,77,3.75,4.0
+R-0382,06/11/2026,Park,Casual,81,2.5,4.0
+R-0383,07/25/2026,Park,Casual,40,4.5,5.0
+R-0384,06/30/2026,Harbor,Member,75,9.25,4.0
+R-0385,2026-06-22,Park,member,67 min,$6.00,
+R-0386,2026-06-16,Museum,Member,42,3.75,4.0
+R-0387,2026-08-26,Park,Member,33,2.5,5.0
+R-0388,2026-06-22,Park ,Casual,81 min,$3.75,5.0
+R-0389,2026-05-23,Harbor,Casual,5 min,2.5,1.0
+R-0390,2026-06-05,Harbor,member,67,$4.50,5.0
+R-0391,08/16/2026,Museum ,Member,59,9.25,4.0
+R-0392,2026-07-09,Museum,Member,9,9.25,5.0
+R-0393,2026-07-25,Museum,Casual,90,2.5,4.0
+R-0580,04/27/2026,Harbor,Casual,10 min,4.5,2.0
+R-0394,2026-04-26,Museum,Member,68,6.0,3.0
+R-0395,2026-05-19,Airport,Casual,66 min,$6.00,
+R-0396,06/27/2026,Library,Casual,15,$3.75,5.0
+R-0397,2026-06-21,Library,Member,13,4.5,3.0
+R-0398,2026-04-29,Museum,Casual,41,4.5,4.0
+R-0399,2026-05-11,Park,Member,69,3.75,4.0
+R-0400,2026-07-15,Park,Member,84,9.25,2.0
+R-0401,2026-06-30,Museum,Member,84 min,2.5,4.0
+R-0402,04/03/2026,HARBOR,Casual,43,9.25,1.0
+R-0403,2026-06-17,Airport,Member,16,9.25,1.0
+R-0404,04/08/2026,Harbor,member,67,9.25,5.0
+R-0405,2026-08-15,Airport,Member,22,9.25,4.0
+R-0406,07/15/2026,PARK,Member,22,3.75,2.0
+R-0407,04/08/2026,Library,Member,25,9.25,
+R-0408,2026-07-29,Harbor,member,11 min,2.5,5.0
+R-0409,05/07/2026,Harbor,Casual,49,4.5,3.0
+R-0410,04/09/2026,Park,Member,16,9.25,2.0
+R-0411,2026-06-29,MUSEUM,Member,83 min,6.0,1.0
+R-0412,04/14/2026,Harbor ,Member,54,9.25,1.0
+R-0413,2026-07-22,Museum,Member,34,3.75,4.0
+R-0414,2026-04-12,Airport,Member,79,3.75,5.0
+R-0415,2026-04-02,Museum,casual,62,4.5,4.0
+R-0416,2026-06-04,Harbor,Casual,67,2.5,4.0
+R-0417,2026-07-09,Harbor,casual,78,3.75,4.0
+R-0418,2026-06-19,Harbor,Member,95,6.0,1.0
+R-0419,2026-06-02,Airport,Member,25,4.5,4.0
+R-0420,2026-05-18,Museum,Member,41 min,6.0,5.0
+R-0421,2026-04-30,Harbor,Member,53,4.5,4.0
+R-0422,04/17/2026,Airport ,Casual,58 min,4.5,4.0
+R-0423,07/09/2026,Museum,Member,40,$4.50,4.0
+R-0424,2026-07-21,Harbor,Member,89,2.5,5.0
+R-0425,2026-05-10,Harbor,member,20,2.5,4.0
+R-0426,06/09/2026,Harbor,Member,20,9.25,
+R-0427,2026-07-29,Harbor,Casual,34,3.75,5.0
+R-0428,2026-06-30,Library,Member,55 min,$6.00,4.0
+R-0429,06/16/2026,Park,Casual,68,3.75,4.0
+R-0430,2026-07-25,Airport,casual,94,4.5,
+R-0431,07/04/2026,Harbor,Member,55,9.25,4.0
+R-0432,2026-05-03,Museum,Casual,19,9.25,2.0
+R-0433,2026-08-17,Museum,Casual,53,2.5,3.0
+R-0434,2026-06-19,Library,Member,94,2.5,3.0
+R-0435,05/30/2026,Library,Member,88 min,2.5,2.0
+R-0436,2026-08-22,Museum,Casual,68,4.5,4.0
+R-0437,04/17/2026,Park,casual,15,3.75,5.0
+R-0438,2026-05-03,Airport,Casual,55,4.5,5.0
+R-0439,2026-07-13,Park,Casual,63 min,3.75,5.0
+R-0440,05/16/2026,Museum,Member,90,4.5,4.0
+R-0441,04/07/2026,Harbor,Casual,93,6.0,4.0
+R-0442,2026-07-12,Library,Member,84,2.5,3.0
+R-0443,2026-06-14,Park,member,81,3.75,1.0
+R-0444,07/13/2026,Park,Member,24,6.0,4.0
+R-0445,2026-06-17,Park,Member,9,$9.25,5.0
+R-0446,2026-05-16,Museum,Member,33,9.25,
+R-0447,2026-08-12,Library,Member,59,9.25,5.0
+R-0448,2026-04-01,Park,Member,87,4.5,1.0
+R-0449,08/28/2026,Airport,Member,10,3.75,2.0
+R-0450,04/10/2026,Museum,Casual,30 min,4.5,2.0
+R-0451,2026-07-16,Museum,Casual,54 min,9.25,4.0
+R-0452,2026-06-11,Library,Member,48,6.0,
+R-0453,2026-06-27,Museum,Casual,92,6.0,1.0
+R-0454,05/23/2026,Museum,Member,69 min,3.75,
+R-0455,2026-05-19,Museum,Member,93 min,9.25,5.0
+R-0456,2026-05-15,Airport,Member,85 min,$3.75,5.0
+R-0457,2026-06-03,Harbor,Casual,25,4.5,5.0
+R-0298,2026-04-08,Airport,Member,70 min,9.25,1.0
+R-0458,07/15/2026,Harbor ,Member,85,$4.50,3.0
+R-0459,2026-05-05,Harbor,Casual,66,6.0,4.0
+R-0460,2026-06-01,Harbor,Member,92,$6.00,3.0
+R-0461,2026-06-29,Park,Casual,21,3.75,4.0
+R-0462,06/25/2026,Library,Member,19,9.25,4.0
+R-0463,2026-05-14,Museum,Casual,23,9.25,
+R-0464,2026-07-13,Harbor,Casual,18 min,$4.50,1.0
+R-0465,07/02/2026,Harbor,Member,9,2.5,5.0
+R-0466,06/17/2026,Park,Member,93,4.5,
+R-0467,2026-04-29,Library,Member,60,6.0,5.0
+R-0468,2026-06-14,Library,Member,13,2.5,1.0
+R-0469,2026-07-29,Harbor,Casual,66,2.5,5.0
+R-0470,2026-08-23,HARBOR,Member,86,$6.00,4.0
+R-0471,08/04/2026,Harbor,Member,73,4.5,1.0
+R-0472,2026-07-01,Harbor,Casual,86,4.5,5.0
+R-0473,06/02/2026,Museum,Member,7,2.5,4.0
+R-0474,2026-05-08,Library,Member,27,9.25,3.0
+R-0475,04/27/2026,Park,Casual,43,9.25,5.0
+R-0476,07/07/2026,Museum,Member,49,4.5,4.0
+R-0477,07/04/2026,Museum,Member,51,4.5,4.0
+R-0478,2026-04-15,Park,Member,76,6.0,1.0
+R-0479,05/26/2026,Library ,Member,67,3.75,5.0
+R-0480,2026-08-27,Library,Member,22,$3.75,3.0
+R-0481,05/06/2026,Library,member,55,2.5,1.0
+R-0482,07/22/2026,Museum,Member,31,4.5,1.0
+R-0483,2026-04-09,Park,Casual,69,$6.00,3.0
+R-0484,2026-06-12,Airport,Member,11,9.25,4.0
+R-0485,2026-06-26,Library,Member,5 min,3.75,3.0
+R-0486,07/06/2026,Harbor,member,60,$9.25,5.0
+R-0486,07/06/2026,Harbor,member,60,$9.25,5.0
+R-0487,2026-08-24,Museum,Member,14,9.25,5.0
+R-0488,2026-08-11,Museum,member,72 min,3.75,4.0
+R-0489,2026-04-21,Museum,Casual,11,4.5,5.0
+R-0490,08/23/2026,Harbor,Member,51,6.0,3.0
+R-0491,2026-06-16,Harbor,casual,71,$2.50,4.0
+R-0492,2026-05-27,Airport ,Casual,61,2.5,3.0
+R-0493,08/27/2026,Library,Member,78,6.0,5.0
+R-0494,2026-08-14,Library,member,60,6.0,5.0
+R-0495,2026-04-30,Museum,Member,29,9.25,2.0
+R-0496,2026-05-27,Museum,Casual,36,2.5,4.0
+R-0497,08/14/2026,Airport,Casual,94 min,$6.00,4.0
+R-0498,2026-08-20,PARK,Member,73,9.25,2.0
+R-0499,2026-08-10,Library,Casual,76 min,2.5,4.0
+R-0500,04/19/2026,Airport,Casual,21,$9.25,2.0
+R-0501,2026-08-10,Park ,Member,91,6.0,3.0
+R-0502,2026-05-20,Harbor,Member,15,3.75,5.0
+R-0503,04/15/2026,Harbor,Member,10,4.5,1.0
+R-0504,2026-04-04,Museum ,Casual,31,6.0,5.0
+R-0505,2026-05-01,Airport,Casual,58,2.5,4.0
+R-0506,2026-08-23,PARK,Member,49 min,$3.75,5.0
+R-0507,2026-06-27,Harbor,casual,91 min,$2.50,5.0
+R-0508,2026-05-02,Museum,Member,69,9.25,5.0
+R-0509,2026-08-04,Museum,Member,81,4.5,2.0
+R-0510,2026-07-01,Library,Member,81,2.5,1.0
+R-0511,06/02/2026,Harbor,Member,28,6.0,1.0
+R-0512,2026-08-27,Park,Member,6,$6.00,2.0
+R-0513,2026-04-19,Park,Casual,27,$3.75,5.0
+R-0514,2026-07-07,Museum,Casual,79,$4.50,5.0
+R-0515,07/23/2026,Library,Member,47,3.75,
+R-0516,2026-08-07,Park,member,8,2.5,2.0
+R-0517,2026-05-17,Harbor,Member,86 min,$9.25,4.0
+R-0518,07/31/2026,Harbor,Casual,92,$6.00,4.0
+R-0519,2026-05-29,LIBRARY,Casual,82,$9.25,2.0
+R-0520,07/02/2026,Museum,Member,31,4.5,3.0
+R-0521,04/12/2026,Harbor,Member,50 min,6.0,5.0
+R-0522,2026-08-26,HARBOR,Member,49,4.5,1.0
+R-0523,06/25/2026,Library,member,46,3.75,1.0
+R-0524,2026-06-03,Airport,Member,81 min,$2.50,3.0
+R-0525,2026-05-07,Park,Member,38,2.5,5.0
+R-0526,2026-07-01,Park,Member,71,$9.25,3.0
+R-0527,2026-04-09,Airport,Casual,16,3.75,4.0
+R-0528,2026-08-25,Harbor,Member,50 min,$4.50,4.0
+R-0529,05/07/2026,Harbor,Casual,42,4.5,5.0
+R-0530,2026-08-09,Library,Casual,35,$4.50,4.0
+R-0531,2026-06-25,Library,Member,47,4.5,
+R-0532,2026-08-07,MUSEUM,Member,35,3.75,5.0
+R-0533,05/09/2026,Park,member,4 min,$6.00,4.0
+R-0534,07/24/2026,Museum,Member,42 min,$3.75,2.0
+R-0535,05/07/2026,Airport,Member,43 min,$4.50,5.0
+R-0536,04/19/2026,Airport,Casual,78,$2.50,3.0
+R-0537,2026-06-17,Airport,Member,63,4.5,4.0
+R-0538,2026-04-18,AIRPORT,casual,44,3.75,5.0
+R-0539,06/05/2026,Museum,member,25,4.5,4.0
+R-0540,2026-04-06,Library,Member,55 min,6.0,4.0
+R-0541,2026-06-12,Park,Casual,86,2.5,4.0
+R-0542,2026-06-01,Library,Casual,20,9.25,1.0
+R-0543,2026-04-21,Airport,Member,77,4.5,3.0
+R-0544,04/02/2026,Park,Member,72,2.5,5.0
+R-0545,2026-04-08,Harbor,Member,45 min,2.5,
+R-0546,07/13/2026,Museum,Member,47,3.75,1.0
+R-0547,07/16/2026,Museum,casual,15,9.25,5.0
+R-0548,2026-08-05,Museum,Casual,55,4.5,
+R-0549,04/04/2026,Park,Member,44,9.25,5.0
+R-0550,2026-04-15,PARK,member,94,4.5,3.0
+R-0551,2026-04-24,Library,Member,30 min,3.75,2.0
+R-0327,2026-06-14,Harbor,Member,24,2.5,5.0
+R-0552,07/01/2026,Library,casual,58,4.5,3.0
+R-0553,08/26/2026,Park,Member,83,4.5,
+R-0554,2026-04-09,Library,Casual,43,9.25,
+R-0555,08/22/2026,Airport,member,70 min,9.25,5.0
+R-0556,2026-05-04,Library,Member,75,$6.00,2.0
+R-0557,2026-07-02,Museum,Member,84 min,3.75,4.0
+R-0558,2026-04-24,Harbor,Casual,83,$3.75,2.0
+R-0559,2026-04-16,Harbor,Member,30,9.25,3.0
+R-0560,06/06/2026,Harbor,Casual,50 min,3.75,3.0
+R-0561,2026-05-12,Park,Member,48 min,3.75,
+R-0562,2026-08-06,MUSEUM,Member,48 min,6.0,
+R-0563,05/25/2026,Harbor,Member,7 min,2.5,1.0
+R-0564,04/17/2026,Museum,Casual,55 min,4.5,1.0
+R-0565,05/29/2026,PARK,Member,56,6.0,4.0
+R-0566,2026-04-08,Harbor ,Member,37,6.0,4.0
+R-0567,2026-05-30,Airport,Member,45 min,$6.00,5.0
+R-0568,2026-06-16,Harbor,casual,67,3.75,3.0
+R-0569,2026-08-01,Library ,casual,38 min,3.75,5.0
+R-0570,06/12/2026,Museum,Member,4,6.0,4.0
+R-0571,2026-05-12,Harbor,Member,82 min,$9.25,
+R-0572,2026-05-25,Airport,Member,30,4.5,1.0
+R-0573,2026-07-22,Harbor,Member,21,4.5,1.0
+R-0574,2026-04-29,MUSEUM,Member,5,3.75,5.0
+R-0575,2026-05-09,Harbor,Member,49,2.5,3.0
+R-0576,2026-07-28,Park,Casual,15 min,6.0,5.0
+R-0388,2026-06-22,Park ,Casual,81 min,$3.75,5.0
+R-0577,2026-07-11,Harbor,Casual,8,9.25,4.0
+R-0578,2026-05-22,Museum ,Casual,92,2.5,1.0
+R-0579,2026-05-05,Harbor,Member,33 min,9.25,4.0
+R-0580,04/27/2026,Harbor,Casual,10 min,4.5,2.0
+R-0581,04/29/2026,Library,Member,66,3.75,4.0
+R-0582,04/01/2026,Airport,Member,91,9.25,3.0
+R-0583,08/18/2026,Harbor,Member,18 min,9.25,5.0
+R-0584,2026-08-06,Museum,casual,13,4.5,4.0
+R-0585,05/28/2026,Harbor,Casual,38,$3.75,1.0
+R-0586,2026-06-07,LIBRARY,Member,9,3.75,1.0
+R-0587,2026-07-14,Library,Casual,50,$4.50,1.0
+R-0588,2026-06-23,Harbor,Casual,87 min,6.0,5.0
+R-0589,2026-08-19,Harbor,member,56 min,4.5,4.0
+R-0590,2026-07-18,Museum,Member,57,6.0,3.0
+R-0591,2026-07-09,Library,Casual,56,3.75,1.0
+R-0592,2026-06-01,Harbor,Member,36,9.25,4.0
+R-0593,2026-06-01,Park,Casual,88,$2.50,2.0
+R-0594,04/09/2026,Harbor,Casual,10,6.0,5.0
+R-0595,2026-07-23,Airport,member,44,6.0,1.0
+R-0596,07/31/2026,Harbor,Casual,64 min,9.25,5.0
+R-0597,2026-08-18,Harbor,Casual,34,6.0,5.0
+R-0598,04/17/2026,Park,member,71,4.5,5.0
+R-0599,2026-04-19,MUSEUM,member,73,$3.75,5.0
+R-0600,2026-06-07,Park,casual,64,$4.50,
