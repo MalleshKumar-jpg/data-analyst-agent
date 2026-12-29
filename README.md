@@ -1,16 +1,17 @@
 # Data Analyst Agent
 
-Ask a question about a CSV file in plain English. An LLM writes pandas code to answer it, the code runs in a locked Docker container, and if it fails the agent reads the error and tries again. It works in the terminal or on a small web page.
+Ask a question about a CSV file in plain English. An LLM writes pandas code to answer it, the code runs in a locked Docker container, and if it fails the agent reads the error and tries again. When a chart would help, it draws one. It works in the terminal or on a web page made for laptops.
 
-![The page after answering a question about orders_messy.csv](docs/page.png)
+![The page after answering a question about a real shop's sales in 2011](docs/page.png)
 
 ## How it works
 
 1. Pick a CSV file and ask a question.
 2. The agent cleans a copy of the data and writes a short report about it. The original file is never changed.
 3. The LLM gets the question and the report. It replies with code, with one question for you if yours is vague, or with a reason the data can't answer it.
-4. The code runs in a new Docker container. If it fails, the error goes back to the LLM.
-5. It gives up after 5 attempts.
+4. The code is checked for things it should not do, such as opening other files. Then it runs in a new Docker container. If either step fails, the error goes back to the LLM.
+5. The LLM also decides whether a chart would help: bar, line, pie, scatter or none. The program checks the numbers and draws it.
+6. It gives up after 5 attempts.
 
 ## Architecture
 
@@ -21,8 +22,10 @@ flowchart LR
     Agent --> Clean["Clean a copy<br/>clean_data.py"]
     Clean --> Report["Describe the data<br/>inspect_data.py"]
     Agent <--> LLM["Groq API<br/>llm.py"]
-    Agent -- "code + cleaned copy" --> Box["Docker container<br/>sandbox.py"]
+    Agent -- "code" --> Check["Safety check<br/>check_code.py"]
+    Check -- "code + cleaned copy" --> Box["Docker container<br/>sandbox.py"]
     Box -- "output or error" --> Agent
+    Agent --> Charts["Tidy the answer, draw the chart<br/>answers.py, summary.py, charts.py"]
 ```
 
 ## One question, step by step
@@ -46,10 +49,12 @@ sequenceDiagram
     rect rgba(120,120,255,0.08)
         Note over Agent,Docker: Up to 5 attempts
         LLM-->>Agent: Python code
+        Agent->>Agent: Check the code before running it
         Agent->>Docker: Run it on the cleaned copy
         Docker-->>Agent: Output, or an error
         Agent->>LLM: Only after an error: the code and the error
     end
+    Agent->>Agent: Tidy the answer, draw a chart if one was chosen
     Agent->>User: Answer
 ```
 
@@ -90,56 +95,75 @@ The data can't answer this: The data does not contain a profit column.
 
 ## Design choices
 
-**The code runs in Docker because nobody checks it first.** Each run gets a new container with no network, a read-only file system, 512 MB of memory, 1 CPU and 10 seconds.
+**The code runs in Docker because a check can miss things.** `agent/check_code.py` refuses code that imports other modules, opens other files or writes anything, but hidden tricks can get past it. Docker is the real protection. Each run gets a new container with no network, a read-only file system, 512 MB of memory, 1 CPU and 10 seconds.
 
 **Cleaning is done in code, not in the prompt.** With only a prompt, the model missed repeated rows, mixed date formats and prices stored as text, and gave confident wrong answers. Now `agent/clean_data.py` fixes these the same way every time. If a date could be day first or month first, it is left alone and reported.
 
-**It can ask or refuse, because otherwise it guesses.** The reply has to match a JSON schema, and Python checks that it has exactly one of: code, a question, or a reason it can't answer. Before this, it answered "what was the profit" with the revenue.
+**It can ask or refuse, because otherwise it guesses.** The reply has to match a JSON schema, and Python checks that it has exactly one of: code, a question, or a reason it can't answer. Before this, it answered "what was the profit" with the revenue. The larger model still did, so profit questions are now checked in code too.
+
+**The headline is worked out in code.** `agent/summary.py` finds the highest and lowest values from the checked numbers. If the data has cancelled or returned rows and the code ignored that, the answer says they are included.
+
+**The LLM never draws the chart.** It picks the type and prints the numbers. `agent/charts.py` checks and draws them, so every chart looks the same, bars start at zero, and a line chart says so when its axis does not.
+
+**You can add notes about a file.** Some things are not in the data, such as "Invoices starting with C are cancelled". Notes are kept in `notes/`, one text file for each data file name, and are sent to the LLM with every question. The LLM can still misread them, so an answer only says that they were sent.
 
 ## Folders
 
 | Folder | What is in it |
 |---|---|
 | `app.py`, `server.py`, `static/` | The terminal version and the web page |
-| `agent/` | The agent loop, LLM calls, cleaning and sandbox |
+| `agent/` | The agent loop, LLM calls, cleaning, safety check, sandbox, answers and charts |
 | `evals/` | The evaluation questions and the marking |
 | `tests/` | Tests that don't call the LLM |
 | `data/` | Sample CSV files and the scripts that make the messy ones |
 
 ## Tests and results
 
-`uv run pytest` runs 64 tests for the cleaning, reply handling and marking. They don't call the LLM.
+`uv run pytest` runs 410 tests. They don't call the LLM or Docker.
 
-`evals/eval_dev.py` asks 20 questions about three files, two of them messy on purpose. The right answers are worked out from the clean data and never sent to the LLM. Result of one run on `openai/gpt-oss-20b`:
+`evals/eval_dev.py` asks 20 questions about three files, two of them messy on purpose. The right answers are worked out from the clean data and never sent to the LLM. Result on `openai/gpt-oss-20b`, 29 December 2026:
 
 | Kind of question | Right |
 |---|---|
 | Easy | 3 of 3 |
 | Medium | 6 of 6 |
 | Hard | 5 of 5 |
-| Vague, so it should ask | 1 of 3 |
+| Vague, so it should ask | 2 of 3 |
 | The data can't answer it | 3 of 3 |
-| Total | 18 of 20 |
+| Total | 19 of 20 |
 
-- One of the 18 was marked by hand: it printed month "10" where the marker expected "October".
-- A problem with how dates were described to the LLM was fixed after the first results, and the questions were run again.
-- These questions were used to improve the agent, so this is not an independent score. A separate final test is still to come.
+- Earlier versions got 18 and 17. The score can change from run to run, mostly on the vague questions.
+- The marking only checks names and numbers. It once passed an answer in dollars for data in rupees, which is now fixed in the code.
+- `openai/gpt-oss-120b`, the default, has not been tried on these 20. On 8 new questions about a real shop's sales (1,044,848 rows of [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), CC BY 4.0, not in this repo), it got 6 right. It answered a profit question with the revenue (now stopped in code), and did not know that invoices starting with C are cancelled (a note now explains that).
+- We also tried a version that first asks the LLM what a question needs, without showing it the file, and is not used here. On the same 11 new questions, asked once each to `openai/gpt-oss-120b`, this version got all 11 right. That is easier than real work: 9 of the 11 used small, clean, made-up tables, and only 1 used the real shop file. The other got 9, refused 2 it could have answered, and needed twice as many requests. One expected answer was wrong and was corrected after the run. No question had a similar but wrong column, such as revenue for profit, so that is still to be tested.
+- The 20 questions in the table were used to improve the agent, so this is not an independent score. A separate final test is still to come.
 
 ## Limitations
 
-- Only CSV files.
+- One CSV file at a time, up to 100 MB on the web page. A real file with a million rows and 8 columns takes about 6 seconds to open, then 2 to 4 seconds for a question. It is cleaned once and reused until the file changes. A million rows with 32 columns needs more memory than the sandbox allows.
 - Nothing checks the method, so code that runs without errors can still give a wrong answer.
 - It doesn't notice every vague question.
-- Column names, the data report and the first three rows are sent to Groq, so don't use private data.
-- Rows that repeat exactly are counted once, which is wrong for files where the repeats are real.
+- It doesn't warn you about rows that are not what you expect, such as postage and bank charges in a list of sales.
+- If a file has no costs, `agent/missing_costs.py` says that profit can't be worked out. If you give the cost yourself, check the code: told that cost was 60% of the price, the LLM once forgot to multiply by the quantity.
+- Column names, the data report, the first three rows and your notes are sent to Groq, so don't use private data.
+- Rows that repeat exactly are removed only if a column looks like a row ID. Otherwise they are kept and mentioned, because they may be real.
 - The web page has no login. It is only for use on your own computer.
+
+## Planned for version 2
+
+1. Questions across several files, joined together
+2. Databases, not only CSV files
+3. Saved definitions, such as "revenue means delivered orders only"
+4. Breaking a big question into smaller steps
 
 ## Stack
 
 - Python, uv, pandas
 - Groq API (`openai/gpt-oss-120b` by default)
 - Docker
-- FastAPI and one plain HTML page
+- matplotlib for saved charts
+- FastAPI, with plain HTML, CSS and JavaScript
+- Newsreader and Figtree fonts, both under the SIL Open Font License (in `static/fonts`)
 - No agent framework
 
 ## Run it
@@ -160,7 +184,7 @@ docker build -t data-analyst-sandbox .
 uv run app.py
 ```
 
-Type `data/sales.csv` as the data file to try it.
+Type `data/sales.csv` as the data file to try it. Charts are saved in `charts/`.
 
 For the web page, run this and open http://localhost:8000:
 
