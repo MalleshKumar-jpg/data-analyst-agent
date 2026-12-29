@@ -2,7 +2,8 @@ import re
 
 MAX_VALUES = 12
 MAX_SHAPES = 5
-MAX_REPORT = 2000  # characters
+MAX_REPORT = 6000  # characters
+MAX_LIST = 90  # characters
 
 
 def shape(value):
@@ -23,39 +24,76 @@ def describe_text(values):
         return [f"  values: {listed}"]
 
     lines = []
-    shapes = values.map(shape)
-    for name, count in shapes.value_counts().head(MAX_SHAPES).items():
-        group = values[shapes == name]
+    shapes = counts.index.to_series().map(shape)
+    totals = counts.groupby(shapes).sum().sort_values(ascending=False, kind="stable")
+    for name, count in totals.head(MAX_SHAPES).items():
+        group = shapes.index[shapes == name]
         lines.append(
             f"  pattern {short(name)} x{count}, from {short(group.min())} to {short(group.max())}"
         )
 
-    simplified = values.str.strip().str.lower().nunique()
+    simplified = counts.index.str.strip().str.lower().nunique()
     if simplified < len(counts):
         lines.append(f"  only {simplified} different values if case and outer spaces are ignored")
     return lines
 
 
-def describe_data(df):
-    """Summarise every row, so problems outside the first few rows are visible."""
-    lines = [f"Rows: {len(df)}", f"Exact repeats of an earlier row: {df.duplicated().sum()}"]
-    for column in df.columns:
-        values = df[column].dropna()
-        lines.append(
-            f"Column {column!r}: {df[column].dtype}, "
-            f"{df[column].isna().sum()} blank, {values.nunique()} different values"
-        )
-        if values.empty:
-            continue
-        if values.dtype.kind == "M" and (values == values.dt.normalize()).all():
-            # Without this, pandas shows midnight, as if the times were known.
-            lines.append(f"  from {values.min().date()} to {values.max().date()}, no time of day")
-        elif values.dtype.kind in "iufM":
-            lines.append(f"  from {values.min()} to {values.max()}")
-        else:
-            lines.extend(describe_text(values.astype(str)))
+def describe_range(values):
+    if values.dtype.kind == "M" and (values == values.dt.normalize()).all():
+        # Without this, pandas shows midnight, as if the times were known.
+        return f"  from {values.min().date()} to {values.max().date()}, no time of day"
+    return f"  from {values.min()} to {values.max()}"
 
-    report = "\n".join(lines)
-    if len(report) > MAX_REPORT:
-        report = report[:MAX_REPORT].rsplit("\n", 1)[0] + "\n(report cut short)"
-    return report
+
+def describe_fully(column):
+    values = column.dropna()
+    lines = [
+        f"Column {column.name!r}: {column.dtype}, "
+        f"{column.isna().sum()} blank, {values.nunique()} different values"
+    ]
+    if values.empty:
+        return lines
+    if values.dtype.kind in "iufM":
+        return [*lines, describe_range(values)]
+    return lines + describe_text(values.astype(str))
+
+
+def describe_briefly(column):
+    """Describe a column in one or two short lines, for files with many columns."""
+    values = column.dropna()
+    lines = [f"Column {column.name!r}: {column.dtype}, {column.isna().sum()} blank"]
+    if values.empty:
+        return lines
+    if values.dtype.kind in "iufM":
+        return [*lines, describe_range(values)]
+    names = [short(name) for name in values.astype(str).value_counts().index]
+    listed = names[0]
+    for name in names[1:]:
+        if len(listed) + len(name) > MAX_LIST:
+            return [*lines, f"  most common of {len(names)} values: {listed}"]
+        listed += f", {name}"
+    return [*lines, f"  values: {listed}"]
+
+
+def name_and_type(column):
+    return [f"Column {column.name!r}: {column.dtype}"]
+
+
+def describe_data(df):
+    """Summarise every row, so problems outside the first few rows are visible.
+
+    Details are left out if the report would be too long, but never a whole column.
+    """
+    repeats = str(df.duplicated().sum())
+    if repeats != "0":
+        repeats += ". The file has no ID column, so count them as separate rows."
+    top = [f"Rows: {len(df)}", f"Exact repeats of an earlier row: {repeats}"]
+    for describe in (describe_fully, describe_briefly, name_and_type):
+        lines = [line for name in df.columns for line in describe(df[name])]
+        report = "\n".join(top + lines)
+        if len(report) <= MAX_REPORT:
+            return report
+    # Names and types alone may be longer, up to what fits in Groq's limit for one minute.
+    if len(report) <= 2 * MAX_REPORT:
+        return report
+    raise ValueError(f"it has too many columns ({len(df.columns)}) to describe to the LLM.")

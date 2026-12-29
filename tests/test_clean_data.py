@@ -68,7 +68,40 @@ def test_money_becomes_numbers():
     assert df["p"].tolist() == [1250.5, -20, 125000, -5]
 
 
-def test_repeated_rows_are_removed_and_noted():
-    df, notes = clean("city,n\nPune,1\n PUNE,1\nPune,2\n")
-    assert len(df) == 2
-    assert "Removed 1 rows" in notes
+def repeated(name, values):
+    """A table where the last row repeats the first one."""
+    df = pd.DataFrame({name: values, "Amount": 5})
+    return pd.concat([df, df.head(1)], ignore_index=True)
+
+
+@pytest.mark.parametrize("name, values", [
+    ("Order ID", [71, 5012, 90000]),
+    ("OrderID", [71, 5012, 90000]),
+    ("booking_ref", ["x1", "k9", "p4"]),
+    ("Ticket", range(500, 530)),
+    ("Email", [f"person{n}@example.com" for n in range(30)]),
+])
+def test_repeats_are_removed_if_rows_have_an_id(name, values):
+    df, notes = clean_data(repeated(name, values))
+    assert len(df) == len(values)
+    assert "Removed 1 rows that exactly repeat another row." in notes
+
+
+@pytest.mark.parametrize("name, values", [
+    ("City", ["Pune", "Delhi", "Goa"]),
+    ("Customer ID", [1, 1, 2, 2, 3, 3]),
+    ("Price", [n * 137 for n in range(30)]),
+    ("Weight", [n + 0.5 for n in range(30)]),
+    ("Day", pd.date_range("2026-01-01", periods=30)),
+    ("Guests", [1, 2, 3]),
+])
+def test_repeats_are_kept_if_rows_have_no_id(name, values):
+    df, notes = clean_data(repeated(name, values))
+    assert len(df) == len(values) + 1
+    assert any("rows look identical. Kept" in note for note in notes)
+
+
+def test_progress_is_shown_for_big_files():
+    seen = []
+    clean_data(pd.DataFrame({"n": 1, "city": ["Pune"] * 60_000}), seen.append)
+    assert seen == ["Cleaning 60,000 rows, column 1 of 1..."]
