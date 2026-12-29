@@ -5,6 +5,8 @@ the answer. The right number next to other numbers is "check by hand", not "righ
 """
 import re
 
+from agent.answers import DATES, split_rows
+
 CANNOT = re.compile(
     r"\b(cannot|can't|can not|unable|not possible|not available|no data|not (?:in|part of) the data"
     r"|(?:does|do) not (?:have|contain|include)|no \w+ (?:column|information|data))\b",
@@ -13,7 +15,7 @@ CANNOT = re.compile(
 
 
 def find_numbers(text):
-    text = re.sub(r"\b\d{4}-\d{2}(-\d{2})?\b", " ", text)  # dates are not answers
+    text = DATES.sub(" ", text)  # dates are not answers
     return [float(n.replace(",", "")) for n in re.findall(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?", text)]
 
 
@@ -34,6 +36,16 @@ def mark_numbers(found, expected, tolerance, ignore):
 
 def mark_names(text, expected, ignore):
     """expected: names (each a list of spellings), others, numbers and tolerance."""
+    sentence, rows = split_rows(text)
+    if rows and any(has_name(sentence, name) for name in expected["names"] + expected["others"]):
+        # The sentence is the answer. The table may list the others, but must not disagree.
+        for name, value in rows:
+            is_answer = any(has_name(name, spellings) for spellings in expected["names"])
+            numbers, tolerance = expected["numbers"], expected["tolerance"]
+            if is_answer and numbers:
+                if mark_numbers(find_numbers(value), numbers, tolerance, []) != "right":
+                    return "check by hand"
+        text = sentence
     missing = [name for name in expected["names"] if not has_name(text, name)]
     others = [name for name in expected["others"] if has_name(text, name)]
     numbers = mark_numbers(find_numbers(text), expected["numbers"], expected["tolerance"], ignore)
@@ -51,6 +63,14 @@ def mark_table(text, expected, ignore):
         return "wrong"
     if any(has_name(text, name) for name in expected["others"]):
         return "check by hand"
+
+    sentence, rows = split_rows(text)
+    if len(rows) == len(expected["rows"]):
+        # A sentence above the table may repeat its numbers, but not add others.
+        seen = [n for n in find_numbers(sentence) if n not in ignore]
+        if not all(any(close(n, e, expected["tolerance"]) for e in numbers) for n in seen):
+            return "check by hand"
+        text = "\n".join(f"{name}: {value}" for name, value in rows)
 
     # Drop row numbers such as "0  " or "1. " from the start of each line.
     lines = [re.sub(r"^\s*\d+[.)]?\s+(?=\S)", "", line) for line in text.splitlines()]

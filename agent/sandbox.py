@@ -4,6 +4,8 @@ import tempfile
 import uuid
 from pathlib import Path
 
+from agent.charts import split_chart
+
 IMAGE = "data-analyst-sandbox"
 TIME_LIMIT = 10  # seconds
 MAX_OUTPUT = 4000  # characters
@@ -70,4 +72,6 @@ def run_in_sandbox(code, data_path):
         return failed("Stopped: the code used too much memory.")
     if exit_code != "0":
         return failed(logs.stderr.strip()[-MAX_OUTPUT:])
-    return {"ok": True, "output": logs.stdout.strip()[:MAX_OUTPUT], "error": ""}
+    # The chart data is taken out first, so cutting a long answer cannot damage it.
+    text, chart = split_chart(logs.stdout)
+    return {"ok": True, "output": text[:MAX_OUTPUT], "error": "", "chart": chart}

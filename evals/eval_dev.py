@@ -54,6 +54,7 @@ def main():
         print(f"Result: {outcome}. Attempts: {len(result['attempts'])}.")
         print(f"Expected: {describe(question['expected'])}")
         print(f"Got: {answer}", flush=True)
+        print(f"Chart: {result['chart_choice']}. {result['chart_note']}", flush=True)
 
     print(f"\nModel: {MODEL}. Questions run: {done} of {len(questions)}.")
     for kind in dict.fromkeys(question["kind"] for question in questions):

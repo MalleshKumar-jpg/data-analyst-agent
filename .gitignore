@@ -5,3 +5,8 @@ __pycache__/
 prompt.md
 .cache/
 .pytest_cache/
+charts/
+samples/
+.DS_Store
+data/online_retail.csv
+notes/
