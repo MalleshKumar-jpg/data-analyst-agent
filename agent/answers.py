@@ -26,6 +26,10 @@ MONEY_IN_POUNDS = re.compile(
 )
 
 
+# "ID 7,300" is a name for something, not an amount, so it has no commas.
+LABEL = re.compile(r"\b(?:ID|code) #?\d{1,3}(?:,\d{3})+\b", re.IGNORECASE)
+
+
 def find_currencies(text):
     """Return the currencies that a text mentions, by sign or by word."""
     found = {
@@ -50,6 +54,7 @@ def drop_made_up_currency(text, known):
 
 def tidy_answer(text):
     """Return the text with its numbers tidied and months in order, and its table rows."""
+    text = LABEL.sub(lambda match: match[0].replace(",", ""), text)
     sentence, rows = split_rows(text)
     if len(rows) < 2:
         lines = [tidy_line(line) for line in text.splitlines()]

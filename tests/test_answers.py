@@ -18,6 +18,11 @@ from agent.answers import drop_made_up_currency, find_currencies, find_figure, t
     ("Order ID: 10001", "Order ID: 10001"),
     ("The best month was 2026-10.", "The best month was 2026-10."),
     ("Started at: 10:30", "Started at: 10:30"),
+    ("The newest customer is ID 7,300 with 1,250 orders.",
+     "The newest customer is ID 7300 with 1,250 orders."),
+    ("Rows with no customer ID is 243,007", "Rows with no customer ID is 243,007"),
+    ("Product code 1,234,567 and IDs 4,047", "Product code 1234567 and IDs 4,047"),
+    ("ID 7,300: 27", "ID 7300: 27"),
 ])
 def test_single_answers(printed, tidy):
     assert tidy_answer(printed) == (tidy, [])
