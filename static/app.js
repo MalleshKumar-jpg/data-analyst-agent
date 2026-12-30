@@ -457,6 +457,7 @@ function showResult(parts, result, file, question, choice) {
   else if (result.ok && result.assumption) labels.push(`Read as: ${result.assumption}`);
   if (result.counted) labels.push(result.counted);
   if (result.part_months) labels.push(result.part_months);
+  if (result.cut) labels.push(result.cut);
   if (result.user_notes) labels.push("Used your notes");
 
   if (result.cannot_answer) {

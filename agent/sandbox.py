@@ -72,6 +72,5 @@ def run_in_sandbox(code, data_path):
         return failed("Stopped: the code used too much memory.")
     if exit_code != "0":
         return failed(logs.stderr.strip()[-MAX_OUTPUT:])
-    # The chart data is taken out first, so cutting a long answer cannot damage it.
     text, chart = split_chart(logs.stdout)
-    return {"ok": True, "output": text[:MAX_OUTPUT], "error": "", "chart": chart}
+    return {"ok": True, "output": text, "error": "", "chart": chart}

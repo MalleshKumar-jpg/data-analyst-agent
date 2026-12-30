@@ -9,7 +9,7 @@ from agent.data_file import load_file
 from agent.llm import ask_llm, no_status
 from agent.missing_costs import explain_missing_costs
 from agent.part_months import describe_part_months
-from agent.sandbox import run_in_sandbox
+from agent.sandbox import MAX_OUTPUT, run_in_sandbox
 from agent.summary import describe_counted, summarise
 
 MAX_ATTEMPTS = 5
@@ -29,6 +29,7 @@ def finish(ok, notes=(), report="", attempts=(), output="", error=""):
         "summary": None,
         "counted": "",
         "part_months": "",
+        "cut": "",
         "error": error,
         "question": "",
         "options": [],
@@ -37,6 +38,14 @@ def finish(ok, notes=(), report="", attempts=(), output="", error=""):
         "chart": None,
         "chart_note": "",
     }
+
+
+def shorten(output):
+    """Keep the first lines that fit, and say how many were left out."""
+    lines, kept = output.splitlines(), output[:MAX_OUTPUT].splitlines()[:-1]
+    if not kept:
+        return output[:MAX_OUTPUT], "The answer was too long, so only its start is shown"
+    return "\n".join(kept), f"Only the first {len(kept):,} of {len(lines):,} lines are shown"
 
 
 def answer_question(
@@ -65,7 +74,7 @@ def run_attempts(question, data, choice, can_ask, status, user_notes):
     df, notes = data.df, data.notes
     report = data.report(f"{question}\n{choice}\n{user_notes}")
     currencies = data.currencies | find_currencies(f"{question}\n{user_notes}")
-    attempts = []
+    attempts, cut, was_long = [], "", False
     while len(attempts) < MAX_ATTEMPTS:
         if attempts:
             number = len(attempts) + 1
@@ -117,6 +126,13 @@ def run_attempts(question, data, choice, can_ask, status, user_notes):
             error = "The code ran but printed nothing."
         elif not result["ok"] and not error:
             error = "The code failed without an error message."
+        elif len(output) > MAX_OUTPUT and was_long:
+            output, cut = shorten(output)
+        elif len(output) > MAX_OUTPUT:
+            was_long = True
+            error = (f"The answer is too long to show ({len(output.splitlines()):,} lines). "
+                     "Print the sentence with the total, then only the first 20 lines.")
+            output, _ = shorten(output)
 
         attempts.append({
             "assumption": reply["assumption"],
@@ -135,7 +151,7 @@ def run_attempts(question, data, choice, can_ask, status, user_notes):
             names = "\n".join(map(str, chart["x"])) if chart else ""
             part = describe_part_months(question, reply["code"], f"{output}\n{names}", df)
             return {**answer, "table": table, "summary": summary, "counted": counted,
-                    "part_months": part, "chart": chart, "chart_note": note}
+                    "part_months": part, "cut": cut, "chart": chart, "chart_note": note}
 
         # Rewriting the code cannot fix a Docker problem.
         if not result.get("can_retry", True):

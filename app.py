@@ -98,6 +98,8 @@ def main():
             print("\nNote:", result["counted"])
         if result["part_months"]:
             print("\nNote:", result["part_months"])
+        if result["cut"]:
+            print("\nNote:", result["cut"])
         print("\nAnswer:\n")
         print(result["output"])
         if result["chart"]:

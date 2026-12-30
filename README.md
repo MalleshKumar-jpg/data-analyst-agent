@@ -119,7 +119,7 @@ The data can't answer this: The data does not contain a profit column.
 
 ## Tests and results
 
-`uv run pytest` runs 410 tests. They don't call the LLM or Docker.
+`uv run pytest` runs 420 tests. They don't call the LLM or Docker.
 
 `evals/eval_dev.py` asks 20 questions about three files, two of them messy on purpose. The right answers are worked out from the clean data and never sent to the LLM. Result on `openai/gpt-oss-20b`, 29 December 2026:
 

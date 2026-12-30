@@ -162,3 +162,26 @@ def test_a_reply_that_groq_refused_is_not_made_up(run):
     result, _, _ = run(ValueError("The reply did not match the required format."), CODE)
     assert result["ok"]
     assert [message["role"] for message in sent[-1]["messages"]] == ["system", "user", "user"]
+
+
+def test_an_answer_that_is_too_long_is_tried_again(run, monkeypatch):
+    def fake_sandbox(code, path):
+        rows = 3000 if code == "print(1)" else 2
+        return {"ok": True, "output": "\n".join(["Yes, 3,000 authors."] + ["Ann: 0"] * rows),
+                "error": ""}
+
+    monkeypatch.setattr(agent, "run_in_sandbox", fake_sandbox)
+    result, _, left = run(CODE, {"code": "print(2)"})
+    assert result["ok"] and left == 0 and len(result["output"]) < 100
+    assert "too long to show (3,001 lines)" in sent[-1]["messages"][-1]["content"]
+
+
+def test_an_answer_that_stays_too_long_is_cut_between_lines(run, monkeypatch):
+    output = "\n".join(["Yes, some."] + [f"Author number {n}: 0" for n in range(3000)])
+    monkeypatch.setattr(
+        agent, "run_in_sandbox", lambda code, path: {"ok": True, "output": output, "error": ""}
+    )
+    result, _, left = run(CODE, CODE, CODE)
+    assert result["ok"] and left == 1
+    assert result["output"].splitlines()[-1] in output.splitlines()
+    assert "of 3,001 lines" in result["cut"]
