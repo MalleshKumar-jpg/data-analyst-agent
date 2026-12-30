@@ -1,6 +1,7 @@
 import re
 
 MAX_VALUES = 12
+MAX_VALUE = 80  # characters
 MAX_SHAPES = 5
 MAX_REPORT = 6000  # characters
 MAX_LIST = 90  # characters
@@ -14,7 +15,7 @@ def shape(value):
 
 def short(value):
     # repr keeps spaces at the start or end visible.
-    return repr(value[:40])
+    return repr(value[:MAX_VALUE]) + ("..." if len(value) > MAX_VALUE else "")
 
 
 def describe_text(values):
@@ -79,21 +80,65 @@ def name_and_type(column):
     return [f"Column {column.name!r}: {column.dtype}"]
 
 
-def describe_data(df):
-    """Summarise every row, so problems outside the first few rows are visible.
-
-    Details are left out if the report would be too long, but never a whole column.
-    """
+def describe_top(df):
     repeats = str(df.duplicated().sum())
     if repeats != "0":
         repeats += ". The file has no ID column, so count them as separate rows."
-    top = [f"Rows: {len(df)}", f"Exact repeats of an earlier row: {repeats}"]
-    for describe in (describe_fully, describe_briefly, name_and_type):
-        lines = [line for name in df.columns for line in describe(df[name])]
-        report = "\n".join(top + lines)
-        if len(report) <= MAX_REPORT:
-            return report
-    # Names and types alone may be longer, up to what fits in Groq's limit for one minute.
-    if len(report) <= 2 * MAX_REPORT:
+    return f"Rows: {len(df)}\nExact repeats of an earlier row: {repeats}"
+
+
+def describe_columns(df):
+    """Describe every column in three ways, from the longest to the shortest."""
+    ways = (describe_fully, describe_briefly, name_and_type)
+    return [["\n".join(describe(df[name])) for describe in ways] for name in df.columns]
+
+
+def word_starts(text):
+    """The first letters of each word, so that vote and voted count as the same word."""
+    return {word[:4] for word in re.findall(r"[^\W_]{3,}", text.lower())}
+
+
+def closest_first(columns, question):
+    """Return the numbers of the columns, those that share rare words with the question first."""
+    words = [word_starts(brief) for _, brief, _ in columns]
+    asked = word_starts(question)
+
+    def score(number):
+        shared = asked & words[number]
+        return sum(1 / sum(word in other for other in words) for word in shared)
+
+    return sorted(range(len(columns)), key=score, reverse=True)
+
+
+def write_report(top, columns, question=""):
+    """Join the descriptions. If they are too long, the question decides which stay long.
+
+    Every column keeps at least its name and type.
+    """
+    report = "\n".join([top, *(full for full, _, _ in columns)])
+    if len(report) <= MAX_REPORT:
         return report
-    raise ValueError(f"it has too many columns ({len(df.columns)}) to describe to the LLM.")
+
+    chosen = [brief for _, brief, _ in columns]
+    if len("\n".join([top, *chosen])) > MAX_REPORT:
+        chosen = [shortest for _, _, shortest in columns]
+        top += (
+            "\nSome columns only show their type, as the file is wide. Do not guess their values."
+        )
+    length = len("\n".join([top, *chosen]))
+    # Names and types alone may be longer, up to what fits in Groq's limit for one minute.
+    if length > 2 * MAX_REPORT:
+        raise ValueError(f"it has too many columns ({len(columns)}) to describe to the LLM.")
+    for number in closest_first(columns, question):
+        for text in columns[number][:2]:
+            extra = len(text) - len(chosen[number])
+            if extra > 0 and length + extra <= MAX_REPORT:
+                chosen[number] = text
+                length += extra
+                break
+    return "\n".join([top, *chosen])
+
+
+def describe_data(df, question=""):
+    """Summarise every row, so problems outside the first few rows are visible."""
+    return write_report(describe_top(df), describe_columns(df), question)

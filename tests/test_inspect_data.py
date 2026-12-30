@@ -46,3 +46,34 @@ def test_long_lists_say_how_many_values_there_are():
 def test_identical_rows_are_mentioned():
     report = describe_data(pd.DataFrame({"city": ["Pune", "Pune"]}))
     assert "Exact repeats of an earlier row: 1. The file has no ID column" in report
+
+
+def survey():
+    """A file with 60 long column names, too many to describe them all."""
+    names = [f"To what extent do you agree or disagree with statement {n}" for n in range(58)]
+    df = pd.DataFrame({name: ["Agree", "Disagree"] * 20 for name in names})
+    df["Did you vote in the last election?"] = ["No - I was too young", "Yes"] * 20
+    df["What is your age group?"] = ["18-24", "65+"] * 20
+    return df
+
+
+@pytest.mark.parametrize("question, value", [
+    ("How many people did not vote in 2016?", "No - I was too young"),
+    ("Which age group is the largest?", "65+"),
+])
+def test_a_wide_file_shows_the_values_the_question_needs(question, value):
+    text = describe_data(survey(), question)
+    assert value in text and len(text) <= MAX_REPORT
+    assert all(f"Column {name!r}: str" in text for name in survey())
+    assert "Some columns only show their type" in text
+
+
+def test_a_small_file_has_the_same_report_for_every_question():
+    text = describe_data(wide(3), "How many columns?")
+    assert text == describe_data(wide(3)) and "only show their type" not in text
+
+
+def test_a_long_value_is_marked_as_cut():
+    votes = ["No - " + "x" * 100, "No - I was not eligible to vote"]
+    text = describe_data(pd.DataFrame({"vote": votes}))
+    assert "x'... x1" in text and "'No - I was not eligible to vote' x1" in text

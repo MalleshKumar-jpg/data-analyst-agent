@@ -56,13 +56,14 @@ def answer_question(
 
     reason = explain_missing_costs(question, choice, data.df, user_notes)
     if reason:
-        return {**finish(False, data.notes, data.report), "cannot_answer": reason}
+        return {**finish(False, data.notes, data.report(question)), "cannot_answer": reason}
     result = run_attempts(question, data, choice, can_ask and not choice, status, user_notes)
     return {**result, "user_notes": user_notes}
 
 
 def run_attempts(question, data, choice, can_ask, status, user_notes):
-    df, notes, report = data.df, data.notes, data.report
+    df, notes = data.df, data.notes
+    report = data.report(f"{question}\n{choice}\n{user_notes}")
     currencies = data.currencies | find_currencies(f"{question}\n{user_notes}")
     attempts = []
     while len(attempts) < MAX_ATTEMPTS:

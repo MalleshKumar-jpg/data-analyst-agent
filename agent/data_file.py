@@ -9,16 +9,20 @@ import pandas as pd
 
 from agent.answers import find_currencies
 from agent.clean_data import clean_data, plain
-from agent.inspect_data import describe_data
+from agent.inspect_data import describe_columns, describe_top, write_report
 
 
 @dataclass
 class DataFile:
     df: pd.DataFrame
     notes: list
-    report: str
+    top: str
+    columns: list  # a long, a brief and a very short description of each column
     currencies: set
     copy: Any  # a temporary CSV of the cleaned data, deleted when nothing uses it any more
+
+    def report(self, question=""):
+        return write_report(self.top, self.columns, question)
 
 
 last = {"key": None, "file": None}  # only one file is kept, as they can be big
@@ -43,7 +47,8 @@ def read_file(path, status):
     texts = [text for name in raw.select_dtypes("str") for text in raw[name].dropna().unique()]
     currencies = find_currencies("\n".join([*map(plain, raw.columns), *texts]))
     df, notes = clean_data(raw, status)
-    report = describe_data(df)
+    top, columns = describe_top(df), describe_columns(df)
+    write_report(top, columns)  # stops here if the file has too many columns
     copy = tempfile.NamedTemporaryFile(prefix="clean-", suffix=".csv")
     df.to_csv(copy.name, index=False)
-    return DataFile(df, notes, report, currencies, copy)
+    return DataFile(df, notes, top, columns, currencies, copy)
