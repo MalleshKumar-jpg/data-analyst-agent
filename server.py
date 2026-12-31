@@ -15,7 +15,8 @@ from fastapi.staticfiles import StaticFiles
 from agent.agent import answer_question
 from agent.clean_data import split_notes
 from agent.data_file import load_file
-from agent.user_notes import read_notes, save_notes
+from agent.tables import MAX_FILES, load_tables
+from agent.user_notes import read_all_notes, read_notes, save_notes
 
 MAX_FILE_SIZE = 100 * 1024 * 1024
 MAX_CHOICE = 200  # characters
@@ -31,33 +32,50 @@ def home():
     return FileResponse(STATIC / "index.html")
 
 
-def check_file(file):
-    if not (file.filename or "").lower().endswith(".csv"):
+def check_files(files):
+    names = [file.filename or "" for file in files]
+    if len(files) > MAX_FILES:
+        raise HTTPException(400, f"Choose up to {MAX_FILES} files at a time.")
+    if not all(name.lower().endswith(".csv") for name in names):
         raise HTTPException(400, "Only CSV files are supported.")
-    if file.size > MAX_FILE_SIZE:
-        raise HTTPException(400, "The file is larger than 100 MB.")
+    if len(set(names)) < len(names):
+        raise HTTPException(400, "Two of the files have the same name.")
+    if sum(file.size for file in files) > MAX_FILE_SIZE:
+        size = "The file is" if len(files) == 1 else "Together, the files are"
+        raise HTTPException(400, f"{size} larger than 100 MB.")
 
 
-def save(file):
-    """Copy an upload to a temporary file, which is deleted when it is closed."""
-    saved = tempfile.NamedTemporaryFile(prefix="upload-", suffix=".csv")
-    shutil.copyfileobj(file.file, saved)
-    saved.flush()
-    return saved
+def save(files):
+    """Copy the uploads to a temporary folder. Return the folder and the path of each file."""
+    folder = tempfile.TemporaryDirectory(prefix="upload-")
+    paths = {}
+    for number, file in enumerate(files):
+        paths[file.filename] = f"{folder.name}/{number}.csv"
+        with open(paths[file.filename], "wb") as saved:
+            shutil.copyfileobj(file.file, saved)
+    return folder, paths
 
 
 @app.post("/about")
-def about(file: UploadFile):
-    """Describe the cleaned file, without the LLM."""
-    check_file(file)
-    saved = save(file)
+def about(file: list[UploadFile]):
+    """Describe the cleaned files and how they connect, without the LLM."""
+    check_files(file)
+    folder, paths = save(file)
 
     def work(status):
-        with saved:
+        with folder:
             try:
-                data = load_file(saved.name, status)
-                result = describe_file(data.df, data.notes)
-                return {"result": {**result, "user_notes": read_notes(file.filename)}}
+                if len(paths) == 1:
+                    files, links = [load_file(*paths.values(), status)], []
+                else:
+                    tables = load_tables(paths, status)
+                    files, links = tables.files.values(), tables.describe_links()
+                described = [
+                    {"name": name, **describe_file(data.df, data.notes),
+                     "user_notes": read_notes(name)}
+                    for name, data in zip(paths, files)
+                ]
+                return {"result": {"files": described, "links": links}}
             except (OSError, ValueError) as error:
                 return {"error": f"Could not read the data file: {error}"}
 
@@ -101,7 +119,7 @@ def tidy(value):
 # does not block other requests.
 @app.post("/ask")
 def ask(
-    file: UploadFile,
+    file: list[UploadFile],
     question: Annotated[str, Form()] = "",
     choice: Annotated[str, Form()] = "",
 ):
@@ -111,14 +129,14 @@ def ask(
         raise HTTPException(400, "Type a question first.")
     if len(choice) > MAX_CHOICE:
         raise HTTPException(400, f"Keep your answer under {MAX_CHOICE} characters.")
-    check_file(file)
-
-    saved = save(file)
+    check_files(file)
+    folder, paths = save(file)
 
     def work(status):
-        with saved:
+        with folder:
             return {"result": answer_question(
-                question, saved.name, choice, status=status, user_notes=read_notes(file.filename)
+                question, *(paths.values() if len(paths) == 1 else [paths]), choice,
+                status=status, user_notes=read_all_notes(list(paths)),
             )}
 
     return send_steps(work)

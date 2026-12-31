@@ -43,6 +43,10 @@ def test_months_are_in_calendar_order_unless_ranked():
     assert [name for name, _ in table] == ["Mar", "Jan", "Feb"]
 
 
+def test_other_dollars_are_removed_whole():
+    assert drop_made_up_currency("Paid R$ 5 and $6", set()) == "Paid 5 and 6"
+
+
 def test_only_currencies_in_the_data_are_kept():
     text = "Delhi: $6,427, Revenue ($), -$5, $ 7, a $ sign"
     tidy = drop_made_up_currency(text, find_currencies("₹1,500"))

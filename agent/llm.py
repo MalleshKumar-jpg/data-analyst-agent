@@ -18,6 +18,7 @@ from groq import (
 
 from agent import reply_cache
 from agent.charts import MARKER, MAX_POINTS
+from agent.tables import MAX_EXAMPLES
 
 load_dotenv()
 
@@ -25,7 +26,7 @@ MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 MAX_ERROR = 1500  # characters
 MAX_EXAMPLE = 2500  # characters
 MAX_CALLS = 8
-MAX_WAIT = 30  # seconds
+MAX_WAIT = 60  # seconds
 
 CHART_CHOICES = ["none", *MAX_POINTS]
 
@@ -147,27 +148,51 @@ question says something different, follow the question.
 """
 
 
-def example_rows(df):
+SEVERAL_FILES = SYSTEM_PROMPT.replace(
+    "about a CSV file", "about several CSV files"
+).replace(
+    '- Read the data with pd.read_csv("/work/data.csv").',
+    "- Read only the files the question needs, with pd.read_csv and the paths in the message.",
+)
+
+
+def describe_tables(tables, question):
+    """Return the part of the message about the data, when there are several files."""
+    parts = []
+    for name, report in tables.reports(question).items():
+        df = tables.dfs[name]
+        examples, count = example_rows(df, MAX_EXAMPLES // len(tables.files))
+        dates = list(df.select_dtypes("datetime").columns)
+        parts.append(
+            f"File /work/{name}.csv\n{report}\nDate columns: {dates or 'none'}\n"
+            f"Example rows, only {count} of the {len(df)} rows:\n{examples}"
+        )
+    links = "\n".join(f"- {link}" for link in tables.describe_links(for_llm=True))
+    if links:
+        parts.append(f"How the files connect, found by comparing their real values:\n{links}")
+    else:
+        parts.append(
+            "No columns connect these files. Columns may look alike but mean different things, so "
+            "do not join them."
+        )
+    return "\n\n".join(parts) + "\n\n"
+
+
+def example_rows(df, limit=MAX_EXAMPLE):
     """Return the first rows as CSV text, and how many. Very long rows are left out."""
     for count in (3, 2, 1):
         rows = df.head(count)
         text = rows.to_csv(index=False)
-        if len(text) <= MAX_EXAMPLE:
+        if len(text) <= limit:
             return text, len(rows)
     return "", 0
 
 
-def ask_llm(
-    question, df, report, attempts=(), choice="", can_ask=False, assumed="", status=no_status,
-    user_notes="",
-):
-    """Get pandas code from the LLM, or a question for the user if can_ask is on.
-
-    If assumed is given, the LLM can only reply with a question.
-    """
+def describe_one(question, df, report):
+    """Return the message about one file and the question."""
     date_columns = list(df.select_dtypes("datetime").columns)
     examples, count = example_rows(df)
-    prompt = f"""Report on every row of the file:
+    return f"""Report on every row of the file:
 {report}
 
 Date columns: {date_columns or "none"}
@@ -175,6 +200,19 @@ Date columns: {date_columns or "none"}
 Example rows, only {count} of the {len(df)} rows in the file:
 {examples}
 Question: {question}"""
+
+
+def ask_llm(
+    question, df, report, attempts=(), choice="", can_ask=False, assumed="", status=no_status,
+    user_notes="", tables=None,
+):
+    """Get pandas code from the LLM, or a question for the user if can_ask is on.
+
+    If assumed is given, the LLM can only reply with a question. tables replaces df when there
+    are several files, and report then describes them all.
+    """
+    rules = SEVERAL_FILES if tables else SYSTEM_PROMPT
+    prompt = f"{report}Question: {question}" if tables else describe_one(question, df, report)
     if user_notes:
         prompt = NOTES.format(notes=user_notes) + prompt
     if choice:
@@ -182,13 +220,13 @@ Question: {question}"""
 
     if assumed:
         prompt += f"\nOne way to read it: {assumed}"
-        instructions = SYSTEM_PROMPT + MUST_ASK_FIELDS
+        instructions = rules + MUST_ASK_FIELDS
         fields = ["question", "options"]
     elif can_ask:
-        instructions = SYSTEM_PROMPT + CODE_FIELDS + ASK_FIELDS
+        instructions = rules + CODE_FIELDS + ASK_FIELDS
         fields = ["cannot_answer", "question", "options", "assumption", "chart", "code"]
     else:
-        instructions = SYSTEM_PROMPT + CODE_FIELDS
+        instructions = rules + CODE_FIELDS
         fields = ["cannot_answer", "assumption", "chart", "code"]
 
     messages = [

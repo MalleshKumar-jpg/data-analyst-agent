@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 from agent.agent import answer_question
-from agent.user_notes import MAX_NOTES, notes_path, read_notes, save_notes
+from agent.user_notes import MAX_NOTES, notes_path, read_all_notes, read_notes, save_notes
 
 CHARTS = Path(__file__).parent / "charts"
 
@@ -49,6 +49,15 @@ def get_notes(file_path):
             print(f"That is {len(notes):,} characters. The limit is {MAX_NOTES:,}.")
 
 
+def get_files(typed):
+    """Return one path, or a dict of names and paths if several are given with commas."""
+    paths = [part.strip() for part in typed.split(",") if part.strip()]
+    if Path(typed).is_file() or len(paths) < 2:
+        return typed
+    # The full path is the name, so files in different folders cannot be mixed up.
+    return {path: path for path in paths}
+
+
 def save_chart(chart):
     """Save the image under a name such as 2026-12-29-185549-monthly-revenue.png."""
     CHARTS.mkdir(exist_ok=True)
@@ -59,8 +68,15 @@ def save_chart(chart):
 
 
 def main():
-    file_path = input("Data file: ").strip()
-    notes = get_notes(file_path) if Path(file_path).is_file() else ""
+    file_path = get_files(input("Data file (or several, with commas between them): ").strip())
+    if isinstance(file_path, dict):
+        for path in file_path:
+            if Path(path).is_file():
+                print(f"\n{path}")
+                get_notes(path)
+        notes = read_all_notes(list(file_path))
+    else:
+        notes = get_notes(file_path) if Path(file_path).is_file() else ""
     question = input("\nYour question: ").strip()
 
     print()
@@ -82,6 +98,11 @@ def main():
         print("\nWhat the data looks like:\n")
         print(result["report"])
 
+    if result["links"]:
+        print("\nHow the files connect:\n")
+        for link in result["links"]:
+            print("-", link)
+
     for number, attempt in enumerate(result["attempts"], start=1):
         print(f"\nAttempt {number}:\n")
         print(attempt["code"])
@@ -98,8 +119,11 @@ def main():
             print("\nNote:", result["counted"])
         if result["part_months"]:
             print("\nNote:", result["part_months"])
-        if result["cut"]:
-            print("\nNote:", result["cut"])
+        for name in ("cut", "unmatched"):
+            if result[name]:
+                print("\nNote:", result[name])
+        if result["join_problem"]:
+            print("\nCheck this answer:", result["join_problem"])
         print("\nAnswer:\n")
         print(result["output"])
         if result["chart"]:

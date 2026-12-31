@@ -109,6 +109,17 @@ def test_a_bad_chart_does_not_lose_the_answer(run, monkeypatch):
     assert result["chart"] is None and "could not be drawn" in result["chart_note"]
 
 
+def test_a_blank_answer_is_sent_back_once(run, monkeypatch):
+    printed = [{"ok": True, "output": f"The top customer is {name}.", "error": ""}
+               for name in ("NaN", "Nancy", "nan", "nan")]
+    monkeypatch.setattr(agent, "run_in_sandbox", lambda code, path: printed.pop(0))
+    result, _, left = run(CODE, CODE)
+    assert result["output"] == "The top customer is Nancy." and left == 0
+    assert "blank value as NaN" in result["attempts"][0]["error"]
+    result, _, _ = run(CODE, CODE)
+    assert result["ok"] and len(result["attempts"]) == 2
+
+
 @pytest.mark.parametrize("choice, printed, drawn, note", [
     ("none", '{"x": ["a"], "y": [1]}', False, ""),
     ("bar", '{"x": ["a"], "y": [1]}', True, ""),

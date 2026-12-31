@@ -30,19 +30,45 @@ new IntersectionObserver(([entry]) => {
 // The file
 
 const MAX_FILE_SIZE = 100 * 1024 * 1024;
+const MAX_FILES = 5;
+let chosen = []; // the files that the next question is about
 
 function isCsv(file) {
   return file.name.toLowerCase().endsWith(".csv");
 }
 
+function namesOf(files) {
+  return files.map((file) => file.name).join(", ");
+}
+
+function findProblem(files) {
+  if (files.length > MAX_FILES) return `Choose up to ${MAX_FILES} files at a time.`;
+  if (!files.every(isCsv)) return "Only CSV files are supported.";
+  if (new Set(files.map((file) => file.name)).size < files.length) {
+    return "Two of the files have the same name.";
+  }
+  if (files.reduce((sum, file) => sum + file.size, 0) > MAX_FILE_SIZE) {
+    return files.length > 1 ? "Together, the files are larger than 100 MB."
+      : "The file is larger than 100 MB.";
+  }
+  return "";
+}
+
+function toForm(files) {
+  const data = new FormData();
+  for (const file of files) data.append("file", file);
+  return data;
+}
+
 // Notes are saved a moment after typing stops, and before a question is sent.
 const MAX_NOTES = 1000;
-let saveNotesNow = async () => {};
+let noteSavers = []; // one for each file
+const saveNotesNow = () => Promise.all(noteSavers.map((save) => save()));
 
-function addNotes(file, saved) {
-  const box = add(about, "div", "", "notes");
+function addNotes(parent, name, saved) {
+  const box = add(parent, "div", "", "notes");
   const title = add(box, "h3", "Notes about this data");
-  title.id = "notes-title";
+  title.id = `notes-title-${noteSavers.length}`;
   const hint = saved
     ? "You saved these for a file with this name. They are sent to the AI with each question."
     : "Write what the file itself does not say. Notes are sent to the AI with each question.";
@@ -68,7 +94,7 @@ function addNotes(file, saved) {
       const response = await fetch("/notes", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ file_name: file.name, notes }),
+        body: JSON.stringify({ file_name: name, notes }),
         keepalive: true,
       });
       if (!response.ok) throw new Error();
@@ -95,57 +121,101 @@ function addNotes(file, saved) {
   });
   input.addEventListener("blur", save);
   showCount();
-  saveNotesNow = save;
+  noteSavers.push(save);
 }
 addEventListener("pagehide", () => saveNotesNow());
 
-async function showFile() {
+async function showFiles(files) {
   saveNotesNow();
-  saveNotesNow = async () => {};
-  const file = fileInput.files[0];
-  errorText.textContent = "";
+  noteSavers = [];
+  chosen = files;
+  errorText.textContent = findProblem(files);
   about.hidden = true;
   about.replaceChildren();
   updateCleaningLinks("");
-  drop.classList.toggle("chosen", Boolean(file));
-  fileName.textContent = file ? file.name : "Choose a CSV file";
-  fileHint.textContent = file ? "Choose or drop another" : "or drop it here, up to 100 MB";
-  if (!file) return;
-  if (!isCsv(file)) {
-    errorText.textContent = "Only CSV files are supported.";
-    return;
-  }
-  if (file.size > MAX_FILE_SIZE) {
-    errorText.textContent = "The file is larger than 100 MB.";
+  drop.classList.toggle("chosen", files.length > 0);
+  fileName.textContent = files.length ? namesOf(files) : "Choose CSV files";
+  const hint = files.length ? "Choose or drop others" : "or drop them here, up to 5 files and 100 MB";
+  fileHint.textContent = hint;
+  if (!files.length) return;
+  if (errorText.textContent) {
+    addFileList(files);
     return;
   }
 
   const showStatus = (text) => {
-    if (fileInput.files[0] === file) fileHint.textContent = text;
+    if (chosen === files) fileHint.textContent = text;
   };
-  showStatus("Reading the file...");
-  const data = new FormData();
-  data.append("file", file);
+  showStatus(files.length > 1 ? "Reading the files..." : "Reading the file...");
   try {
-    const response = await fetch("/about", { method: "POST", body: data });
+    const response = await fetch("/about", { method: "POST", body: toForm(files) });
     const last = response.ok
       ? await readLines(response, showStatus)
       : { error: String((await response.json()).detail) };
-    if (fileInput.files[0] !== file) return; // another file was chosen meanwhile
-    if (last.result) showAbout(file, last.result);
-    else errorText.textContent = last.error;
+    if (chosen !== files) return; // other files were chosen meanwhile
+    if (last.result) showAbout(files, last.result);
+    else {
+      errorText.textContent = last.error;
+      addFileList(files);
+    }
   } catch {
-    if (fileInput.files[0] !== file) return;
+    if (chosen !== files) return;
     errorText.textContent = "Could not reach the server. Check that it is still running.";
   }
-  showStatus("Choose or drop another");
+  showStatus(hint);
 }
 
-function showAbout(file, details) {
+// Files can be added one by one, or taken out again.
+function addFileList(files) {
   about.hidden = false;
-  add(about, "p", "About this file", "muted small");
-  add(about, "h2", file.name);
-  const facts = add(about, "dl", "", "facts");
+  const list = add(about, "div", "", "file-list");
+  for (const file of files.length > 1 ? files : []) {
+    const item = add(list, "span", file.name, "file-chip");
+    const remove = add(item, "button", "\u00d7", "icon");
+    remove.type = "button";
+    remove.setAttribute("aria-label", `Take out ${file.name}`);
+    remove.addEventListener("click", () => showFiles(files.filter((other) => other !== file)));
+  }
+  if (files.length >= MAX_FILES) return;
+  const more = add(list, "button", "Add another file", "small");
+  more.type = "button";
+  const input = add(list, "input");
+  input.type = "file";
+  input.accept = ".csv";
+  input.multiple = true;
+  input.hidden = true;
+  more.addEventListener("click", () => input.click());
+  input.addEventListener("change", () => {
+    if (input.files.length) showFiles([...files, ...input.files]);
+  });
+}
+
+function showAbout(files, details) {
+  const several = files.length > 1;
+  about.hidden = false;
+  add(about, "p", several ? "About these files" : "About this file", "muted small");
+  add(about, "h2", several ? `${files.length} files` : files[0].name);
+  addFileList(files);
+  if (several) {
+    const links = add(about, "div", "", "links");
+    add(links, "h3", "How the files connect");
+    for (const link of details.links) add(links, "p", link);
+    if (details.links.length) {
+      add(links, "p", "Found by comparing the values in your files.", "muted small");
+    } else {
+      add(links, "p", "No matching columns were found, so questions can only use one file at a time.");
+    }
+    const views = details.files.map((file) => [file.name, (view) => describeFile(view, file)]);
+    addTabs(about, about, views);
+  } else {
+    describeFile(about, details.files[0]);
+  }
+  updateCleaningLinks(namesOf(files));
+  fadeUp(about);
+}
+
+function describeFile(parent, details) {
+  const facts = add(parent, "dl", "", "facts");
   const fact = (name, value) => {
     const pair = add(facts, "div");
     add(pair, "dt", name);
@@ -157,10 +227,10 @@ function showAbout(file, details) {
     fact(dates.column, dates.first === dates.last ? dates.first : `${dates.first} to ${dates.last}`);
   }
 
-  addNotes(file, details.user_notes);
+  addNotes(parent, details.name, details.user_notes);
 
   if (details.counted.length || details.notes.length) {
-    const cleaning = add(about, "div", "", "cleaning");
+    const cleaning = add(parent, "div", "", "cleaning");
     add(cleaning, "h3", "What was cleaned");
     add(cleaning, "p", "This was done in a copy. Your file is not changed.", "muted small");
     const counts = add(cleaning, "div", "", "counts");
@@ -170,9 +240,8 @@ function showAbout(file, details) {
       add(item, "span", label);
     }
     for (const note of details.notes) add(cleaning, "p", note, "muted small");
-    updateCleaningLinks(file.name);
   }
-  const rows = addFold(about, "First rows after cleaning");
+  const rows = addFold(parent, "First rows after cleaning");
   const table = add(addScroll(rows, "First rows"), "table", "", "wide");
   const head = table.createTHead().insertRow();
   for (const name of details.columns) add(head, "th", name).scope = "col";
@@ -181,7 +250,6 @@ function showAbout(file, details) {
     const row = body.insertRow();
     for (const value of values) add(row, "td", value);
   }
-  fadeUp(about);
 }
 
 // An answer links to the cleaning notes only while they are about the same file.
@@ -204,10 +272,12 @@ document.addEventListener("drop", (event) => {
   dragDepth = 0;
   drop.classList.remove("over");
   if (!form.contains(event.target) || !event.dataTransfer.files.length) return;
-  fileInput.files = event.dataTransfer.files;
-  showFile();
+  showFiles([...event.dataTransfer.files]);
 });
-fileInput.addEventListener("change", showFile);
+fileInput.addEventListener("change", () => {
+  if (fileInput.files.length) showFiles([...fileInput.files]);
+  fileInput.value = ""; // so that the same file can be chosen again
+});
 
 // Small parts used in several places
 
@@ -248,14 +318,14 @@ function rearrange(change) {
   }
 }
 
-function addCard(file, question) {
+function addCard(files, question) {
   const card = document.createElement("article");
   card.className = "card open";
   const lead = add(card, "div", "", "lead");
   const top = add(lead, "div", "", "top");
   const asked = add(top, "p", "", "asked");
   add(asked, "span", question).hidden = true;
-  add(asked, "span", file.name);
+  add(asked, "span", namesOf(files));
   const toggle = add(top, "button", "", "icon toggle");
   toggle.type = "button";
   toggle.setAttribute("aria-label", `Details: ${question}`);
@@ -353,9 +423,9 @@ async function readLines(response, showStatus) {
   }
 }
 
-function addStages(body) {
+function addStages(body, files) {
   const list = add(body, "ul", "", "stages");
-  let current = add(list, "li", "Sending the file...");
+  let current = add(list, "li", files.length > 1 ? "Sending the files..." : "Sending the file...");
   return (text) => {
     if (text.startsWith("Cleaning") && current.textContent.startsWith("Cleaning")) {
       current.textContent = text;
@@ -375,12 +445,11 @@ function setBusy(busy) {
   setHillsBusy(busy);
 }
 
-async function ask(parts, file, question, choice) {
+async function ask(parts, files, question, choice) {
   const { card, body } = parts;
   let showStatus;
-  fill(body, () => { showStatus = addStages(body); });
-  const data = new FormData();
-  data.append("file", file);
+  fill(body, () => { showStatus = addStages(body, files); });
+  const data = toForm(files);
   data.append("question", question);
   data.append("choice", choice);
 
@@ -397,7 +466,7 @@ async function ask(parts, file, question, choice) {
     setBusy(false);
   }
   const filled = fill(body, () => {
-    if (last.result) showResult(parts, last.result, file, question, choice);
+    if (last.result) showResult(parts, last.result, files, question, choice);
     else showLead(parts, { main: "No answer", detail: last.error, kind: "problem" });
   });
   body.classList.toggle("empty", !body.children.length);
@@ -410,17 +479,17 @@ async function ask(parts, file, question, choice) {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const file = fileInput.files[0];
+  const files = chosen;
   const question = questionInput.value.trim();
   errorText.textContent = "";
   if (askButton.disabled) return;
-  if (!file) errorText.textContent = "Choose a data file first.";
-  else if (!isCsv(file)) errorText.textContent = "Only CSV files are supported.";
+  if (!files.length) errorText.textContent = "Choose a data file first.";
+  else if (findProblem(files)) errorText.textContent = findProblem(files);
   else if (!question) errorText.textContent = "Type a question first.";
   else {
-    const parts = addCard(file, question);
+    const parts = addCard(files, question);
     questionInput.value = "";
-    ask(parts, file, question, "");
+    ask(parts, files, question, "");
   }
 });
 
@@ -446,10 +515,10 @@ function showLead(parts, { main, detail = "", kind = "sentence", labels = [] }) 
   for (const text of labels) add(row, "p", text);
 }
 
-function showResult(parts, result, file, question, choice) {
+function showResult(parts, result, files, question, choice) {
   if (result.options.length) {
     showLead(parts, { main: result.question });
-    showOptions(parts, result, file, question);
+    showOptions(parts, result, files, question);
     return;
   }
   const labels = [];
@@ -458,6 +527,7 @@ function showResult(parts, result, file, question, choice) {
   if (result.counted) labels.push(result.counted);
   if (result.part_months) labels.push(result.part_months);
   if (result.cut) labels.push(result.cut);
+  if (result.unmatched) labels.push(result.unmatched);
   if (result.user_notes) labels.push("Used your notes");
 
   if (result.cannot_answer) {
@@ -469,12 +539,15 @@ function showResult(parts, result, file, question, choice) {
     const main = limit ? "Groq's limit is used up" : "No answer";
     showLead(parts, { main, detail: result.error, kind: "problem", labels });
   }
-  showViews(parts.body, result, file);
+  if (result.join_problem) {
+    add(parts.body, "p", `Check this answer. ${result.join_problem}.`, "warning");
+  }
+  showViews(parts.body, result, files);
 }
 
-function showOptions(parts, result, file, question) {
+function showOptions(parts, result, files, question) {
   // Only one question can run at a time.
-  const choose = (choice) => { if (!askButton.disabled) ask(parts, file, question, choice); };
+  const choose = (choice) => { if (!askButton.disabled) ask(parts, files, question, choice); };
   const options = add(parts.body, "div", "", "options");
   for (const option of result.options) {
     const button = add(options, "button", option);
@@ -497,21 +570,29 @@ function showOptions(parts, result, file, question) {
 let viewCount = 0; // gives each view its own id
 
 // Show the chart, the table or the working, one at a time.
-function showViews(body, result, file) {
+function showViews(body, result, files) {
   const views = [];
   if (result.chart) views.push(["Chart", (view) => buildChart(view, result.chart)]);
   if (result.table.length) views.push(["Table", (view) => buildTable(view, result)]);
   if (result.chart_note) add(body, "p", result.chart_note, "muted small");
   if (!views.length) {
-    if (result.attempts.length || result.user_notes) buildWorking(addFold(body, "How it was worked out"), result, file);
+    if (result.attempts.length || result.user_notes) buildWorking(addFold(body, "How it was worked out"), result, files);
     return;
   }
-  views.push(["How it was worked out", (view) => buildWorking(view, result, file)]);
+  views.push(["How it was worked out", (view) => buildWorking(view, result, files)]);
 
   const bar = add(body, "div", "", "view-bar");
+  let download;
+  addTabs(bar, body, views, (number) => {
+    if (download) download.hidden = number !== 0;
+  });
+  if (result.chart) download = addDownload(bar, result.chart);
+}
+
+// Add a row of buttons to bar that show one view at a time in body.
+function addTabs(bar, body, views, onChoose = () => {}) {
   const switcher = add(bar, "div", "", "switch");
   switcher.setAttribute("role", "tablist");
-  const download = result.chart && addDownload(bar, result.chart);
   const stage = add(body, "div", "", "stage");
   const tabs = [];
   const panels = [];
@@ -523,7 +604,7 @@ function showViews(body, result, file) {
       tab.tabIndex = i === number ? 0 : -1;
       panels[i].hidden = i !== number;
     });
-    if (download) download.hidden = number !== 0;
+    onChoose(number);
     if (!old) return;
     grow(stage, old);
     animate(panels[number], [{ opacity: 0 }, { opacity: 1 }], 300);
@@ -589,7 +670,7 @@ function buildTable(view, result) {
   }
 }
 
-function buildWorking(view, result, file) {
+function buildWorking(view, result, files) {
   // The top of the card may show numbers instead of the sentence, so it is kept here.
   const lines = result.output.split("\n");
   const sentence = lines.slice(0, lines.length - result.table.length).join("\n");
@@ -606,11 +687,16 @@ function buildWorking(view, result, file) {
     add(part, "p", "These were sent to the AI with this question.", "muted small");
     add(part, "p", result.user_notes, "sent-notes");
   }
+  if (result.links?.length) {
+    const part = add(view, "section");
+    add(part, "h3", "How the files connect");
+    for (const link of result.links) add(part, "p", link);
+  }
   if (result.notes.length) {
-    const link = add(view, "a", "The file was cleaned first. See what was changed.", "cleaning-link");
+    const link = add(view, "a", "The data was cleaned first. See what was changed.", "cleaning-link");
     link.href = "#about";
-    link.dataset.file = file.name;
-    link.hidden = about.hidden || fileInput.files[0]?.name !== file.name;
+    link.dataset.file = namesOf(files);
+    link.hidden = about.hidden || namesOf(chosen) !== namesOf(files);
   }
   result.attempts.forEach((attempt, index) => {
     const status = attempt.ok ? "Ran without errors"

@@ -44,6 +44,7 @@ def drop_made_up_currency(text, known):
     for sign, words in CURRENCIES.items():
         if sign in known:
             continue
+        sign = sign.replace("(?:US)?", r"(?:\b[A-Z]{1,2})?")  # such as R$ and US$
         text = re.sub(rf" ?\({sign}\)|{sign} ?(?=-?\d)", "", text)
         text = re.sub(
             rf" ?\((?:in )?(?:{words})\)|,? in (?:{words})(?!\w)|\b(?:{words}) ?(?=-?\d)"

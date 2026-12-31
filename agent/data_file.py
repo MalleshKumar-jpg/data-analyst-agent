@@ -8,8 +8,15 @@ from typing import Any
 import pandas as pd
 
 from agent.answers import find_currencies
-from agent.clean_data import clean_data, plain
-from agent.inspect_data import describe_columns, describe_top, write_report
+from agent.clean_data import clean_data, is_code, keep_codes, plain
+from agent.inspect_data import (
+    MAX_REPORT,
+    describe_columns,
+    describe_long_id,
+    describe_top,
+    is_long_id,
+    write_report,
+)
 
 
 @dataclass
@@ -18,37 +25,72 @@ class DataFile:
     notes: list
     top: str
     columns: list  # a long, a brief and a very short description of each column
+    long_ids: dict  # a short description of each column of random IDs, by its position
+    codes: list  # the columns of whole numbers to keep as text, such as 01151
     currencies: set
     copy: Any  # a temporary CSV of the cleaned data, deleted when nothing uses it any more
 
-    def report(self, question=""):
-        return write_report(self.top, self.columns, question)
+    def report(self, question="", limit=MAX_REPORT):
+        return write_report(self.top, self.columns, question, limit)
+
+    def short_report(self, question="", limit=MAX_REPORT):
+        """The same without the patterns of random IDs, which take space and say little."""
+        columns = [
+            [self.long_ids[number]] * 2 + texts[2:] if number in self.long_ids else texts
+            for number, texts in enumerate(self.columns)
+        ]
+        return write_report(self.top, columns, question, limit)
 
 
-last = {"key": None, "file": None}  # only one file is kept, as they can be big
+FEW_VALUES = 50
+MIN_SHARE = 0.05  # of the different values, when there are many
+
+
+def find_common_currencies(values):
+    """A few comments that mention a price do not say what currency the data is in."""
+    found = find_currencies("\n".join(values))
+    if len(values) <= FEW_VALUES:
+        return found
+    signs = [sign for value in values for sign in find_currencies(value)] if found else []
+    return {sign for sign in found if signs.count(sign) >= MIN_SHARE * len(values)}
+
+
+kept = {}  # the files of the last question only, as they can be big
 lock = threading.Lock()
 
 
 def load_file(path, status=lambda text: None):
     """Return the cleaned file. The file itself is only read, never changed."""
-    with open(path, "rb") as file:
-        # The key comes from the contents, so a changed file is always read again.
-        key = hashlib.file_digest(file, "sha256").hexdigest()
+    return load_files([path], status)[0]
+
+
+def load_files(paths, status=lambda text: None):
+    keys = []
+    for path in paths:
+        with open(path, "rb") as file:
+            # The key comes from the contents, so a changed file is always read again.
+            keys.append(hashlib.file_digest(file, "sha256").hexdigest())
     with lock:  # a question can arrive while the same file is still being cleaned
-        if last["key"] != key:
-            last.update(key=None, file=None)
-            last.update(file=read_file(path, status), key=key)
-        return last["file"]
+        for key in set(kept) - set(keys):
+            del kept[key]
+        for key, path in zip(keys, paths):
+            if key not in kept:
+                kept[key] = read_file(path, status)
+        return [kept[key] for key in keys]
 
 
 def read_file(path, status):
     # low_memory reads a big file in parts, which can mix numbers and text in one column.
-    raw = pd.read_csv(path, low_memory=False)
-    texts = [text for name in raw.select_dtypes("str") for text in raw[name].dropna().unique()]
-    currencies = find_currencies("\n".join([*map(plain, raw.columns), *texts]))
+    raw, code_notes = keep_codes(pd.read_csv(path, low_memory=False), path)
+    currencies = find_currencies("\n".join(map(plain, raw.columns)))
+    for name in raw.select_dtypes("str"):
+        currencies |= find_common_currencies(raw[name].dropna().unique())
     df, notes = clean_data(raw, status)
+    notes = code_notes + notes
+    codes = [str(name) for name in df.select_dtypes("str") if is_code(df[name])]
     top, columns = describe_top(df), describe_columns(df)
     write_report(top, columns)  # stops here if the file has too many columns
     copy = tempfile.NamedTemporaryFile(prefix="clean-", suffix=".csv")
     df.to_csv(copy.name, index=False)
-    return DataFile(df, notes, top, columns, currencies, copy)
+    long_ids = {n: describe_long_id(df[name]) for n, name in enumerate(df) if is_long_id(df[name])}
+    return DataFile(df, notes, top, columns, long_ids, codes, currencies, copy)

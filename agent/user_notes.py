@@ -25,6 +25,14 @@ def read_notes(file_name):
         return ""
 
 
+def read_all_notes(file_names):
+    """Return the notes about one file as they are, or about several with their file names."""
+    if len(file_names) == 1:
+        return read_notes(file_names[0])
+    notes = [(name, read_notes(name)) for name in file_names]
+    return "\n".join(f"{name}: {text}" for name, text in notes if text)
+
+
 def save_notes(file_name, text):
     text = text.strip()
     if len(text) > MAX_NOTES:

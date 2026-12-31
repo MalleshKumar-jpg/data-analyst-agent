@@ -1,10 +1,13 @@
 import re
 
+import pandas as pd
+
 MAX_VALUES = 12
 MAX_VALUE = 80  # characters
 MAX_SHAPES = 5
 MAX_REPORT = 6000  # characters
 MAX_LIST = 90  # characters
+LONG_ID = 16  # characters
 
 
 def shape(value):
@@ -76,6 +79,26 @@ def describe_briefly(column):
     return [*lines, f"  values: {listed}"]
 
 
+def is_long_id(column):
+    """True for long random IDs, such as 00010242fe8c5a6d1ba2dd792cb16214."""
+    values = column.dropna()
+    if values.empty or not pd.api.types.is_string_dtype(values):
+        return False
+    first = str(values.iloc[0])
+    if len(first) < LONG_ID or not (values.str.len() == len(first)).all():
+        return False
+    return bool(values.str.fullmatch(r"(?=.*\d)[\w-]+").all())
+
+
+def describe_long_id(column):
+    values = column.dropna()
+    return (
+        f"Column {column.name!r}: {column.dtype}, {column.isna().sum()} blank, "
+        f"{values.nunique()} different values\n"
+        f"  random IDs of {len(values.iloc[0])} characters, such as {values.iloc[0]!r}"
+    )
+
+
 def name_and_type(column):
     return [f"Column {column.name!r}: {column.dtype}"]
 
@@ -110,29 +133,29 @@ def closest_first(columns, question):
     return sorted(range(len(columns)), key=score, reverse=True)
 
 
-def write_report(top, columns, question=""):
+def write_report(top, columns, question="", limit=MAX_REPORT):
     """Join the descriptions. If they are too long, the question decides which stay long.
 
     Every column keeps at least its name and type.
     """
     report = "\n".join([top, *(full for full, _, _ in columns)])
-    if len(report) <= MAX_REPORT:
+    if len(report) <= limit:
         return report
 
     chosen = [brief for _, brief, _ in columns]
-    if len("\n".join([top, *chosen])) > MAX_REPORT:
+    if len("\n".join([top, *chosen])) > limit:
         chosen = [shortest for _, _, shortest in columns]
         top += (
             "\nSome columns only show their type, as the file is wide. Do not guess their values."
         )
     length = len("\n".join([top, *chosen]))
     # Names and types alone may be longer, up to what fits in Groq's limit for one minute.
-    if length > 2 * MAX_REPORT:
+    if length > 2 * limit:
         raise ValueError(f"it has too many columns ({len(columns)}) to describe to the LLM.")
     for number in closest_first(columns, question):
         for text in columns[number][:2]:
             extra = len(text) - len(chosen[number])
-            if extra > 0 and length + extra <= MAX_REPORT:
+            if extra > 0 and length + extra <= limit:
                 chosen[number] = text
                 length += extra
                 break

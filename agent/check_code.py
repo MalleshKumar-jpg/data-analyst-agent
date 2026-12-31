@@ -37,7 +37,7 @@ CONVERSIONS = {
 TEXT_METHODS = {"to_string", "to_csv", "to_json", "to_markdown", "to_html", "to_latex"}
 
 
-def check_code(code):
+def check_code(code, files=(DATA_FILE,)):
     """Return why the code is refused, or "" if it may run. Raises SyntaxError."""
     try:
         nodes = list(ast.walk(ast.parse(code, "/work/code.py")))
@@ -45,21 +45,21 @@ def check_code(code):
         return "it is too complicated to check."
 
     # Methods that are only allowed when called in a certain way.
-    paths = data_file_names(nodes)
+    paths = data_file_names(nodes, files)
     good_calls = {
         id(node.func) for node in nodes
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
-        and is_good_call(node, paths)
+        and is_good_call(node, paths, files)
     }
     for node in nodes:
-        reason = check_node(node, good_calls)
+        reason = check_node(node, good_calls, files)
         if reason:
             return f"{reason} (line {getattr(node, 'lineno', 1)})."
     return ""
 
 
-def data_file_names(nodes):
-    """Names that are set once, to the data file, and never used for anything else."""
+def data_file_names(nodes, files):
+    """Names that are set once, to a data file, and never used for anything else."""
     set_names = []
     for node in nodes:
         if isinstance(node, ast.Name) and not isinstance(node.ctx, ast.Load):
@@ -70,17 +70,17 @@ def data_file_names(nodes):
     return {
         node.targets[0].id for node in nodes
         if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
-        and isinstance(node.value, ast.Constant) and node.value.value == DATA_FILE
+        and isinstance(node.value, ast.Constant) and node.value.value in files
         and set_names.count(node.targets[0].id) == 1
     }
 
 
-def is_good_call(call, paths):
+def is_good_call(call, paths, files):
     name = call.func.attr
     first = call.args[0] if call.args else None
     text = first.value if isinstance(first, ast.Constant) else None
     if name == "read_csv":
-        return text == DATA_FILE or (isinstance(first, ast.Name) and first.id in paths)
+        return text in files or (isinstance(first, ast.Name) and first.id in paths)
     if name == "query":
         return isinstance(text, str) and "(" not in text and "__" not in text
     if name in TEXT_METHODS:
@@ -89,7 +89,7 @@ def is_good_call(call, paths):
     return False
 
 
-def check_node(node, good_calls):
+def check_node(node, good_calls, files):
     if isinstance(node, ast.Import):
         for item in node.names:
             reason = check_import(item.name)
@@ -108,7 +108,8 @@ def check_node(node, good_calls):
     elif isinstance(node, ast.Attribute):
         if not is_plain_name(node.attr) and id(node) not in good_calls:
             if node.attr == "read_csv":
-                return f'it uses read_csv for something other than "{DATA_FILE}"'
+                names = " or ".join(f'"{file}"' for file in files)
+                return f'it uses read_csv for something other than {names}'
             if node.attr in TEXT_METHODS:
                 return f"it uses {node.attr} in a way that could write a file"
             return f"it uses .{node.attr}"

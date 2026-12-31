@@ -10,3 +10,4 @@ samples/
 .DS_Store
 data/online_retail.csv
 notes/
+data/shop/

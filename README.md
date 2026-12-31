@@ -1,13 +1,13 @@
 # Data Analyst Agent
 
-Ask a question about a CSV file in plain English. An LLM writes pandas code to answer it, the code runs in a locked Docker container, and if it fails the agent reads the error and tries again. When a chart would help, it draws one. It works in the terminal or on a web page made for laptops.
+Ask a question about one or more CSV files in plain English. An LLM writes pandas code to answer it, the code runs in a locked Docker container, and if it fails the agent reads the error and tries again. When a chart would help, it draws one. It works in the terminal or on a web page made for laptops.
 
 ![The page after answering a question about a real shop's sales in 2011](docs/page.png)
 
 ## How it works
 
-1. Pick a CSV file and ask a question.
-2. The agent cleans a copy of the data and writes a short report about it. The original file is never changed.
+1. Pick up to 5 CSV files and ask a question.
+2. The agent cleans a copy of the data and writes a short report about it. With several files, it also finds how they connect. The original files are never changed.
 3. The LLM gets the question and the report. It replies with code, with one question for you if yours is vague, or with a reason the data can't answer it.
 4. The code is checked for things it should not do, such as opening other files. Then it runs in a new Docker container. If either step fails, the error goes back to the LLM.
 5. The LLM also decides whether a chart would help: bar, line, pie, scatter or none. The program checks the numbers and draws it.
@@ -21,10 +21,13 @@ flowchart LR
     Agent -- "answer, or a question" --> UI
     Agent --> Clean["Clean a copy<br/>clean_data.py"]
     Clean --> Report["Describe the data<br/>inspect_data.py"]
+    Report --> Links["Find how files connect<br/>tables.py, links.py"]
     Agent <--> LLM["Groq API<br/>llm.py"]
     Agent -- "code" --> Check["Safety check<br/>check_code.py"]
     Check -- "code + cleaned copy" --> Box["Docker container<br/>sandbox.py"]
     Box -- "output or error" --> Agent
+    Box -- "every join" --> Joins["Check the joins<br/>run_joins.py, joins.py"]
+    Joins -- "rows counted twice or lost" --> Agent
     Agent --> Charts["Tidy the answer, draw the chart<br/>answers.py, summary.py, charts.py"]
 ```
 
@@ -97,7 +100,7 @@ The data can't answer this: The data does not contain a profit column.
 
 **The code runs in Docker because a check can miss things.** `agent/check_code.py` refuses code that imports other modules, opens other files or writes anything, but hidden tricks can get past it. Docker is the real protection. Each run gets a new container with no network, a read-only file system, 512 MB of memory, 1 CPU and 10 seconds.
 
-**Cleaning is done in code, not in the prompt.** With only a prompt, the model missed repeated rows, mixed date formats and prices stored as text, and gave confident wrong answers. Now `agent/clean_data.py` fixes these the same way every time. If a date could be day first or month first, it is left alone and reported.
+**Cleaning is done in code, not in the prompt.** With only a prompt, the model missed repeated rows, mixed date formats and prices stored as text, and gave confident wrong answers. Now `agent/clean_data.py` fixes these the same way every time. If a date could be day first or month first, it is left alone and reported. Codes such as 01151 stay text, so they keep the 0 at the start.
 
 **It can ask or refuse, because otherwise it guesses.** The reply has to match a JSON schema, and Python checks that it has exactly one of: code, a question, or a reason it can't answer. Before this, it answered "what was the profit" with the revenue. The larger model still did, so profit questions are now checked in code too.
 
@@ -106,6 +109,8 @@ The data can't answer this: The data does not contain a profit column.
 **The LLM never draws the chart.** It picks the type and prints the numbers. `agent/charts.py` checks and draws them, so every chart looks the same, bars start at zero, and a line chart says so when its axis does not.
 
 **You can add notes about a file.** Some things are not in the data, such as "Invoices starting with C are cancelled". Notes are kept in `notes/`, one text file for each data file name, and are sent to the LLM with every question. The LLM can still misread them, so an answer only says that they were sent.
+
+**Joins between files are checked while the code runs.** `agent/links.py` finds how files connect by comparing their values, not only the column names. `agent/run_joins.py` then records every pandas join inside the sandbox. If a join repeats rows that are added up, or drops rows that differ, `agent/joins.py` sends that back to the LLM. If it is still there after that, the answer has a warning. This matters because a wrong join does not fail: on a real shop's data split into three tables, a careless one gave sales of 35.3 million instead of 18.9 million.
 
 ## Folders
 
@@ -119,7 +124,7 @@ The data can't answer this: The data does not contain a profit column.
 
 ## Tests and results
 
-`uv run pytest` runs 420 tests. They don't call the LLM or Docker.
+`uv run pytest` runs 505 tests. They don't call the LLM or Docker.
 
 `evals/eval_dev.py` asks 20 questions about three files, two of them messy on purpose. The right answers are worked out from the clean data and never sent to the LLM. Result on `openai/gpt-oss-20b`, 29 December 2026:
 
@@ -136,12 +141,14 @@ The data can't answer this: The data does not contain a profit column.
 - The marking only checks names and numbers. It once passed an answer in dollars for data in rupees, which is now fixed in the code.
 - `openai/gpt-oss-120b`, the default, has not been tried on these 20. On 8 new questions about a real shop's sales (1,044,848 rows of [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), CC BY 4.0, not in this repo), it got 6 right. It answered a profit question with the revenue (now stopped in code), and did not know that invoices starting with C are cancelled (a note now explains that).
 - We also tried a version that first asks the LLM what a question needs, without showing it the file, and is not used here. On the same 11 new questions, asked once each to `openai/gpt-oss-120b`, this version got all 11 right. That is easier than real work: 9 of the 11 used small, clean, made-up tables, and only 1 used the real shop file. The other got 9, refused 2 it could have answered, and needed twice as many requests. One expected answer was wrong and was corrected after the run. No question had a similar but wrong column, such as revenue for profit, so that is still to be tested.
+- On 10 questions that need two or three tables, with answers worked out in pandas and SQL first, `openai/gpt-oss-120b` got all 10 right. When one of them was asked again while the join check was being improved, it was wrong twice, then right with the final version. So this is not an independent score either.
 - The 20 questions in the table were used to improve the agent, so this is not an independent score. A separate final test is still to come.
 
 ## Limitations
 
-- One CSV file at a time, up to 100 MB on the web page. A real file with a million rows and 8 columns takes about 6 seconds to open, then 2 to 4 seconds for a question. It is cleaned once and reused until the file changes. A million rows with 32 columns needs more memory than the sandbox allows.
-- Nothing checks the method, so code that runs without errors can still give a wrong answer.
+- Up to 5 CSV files, 100 MB in total on the web page. A real file with a million rows and 8 columns takes about 6 seconds to open, then 2 to 4 seconds for a question. It is cleaned once and reused until the file changes. A million rows with 32 columns needs more memory than the sandbox allows.
+- The join check does not see everything. It can miss rows lost in unusual ways, and files that only connect through two columns together are not linked.
+- Apart from joins, nothing checks the method, so code that runs without errors can still give a wrong answer.
 - It doesn't notice every vague question.
 - It doesn't warn you about rows that are not what you expect, such as postage and bank charges in a list of sales.
 - If a file has no costs, `agent/missing_costs.py` says that profit can't be worked out. If you give the cost yourself, check the code: told that cost was 60% of the price, the LLM once forgot to multiply by the quantity.
@@ -151,10 +158,9 @@ The data can't answer this: The data does not contain a profit column.
 
 ## Planned for version 2
 
-1. Questions across several files, joined together
-2. Databases, not only CSV files
-3. Saved definitions, such as "revenue means delivered orders only"
-4. Breaking a big question into smaller steps
+1. Databases, not only CSV files
+2. Saved definitions, such as "revenue means delivered orders only"
+3. Breaking a big question into smaller steps
 
 ## Stack
 

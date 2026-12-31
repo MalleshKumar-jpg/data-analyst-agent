@@ -14,16 +14,16 @@
   <div class="intro">
     <p class="brand">CSV questions</p>
     <h1>Ask your data a question</h1>
-    <p>Choose a CSV file and type a question. The answer is worked out from your file.</p>
+    <p>Choose one or more CSV files and type a question. The answer is worked out from your files.</p>
   </div>
 
   <div id="form-place">
   <form id="form" class="ask-box">
     <div id="drop" class="drop">
-      <input type="file" id="file" accept=".csv">
+      <input type="file" id="file" accept=".csv" multiple>
       <label for="file">
-        <span id="file-name">Choose a CSV file</span>
-        <span class="muted" id="file-hint">or drop it here, up to 100 MB</span>
+        <span id="file-name">Choose CSV files</span>
+        <span class="muted" id="file-hint">or drop them here, up to 5 files and 100 MB</span>
       </label>
     </div>
     <div class="question-row">

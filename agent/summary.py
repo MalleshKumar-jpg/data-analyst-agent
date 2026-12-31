@@ -23,6 +23,11 @@ LEAVE_OUT = re.compile(
 YES_OR_NO_VALUES = {"yes", "no", "y", "n", "true", "false"}
 
 
+def as_list(df):
+    """One DataFrame, or a dict of several, as a list."""
+    return list(df.values()) if isinstance(df, dict) else [df]
+
+
 def summarise(question, output, table, chart, df):
     """Return the main point, a smaller line under it, and what kind of point it is.
 
@@ -55,9 +60,10 @@ def find_name(question, sentence, table, chart, df):
     names = [name for name, _ in table]
     if chart and chart["type"] != "scatter":
         names = names or chart["x"]
-    for column in df.select_dtypes("str").columns:
-        if not names and re.search(rf"\b{re.escape(column)}\b", question, re.IGNORECASE):
-            names = list(df[column].dropna().unique())
+    for one in as_list(df):
+        for column in one.select_dtypes("str").columns:
+            if not names and re.search(rf"\b{re.escape(column)}\b", question, re.IGNORECASE):
+                names = list(one[column].dropna().unique())
     # A name in the question, such as "outside Delhi", is not the answer to it.
     said = [
         name for name in dict.fromkeys(map(str, names))
@@ -71,7 +77,7 @@ def find_ends(table, chart, df):
     if not chart or chart["type"] == "scatter" or len(chart["series"]) != 1:
         return None
     names, values = chart["x"], next(iter(chart["series"].values()))
-    if len(values) < 2 or not is_complete(names, df):
+    if len(values) < 2 or not any(is_complete(names, one) for one in as_list(df)):
         return None
     if min(values) == max(values):
         return f"Every value is the same, {format_number(values[0])}", ""

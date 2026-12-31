@@ -16,11 +16,36 @@ DATE_FORMATS = [
 ]
 
 
+ZERO_FIRST = re.compile(rb'[,"\n] *0\d+ *[,"\r\n]')
+
 BIG = 50_000  # rows
 MIN_IDS = 20
+MAX_DATE = 30  # characters
 
 # The functions below work on the different values of a column, not on every row. A big file
 # often has only a few different values in a column, so this is much faster.
+
+
+def is_code(column):
+    """True for whole numbers where some start with 0, such as 01151. Those are not amounts."""
+    values = pd.Series(column.dropna().unique()).astype(str).str.strip()
+    return bool(values.str.fullmatch(r"\d+").all() and values.str.match(r"0\d").any())
+
+
+def keep_codes(df, path):
+    """Return df with its codes as text again, and notes. Reading the file made them numbers."""
+    with open(path, "rb") as file:
+        if not ZERO_FIRST.search(file.read()):
+            return df, []
+    notes, texts = [], pd.read_csv(path, dtype="str")
+    for name in df.select_dtypes("number").columns:
+        if is_code(texts[name]):
+            df[name] = texts[name].str.strip()
+            example = df[name][df[name].str.match(r"0\d", na=False)].iloc[0]
+            notes.append(
+                f"{name}: kept as text, because some values start with 0, such as {example}."
+            )
+    return df, notes
 
 
 def note_exceptions(column, bad, kind, notes):
@@ -94,8 +119,13 @@ def to_dates(column, notes):
     """Return the column as dates, or None if any value is not clearly a date."""
     values = pd.Series(column.dropna().unique())
     dates = pd.Series(pd.NaT, index=values.index, dtype="datetime64[ns]")
+    # A date has a digit and is short. Checking that first saves time on long texts and IDs.
+    maybe = values.str.len().le(MAX_DATE) & values.str.contains(r"\d")
     for date_format in DATE_FORMATS:
-        dates = dates.fillna(pd.to_datetime(values, format=date_format, errors="coerce"))
+        unread = values[dates.isna() & maybe]
+        if unread.empty:
+            break
+        dates = dates.fillna(pd.to_datetime(unread, format=date_format, errors="coerce"))
     already_standard = values.str.fullmatch(r"\d{4}-\d{2}-\d{2}").all()
 
     parts = values[dates.isna()].str.extract(NUMERIC_DATE)

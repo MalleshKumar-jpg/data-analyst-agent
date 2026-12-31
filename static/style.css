@@ -260,6 +260,7 @@ main { padding: 0 calc(var(--space) * 3) 160px; margin-top: -32px; }
 
 /* The switch between chart, table and working */
 .view-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space); min-height: 46px; }
+.warning { padding: 12px 16px; border-radius: 12px; background: var(--danger-soft); color: var(--danger); }
 .switch { display: flex; gap: 2px; padding: 4px; border-radius: 24px; background: var(--soft); }
 .switch button { padding: 7px 18px; border: 0; background: none; color: var(--muted); }
 .switch button:hover { color: var(--text); transform: none; }
@@ -336,6 +337,12 @@ pre.problem { background: var(--danger-soft); color: var(--danger); }
 /* About this file */
 #about > h2 { margin-top: 0; font-size: 1.7rem; }
 #about h3 { font-size: 1.2rem; }
+.file-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space); }
+.file-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 14px; border-radius: 20px; background: var(--soft); overflow-wrap: anywhere; }
+.links { display: grid; gap: var(--space); }
+#about > .switch { flex-wrap: wrap; width: fit-content; }
+#about .view { display: grid; gap: calc(var(--space) * 2.5); }
+#about .view[hidden] { display: none; }
 .cleaning, .notes { padding-top: calc(var(--space) * 2.5); border-top: 1px solid var(--line); }
 .notes textarea {
   display: block; width: 100%; margin-top: var(--space);
