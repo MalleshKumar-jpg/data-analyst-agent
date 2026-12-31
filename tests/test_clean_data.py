@@ -75,9 +75,8 @@ def repeated(name, values):
 
 
 @pytest.mark.parametrize("name, values", [
-    ("Order ID", [71, 5012, 90000]),
-    ("OrderID", [71, 5012, 90000]),
-    ("booking_ref", ["x1", "k9", "p4"]),
+    ("Order ID", range(71, 101)),
+    ("x", [f"k{n}" for n in range(30)]),
     ("Ticket", range(500, 530)),
     ("Email", [f"person{n}@example.com" for n in range(30)]),
 ])
@@ -94,6 +93,7 @@ def test_repeats_are_removed_if_rows_have_an_id(name, values):
     ("Weight", [n + 0.5 for n in range(30)]),
     ("Day", pd.date_range("2026-01-01", periods=30)),
     ("Guests", [1, 2, 3]),
+    ("Order ID", [71, 5012, 90000]),
 ])
 def test_repeats_are_kept_if_rows_have_no_id(name, values):
     df, notes = clean_data(repeated(name, values))

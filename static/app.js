@@ -77,7 +77,7 @@ function addNotes(parent, name, saved) {
   input.value = saved;
   input.rows = 3;
   input.maxLength = MAX_NOTES;
-  input.placeholder = "Invoices starting with C are cancelled. Prices are in pounds.";
+  input.placeholder = "Amounts are in thousands. Status 3 means the row is a test.";
   input.setAttribute("aria-labelledby", title.id);
   const row = add(box, "p", "", "notes-state muted small");
   const state = add(row, "span");

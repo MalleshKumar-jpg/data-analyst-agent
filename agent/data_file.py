@@ -8,7 +8,7 @@ from typing import Any
 import pandas as pd
 
 from agent.answers import find_currencies
-from agent.clean_data import clean_data, is_code, keep_codes, plain
+from agent.clean_data import clean_data
 from agent.inspect_data import (
     MAX_REPORT,
     describe_columns,
@@ -17,6 +17,8 @@ from agent.inspect_data import (
     is_long_id,
     write_report,
 )
+from agent.limits import FEW_VALUES, MIN_CURRENCY_SHARE
+from agent.read_table import is_code, read_table
 
 
 @dataclass
@@ -42,17 +44,13 @@ class DataFile:
         return write_report(self.top, columns, question, limit)
 
 
-FEW_VALUES = 50
-MIN_SHARE = 0.05  # of the different values, when there are many
-
-
 def find_common_currencies(values):
     """A few comments that mention a price do not say what currency the data is in."""
     found = find_currencies("\n".join(values))
     if len(values) <= FEW_VALUES:
         return found
     signs = [sign for value in values for sign in find_currencies(value)] if found else []
-    return {sign for sign in found if signs.count(sign) >= MIN_SHARE * len(values)}
+    return {sign for sign in found if signs.count(sign) >= MIN_CURRENCY_SHARE * len(values)}
 
 
 kept = {}  # the files of the last question only, as they can be big
@@ -80,17 +78,20 @@ def load_files(paths, status=lambda text: None):
 
 
 def read_file(path, status):
-    # low_memory reads a big file in parts, which can mix numbers and text in one column.
-    raw, code_notes = keep_codes(pd.read_csv(path, low_memory=False), path)
-    currencies = find_currencies("\n".join(map(plain, raw.columns)))
+    raw, read_notes, hints, style = read_table(path)
+    currencies = find_currencies("\n".join(map(spaced, raw.columns)))
     for name in raw.select_dtypes("str"):
         currencies |= find_common_currencies(raw[name].dropna().unique())
-    df, notes = clean_data(raw, status)
-    notes = code_notes + notes
+    df, notes = clean_data(raw, status, style, hints)
     codes = [str(name) for name in df.select_dtypes("str") if is_code(df[name])]
-    top, columns = describe_top(df), describe_columns(df)
+    top, columns = describe_top(df, hints), describe_columns(df)
     write_report(top, columns)  # stops here if the file has too many columns
     copy = tempfile.NamedTemporaryFile(prefix="clean-", suffix=".csv")
     df.to_csv(copy.name, index=False)
     long_ids = {n: describe_long_id(df[name]) for n, name in enumerate(df) if is_long_id(df[name])}
-    return DataFile(df, notes, top, columns, long_ids, codes, currencies, copy)
+    return DataFile(df, read_notes + notes, top, columns, long_ids, codes, currencies, copy)
+
+
+def spaced(name):
+    """Write price_usd as price usd, so that the code is a word of its own."""
+    return str(name).replace("_", " ")

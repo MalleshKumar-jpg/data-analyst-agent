@@ -2,12 +2,13 @@ import re
 
 import pandas as pd
 
+from agent.limits import LONG_ID
+
 MAX_VALUES = 12
 MAX_VALUE = 80  # characters
 MAX_SHAPES = 5
 MAX_REPORT = 6000  # characters
 MAX_LIST = 90  # characters
-LONG_ID = 16  # characters
 
 
 def shape(value):
@@ -103,11 +104,11 @@ def name_and_type(column):
     return [f"Column {column.name!r}: {column.dtype}"]
 
 
-def describe_top(df):
+def describe_top(df, hints=()):
     repeats = str(df.duplicated().sum())
     if repeats != "0":
-        repeats += ". The file has no ID column, so count them as separate rows."
-    return f"Rows: {len(df)}\nExact repeats of an earlier row: {repeats}"
+        repeats += ". They may be real, so count them as separate rows."
+    return "\n".join([f"Rows: {len(df)}", f"Exact repeats of an earlier row: {repeats}", *hints])
 
 
 def describe_columns(df):

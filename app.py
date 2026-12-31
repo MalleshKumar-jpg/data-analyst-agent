@@ -39,7 +39,7 @@ def get_notes(file_path):
         print(f"To change them, edit {notes_path(file_path)}")
         return notes
     print("\nIs there anything the AI should know about this data?")
-    print("For example: Invoices starting with C are cancelled.")
+    print("For example: Amounts are in thousands.")
     while True:
         notes = input("Notes (press Enter to skip): ").strip()
         try:

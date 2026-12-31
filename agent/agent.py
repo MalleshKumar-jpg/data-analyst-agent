@@ -2,6 +2,7 @@ import re
 import traceback
 
 import groq
+import pandas as pd
 
 from agent.answers import drop_made_up_currency, find_currencies, tidy_answer
 from agent.charts import add_missing_numbers, make_chart
@@ -56,6 +57,21 @@ def finish(ok, notes=(), report="", attempts=(), output="", error=""):
         "chart": None,
         "chart_note": "",
     }
+
+
+def shows_blank(output, dfs, question):
+    """True if a blank value was printed. "nan bread" in the data or the question is a name."""
+    if not BLANK.search(output):
+        return False
+    texts = [question]
+    for df in dfs.values():
+        for column in df.select_dtypes("str"):
+            values = pd.Series(df[column].dropna().unique())
+            texts += [column, *values[values.str.contains(BLANK.pattern)]]
+    for text in filter(BLANK.search, texts):
+        output = output.replace(text, "")
+    words = {word for word in BLANK.findall(question)}
+    return any(found not in words for found in BLANK.findall(output))
 
 
 def shorten(output):
@@ -118,6 +134,7 @@ def run_attempts(question, data, report, choice, can_ask, status, user_notes, ta
     currencies = data.currencies | find_currencies(f"{question}\n{user_notes}")
     attempts, cut, was_long, problem, problems = [], "", False, "", set()
     was_blank = False
+    dfs = tables.dfs if tables else {"data": df}
     while len(attempts) < MAX_ATTEMPTS:
         if attempts:
             number = len(attempts) + 1
@@ -176,7 +193,7 @@ def run_attempts(question, data, report, choice, can_ask, status, user_notes, ta
             error = (f"The answer is too long to show ({len(output.splitlines()):,} lines). "
                      "Print the sentence with the total, then only the first 20 lines.")
             output, _ = shorten(output)
-        elif BLANK.search(output) and not was_blank:
+        elif not was_blank and shows_blank(output, dfs, question):
             was_blank = True
             error = SHOWS_BLANK
         elif tables:

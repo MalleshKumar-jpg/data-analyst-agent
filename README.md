@@ -102,6 +102,8 @@ The data can't answer this: The data does not contain a profit column.
 
 **Cleaning is done in code, not in the prompt.** With only a prompt, the model missed repeated rows, mixed date formats and prices stored as text, and gave confident wrong answers. Now `agent/clean_data.py` fixes these the same way every time. If a date could be day first or month first, it is left alone and reported. Codes such as 01151 stay text, so they keep the 0 at the start.
 
+**How a file is written is worked out from the file.** `agent/read_table.py` finds what separates the columns, and `agent/numbers.py` looks at a whole column to tell 1,234.50 from 1.234,50. If the file doesn't settle it, the app says so and the user can add a note.
+
 **It can ask or refuse, because otherwise it guesses.** The reply has to match a JSON schema, and Python checks that it has exactly one of: code, a question, or a reason it can't answer. Before this, it answered "what was the profit" with the revenue. The larger model still did, so profit questions are now checked in code too.
 
 **The headline is worked out in code.** `agent/summary.py` finds the highest and lowest values from the checked numbers. If the data has cancelled or returned rows and the code ignored that, the answer says they are included.
@@ -124,7 +126,7 @@ The data can't answer this: The data does not contain a profit column.
 
 ## Tests and results
 
-`uv run pytest` runs 505 tests. They don't call the LLM or Docker.
+`uv run pytest` runs 544 tests. They don't call the LLM or Docker.
 
 `evals/eval_dev.py` asks 20 questions about three files, two of them messy on purpose. The right answers are worked out from the clean data and never sent to the LLM. Result on `openai/gpt-oss-20b`, 29 December 2026:
 

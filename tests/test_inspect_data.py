@@ -45,7 +45,7 @@ def test_long_lists_say_how_many_values_there_are():
 
 def test_identical_rows_are_mentioned():
     report = describe_data(pd.DataFrame({"city": ["Pune", "Pune"]}))
-    assert "Exact repeats of an earlier row: 1. The file has no ID column" in report
+    assert "Exact repeats of an earlier row: 1. They may be real" in report
 
 
 def survey():

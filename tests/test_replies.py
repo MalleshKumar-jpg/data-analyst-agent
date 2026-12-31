@@ -1,6 +1,7 @@
 """Checks how the agent handles each kind of LLM reply, using made-up replies."""
 import json
 
+import pandas as pd
 import pytest
 
 from agent import agent, llm
@@ -196,3 +197,15 @@ def test_an_answer_that_stays_too_long_is_cut_between_lines(run, monkeypatch):
     assert result["ok"] and left == 1
     assert result["output"].splitlines()[-1] in output.splitlines()
     assert "of 3,001 lines" in result["cut"]
+
+
+@pytest.mark.parametrize("output, question, blank", [
+    ("The top customer is NaN.", "Who?", True),
+    ("The top item is nan bread.", "What?", False),
+    ("nan bread: 5, nan: 3", "What?", True),
+    ("We sold 5 nan rolls.", "How many nan rolls?", False),
+    ("The last day is NaT.", "When?", True),
+])
+def test_a_name_with_nan_is_not_a_blank(output, question, blank):
+    dfs = {"data": pd.DataFrame({"item": ["nan bread", "rice"]})}
+    assert agent.shows_blank(output, dfs, question) == blank

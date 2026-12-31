@@ -2,6 +2,7 @@
 import re
 
 from agent.charts import NOT_AMOUNTS, format_number, read_date, sort_by_time
+from agent.numbers import MONEY_IN_TEXT, SIGN, currency
 
 # A line such as "- Pune: 1540.0" or "Share: 12.5%" or "Total: Rs 1500 per day".
 MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
@@ -12,12 +13,10 @@ NUMBER = r"-?\d[\d,]*(?:\.\d+)?"
 ROW = re.compile(rf"\s*[-*•]?\s*(\S.*?): +(\D{{0,4}}?)({NUMBER})(%| [^\d\s][^\d]{{0,20}})?\s*")
 
 
+# The words for a few currencies. Every sign and three letter code is known without a list here.
 # "Pounds" alone may be a weight, so it only counts next to a word about money.
-CURRENCIES = {
-    r"(?:US)?\$": r"USD|(?:US )?dollars?",
-    "€": "EUR|euros?",
-    "£": "GBP|pounds? sterling",
-    "₹": r"INR|(?:Indian )?rupees?|Rs\b\.?",
+CURRENCY_WORDS = {
+    "$": r"(?:US )?dollars?", "€": "euros?", "£": "pounds? sterling", "₹": "(?:Indian )?rupees?",
 }
 
 
@@ -31,25 +30,29 @@ LABEL = re.compile(r"\b(?:ID|code) #?\d{1,3}(?:,\d{3})+\b", re.IGNORECASE)
 
 
 def find_currencies(text):
-    """Return the currencies that a text mentions, by sign or by word."""
-    found = {
-        sign for sign, words in CURRENCIES.items()
-        if re.search(rf"{sign}|\b(?:{words})(?!\w)", text, re.IGNORECASE)
-    }
+    """Return the currencies that a text mentions, by sign, code or word."""
+    found = {currency(sign) for sign in re.findall(MONEY_IN_TEXT, text)}
+    for sign, words in CURRENCY_WORDS.items():
+        if re.search(rf"\b(?:{words})(?!\w)", text, re.IGNORECASE):
+            found.add(sign)
     return found | {"£"} if MONEY_IN_POUNDS.search(text) else found
 
 
 def drop_made_up_currency(text, known):
-    """Remove the signs and words of currencies that are not in the data or the question."""
-    for sign, words in CURRENCIES.items():
-        if sign in known:
-            continue
-        sign = sign.replace("(?:US)?", r"(?:\b[A-Z]{1,2})?")  # such as R$ and US$
-        text = re.sub(rf" ?\({sign}\)|{sign} ?(?=-?\d)", "", text)
-        text = re.sub(
-            rf" ?\((?:in )?(?:{words})\)|,? in (?:{words})(?!\w)|\b(?:{words}) ?(?=-?\d)"
-            rf"| ?\b(?:{words})(?!\w)", "", text, flags=re.IGNORECASE,
-        )
+    """Remove the signs, codes and words of currencies that are not in the data or the question."""
+    def drop(match):
+        return match[0] if currency(match["sign"]) in known else ""
+
+    sign = rf"(?P<sign>{MONEY_IN_TEXT})"
+    for pattern in (rf" ?\((?:in )?{sign}\)", rf"{sign} ?(?=-?\d)", rf"(?<=\d) ?{sign}(?!\w)",
+                    rf",? in {sign}(?!\w)"):
+        text = re.sub(pattern, drop, text)
+    for sign, words in CURRENCY_WORDS.items():
+        if sign not in known:
+            text = re.sub(
+                rf" ?\((?:in )?(?:{words})\)|,? in (?:{words})(?!\w)|\b(?:{words}) ?(?=-?\d)"
+                rf"| ?\b(?:{words})(?!\w)", "", text, flags=re.IGNORECASE,
+            )
     return text
 
 
@@ -72,7 +75,7 @@ def month_name(name):
 
 def find_figure(text, question):
     """Return the one number that is the answer, or "" if that is not certain."""
-    found = re.findall(rf"(?<![\w.,-])([$€£₹]?{NUMBER}%?)(?![\w-])", DATES.sub(" ", text))
+    found = re.findall(rf"(?<![\w.,-])((?:{SIGN})?{NUMBER}%?)(?![\w-])", DATES.sub(" ", text))
     asked = re.findall(NUMBER, question)
     found = {figure for figure in found if re.search(NUMBER, figure)[0] not in asked}
     if len(found) != 1:

@@ -2,6 +2,8 @@
 import calendar
 import re
 
+from agent.limits import MAX_GAP
+
 
 def find_part_months(days):
     """Return the first and last date of the data, or None for each whose month looks complete."""
@@ -14,8 +16,8 @@ def find_part_months(days):
     if len(ends) < 2:
         return None, None
     # Other months show what is normal, as a shop may be closed on the last days of a month.
-    starts_late = at_start.iloc[0] > max(3, at_start.iloc[1:].max())
-    ends_early = at_end.iloc[-1] > max(3, at_end.iloc[:-1].max())
+    starts_late = at_start.iloc[0] > max(MAX_GAP, at_start.iloc[1:].max())
+    ends_early = at_end.iloc[-1] > max(MAX_GAP, at_end.iloc[:-1].max())
     return days.min() if starts_late else None, days.max() if ends_early else None
 
 

@@ -4,12 +4,16 @@ import re
 import pandas as pd
 
 from agent.clean_data import ID_NAME, plain
+from agent.limits import (
+    MAX_LINKS,
+    MIN_IDS,
+    MIN_SHARE,
+    MIN_SHARE_ALONE,
+    MIN_SHARE_BOTH,
+    MIN_VALUES,
+    NEARLY_NEW,
+)
 
-MIN_SHARE = 0.1  # of the values, when the names also fit
-MIN_SHARE_ALONE = 0.5  # when only the values fit
-MIN_SHARE_BOTH = 0.9  # of the values on both sides, when nothing says it is an ID
-MIN_VALUES = 5  # yes and no, or M and F, say nothing about a link
-MAX_LINKS = 8
 # These words say that a column names something, but not what.
 GENERAL = {"id", "uuid", "code", "key", "ref", "reference", "no", "number", "num", "name"}
 
@@ -114,14 +118,23 @@ def find_repeating_id(link, tables):
     """
     if link["left_repeats"] or link["right_repeats"]:
         return None
+    found = []
     for side in ("left", "right"):
         table, key = link[side], link[f"{side}_column"]
         for name in tables[table].columns:
             values = tables[table][name].dropna()
-            related = meaning(table, key) & meaning(table, name) and ID_NAME.search(plain(name))
-            if name != key and related and MIN_VALUES <= values.nunique() < len(values):
-                return {"table": table, "key": key, "column": name}
-    return None
+            if name == key or values.dtype.kind in "bfmMc" or len(values) < MIN_IDS:
+                continue
+            if values.dtype.kind not in "iu" and values.astype(str).str.contains(r"\s").any():
+                continue  # names of people or places, which two of them can share
+            if NEARLY_NEW * len(values) <= values.nunique() < len(values):
+                related = bool(meaning(table, key) & meaning(table, name))
+                found.append((related, values.nunique(), table, key, name))
+    if not found:
+        return None
+    # The names only decide between several columns that fit.
+    _, _, table, key, name = max(found)
+    return {"table": table, "key": key, "column": name}
 
 
 def turn(link):
