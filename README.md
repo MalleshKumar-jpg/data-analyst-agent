@@ -93,7 +93,7 @@ And one on `data/sales.csv`, which has no costs:
 ```text
 Your question: What was the profit in March?
 
-The data can't answer this: The data does not contain a profit column.
+The data can't answer this: The file has no costs, so profit cannot be worked out. Ask about revenue instead, or say what to assume, such as "assume costs are 60% of revenue".
 ```
 
 ## Design choices
@@ -142,8 +142,11 @@ The data can't answer this: The data does not contain a profit column.
 - Earlier versions got 18 and 17. The score can change from run to run, mostly on the vague questions.
 - The marking only checks names and numbers. It once passed an answer in dollars for data in rupees, which is now fixed in the code.
 - `openai/gpt-oss-120b`, the default, has not been tried on these 20. On 8 new questions about a real shop's sales (1,044,848 rows of [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), CC BY 4.0, not in this repo), it got 6 right. It answered a profit question with the revenue (now stopped in code), and did not know that invoices starting with C are cancelled (a note now explains that).
-- We also tried a version that first asks the LLM what a question needs, without showing it the file, and is not used here. On the same 11 new questions, asked once each to `openai/gpt-oss-120b`, this version got all 11 right. That is easier than real work: 9 of the 11 used small, clean, made-up tables, and only 1 used the real shop file. The other got 9, refused 2 it could have answered, and needed twice as many requests. One expected answer was wrong and was corrected after the run. No question had a similar but wrong column, such as revenue for profit, so that is still to be tested.
+- We also tried a version that first asks the LLM what a question needs, without showing it the file, and is not used here. On the same 11 new questions, asked once each to `openai/gpt-oss-120b`, this version got all 11 right. That is easier than real work: 9 of the 11 used small, clean, made-up tables, and only 1 used the real shop file. The other got 9, refused 2 it could have answered, and needed twice as many requests. One expected answer was wrong and was corrected after the run.
 - On 10 questions that need two or three tables, with answers worked out in pandas and SQL first, `openai/gpt-oss-120b` got all 10 right. When one of them was asked again while the join check was being improved, it was wrong twice, then right with the final version. So this is not an independent score either.
+- On 12 questions about nine tables of a real shop's data (Olist, not in this repo), `openai/gpt-oss-120b` got 11 right on the first try. The miss counted a customer ID that changes with every order. The app now checks for that, and got it right when asked again.
+- On 10 harder questions about real files, it got 6 right, asked once each. It took a life expectancy score for years, and did not say that rows marked "unavailable" or "not_defined" were counted. These are not fixed yet.
+- We wrote all of these questions ourselves, and there are few of them, so the scores only give a rough idea.
 - The 20 questions in the table were used to improve the agent, so this is not an independent score. A separate final test is still to come.
 
 ## Limitations
@@ -152,10 +155,12 @@ The data can't answer this: The data does not contain a profit column.
 - The join check does not see everything. It can miss rows lost in unusual ways, and files that only connect through two columns together are not linked.
 - Apart from joins, nothing checks the method, so code that runs without errors can still give a wrong answer.
 - It doesn't notice every vague question.
+- The checks for missing costs and for cancelled or returned rows look for English words, so they miss other languages and codes such as "X".
+- Decimal commas and other separators are covered by the tests, but have not been tried with the LLM yet.
 - It doesn't warn you about rows that are not what you expect, such as postage and bank charges in a list of sales.
 - If a file has no costs, `agent/missing_costs.py` says that profit can't be worked out. If you give the cost yourself, check the code: told that cost was 60% of the price, the LLM once forgot to multiply by the quantity.
 - Column names, the data report, the first three rows and your notes are sent to Groq, so don't use private data.
-- Rows that repeat exactly are removed only if a column looks like a row ID. Otherwise they are kept and mentioned, because they may be real.
+- Rows that repeat exactly are removed only if the file has at least 20 rows and a column looks like a row ID. Otherwise they are kept and mentioned, because they may be real.
 - The web page has no login. It is only for use on your own computer.
 
 ## Planned for version 2
